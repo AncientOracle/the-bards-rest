@@ -6,13 +6,13 @@ A tavern on the edge of the known world, where the minstrels never stop and the 
 
 **Works on phones, tablets and desktops, held upright or sideways.** E-paper readers get a view of their own.
 
-A plank wall in a low tavern, a fire crackling in the stone hearth, wooden barrels behind the bar and heavy pewter tankards on the shelf. An old parchment map of the known world is pinned to the wall by four daggers. Beside it hangs a one-hand clock in an oak case, its wooden gears turning and its foliot rocking, and a fat crystal ball on a carved stand. Three drinking horns serve as the knobs. It plays fantasy and tavern music, and actual-play tales of dungeons and dragons.
+A plank wall in a low tavern, a fire crackling in a tall brick hearth, embers glowing behind its iron grate, wooden barrels behind the bar and heavy pewter tankards on the shelf. An old parchment map of the known world is pinned to the wall by four daggers. Beside it hangs a one-hand clock in an oak case, its wooden gears turning and its foliot rocking, and a fat crystal ball on a carved stand. Three drinking horns serve as the knobs. It plays fantasy and tavern music, and actual-play tales of dungeons and dragons.
 
 Night slides across the map through the day. Every station in your log has a dart stuck in at its home, and the one you are listening to flies in with red flights and thunks into the parchment with a wobble.
 
 While the set is off, the crystal ball holds nothing but swirling fog. Tip the Power horn and it flashes gold, the fog clears, and the station, its home and what is playing come up in the glass.
 
-The bar keeps its own hours. Every half hour a full tankard of mead is chucked from the bar across the map, and on the hour an empty drinking horn is tossed back. Add `#mead` or `#horn` to the address to see them now. The rest you will have to find for yourself.
+The bar keeps its own hours. Every half hour a full tankard of mead is chucked from the bar, right to left across the map, and on the hour an empty drinking horn is tossed back, left to right, to the bar. Add `#mead` or `#horn` to the address to see them now. The rest you will have to find for yourself.
 
 ## Use
 
@@ -20,7 +20,7 @@ The bar keeps its own hours. Every half hour a full tankard of mead is chucked f
 - **Tune:** turn the Tune horn (drag it round, or use the arrow keys). It steps from station to station.
 - **Volume:** turn the Volume horn.
 - **Station log:** the wanted poster nailed to the wall. Tap a name to tune to it; the one you are hearing is stamped *Caught*. Pin a new station and a proclamation unrolls for its stream link and its home (country, and state for the United States), sealed in wax with a tankard; unpin one you added with the x. The poster and the proclamation point to [radio-browser.info](https://www.radio-browser.info/) for more minstrels and the [Internet Archive](https://archive.org/) for free tales of actual play.
-- **Optics:** the Optics button on the poster picks the view. Choose for me follows your screen, or pick Desktop, Tablet, Mobile or E-ink. Mobile stacks everything in one narrow column; E-ink is black and white for e-paper readers, with nothing that moves. The set remembers your choice.
+- **Optics:** the brass spyglass beside the Volume horn picks the view. Choose for me follows your screen, or pick Desktop, Tablet or Mobile. On a big screen the whole room is laid out: the clock over a tall standing hearth, the map and the bar, the crystal ball over the tankards and barrels, and the wanted poster on the far right. Tablet fits the same room into three columns, and Mobile stacks everything in one narrow column with the hearth, bar and barrels in a strip of their own. The set remembers your choice.
 
 The clock tells the hour the way the first mechanical clocks did, with a single hand. Each hour is split into quarters around the dial.
 
@@ -31,7 +31,6 @@ Every built-in station and tale played in a browser over https when it was added
 | Station | Home | Plays |
 |---|---|---|
 | Explorers Emporium Radio | Arizona | Celtic, Renfaire and adventure film music |
-| Early Music | Upper Austria, Austria | Medieval, Renaissance and Baroque |
 | CeltCast | South Holland, Netherlands | Celtic and pagan folk |
 | Radio Rivendell | Sweden | Fantasy music, day and night |
 | RPPR: Dark Sun, session one | United States | D&D actual play from Role Playing Public Radio (CC BY-NC-SA 3.0) |
