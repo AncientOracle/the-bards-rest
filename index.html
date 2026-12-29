@@ -74,7 +74,7 @@ body.L-short #map{max-height:calc(100dvh - 24px)}
 /* the daggers that pin the corners */
 .dg .blade{fill:url(#steel);stroke:#3a3e44;stroke-width:.35}.dg .fuller{stroke:#f4f6f8;stroke-width:.35;opacity:.6}
 .dg .guard{fill:url(#ironG);stroke:#1e1a16;stroke-width:.35}.dg .grip{fill:#4a2a14;stroke:#1e0f06;stroke-width:.3}.dg .wrap{stroke:#2a1608;stroke-width:.45}
-.dg .pom{fill:url(#ironG);stroke:#1e1a16;stroke-width:.35}.dg .wood{fill:#6a3c18;stroke:#2a1406;stroke-width:.35}.dg .bone{fill:#e8dcc0;stroke:#7a6a4a;stroke-width:.35}.dg .brass{fill:#c9a24a;stroke:#5a3c0c;stroke-width:.3}.dg .slit{stroke:#3a2410;stroke-width:.8;stroke-linecap:round}.dg .dsh{fill:#000;opacity:.45}
+.dg .pom{fill:url(#ironG);stroke:#1e1a16;stroke-width:.35}.dg .wood{fill:#6a3c18;stroke:#2a1406;stroke-width:.35}.dg .ebon{fill:#1a1410;stroke:#000;stroke-width:.35}.dg .slit{stroke:#3a2410;stroke-width:.8;stroke-linecap:round}.dg .dsh{fill:#000;opacity:.45}
 /* the mug of mead thrown across on the hour */
 #mead,#flyHorn{visibility:hidden}#mead.fly,#flyHorn.fly{visibility:visible}
 /* the throws pass in front of the room but behind the wanted poster */
@@ -274,7 +274,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Ninth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Tenth printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -543,13 +543,13 @@ const DAGGER_RONDEL = `<g class="dg" filter="url(#dgShadow)">
  <ellipse class="guard" cx="0" cy="-15.6" rx="3.8" ry="1.3"/>
  <path class="grip" d="M-1.5 -16.6L1.5 -16.6L1.4 -26L-1.4 -26Z"/>${[18.4, 20.6, 22.8, 25].map(y => `<path class="wrap" d="M-1.5 -${y}L1.5 -${(y + 1.1).toFixed(1)}"/>`).join('')}
  <ellipse class="pom" cx="0" cy="-27" rx="3.6" ry="1.3"/></g>`;
-/* a seax: a broad single-edged blade, no guard, a bone grip bound in brass */
-const DAGGER_SEAX = `<g class="dg" filter="url(#dgShadow)">
- <path class="slit" d="M-2.6 .9L2.6 -.9"/>
- <path class="blade" d="M0 0L2.8 -4.2L2.9 -12L-2.3 -12L-2.6 -2.6Z"/><path class="fuller" d="M1.6 -4.4V-11.4"/>
- <rect class="brass" x="-2.6" y="-13.2" width="5.8" height="1.5" rx=".4"/>
- <path class="bone" d="M-2.3 -13.2L2.9 -13.2L2.5 -24.6L-1.9 -24.6Z"/><path d="M-1 -15V-23M1.4 -15V-23" stroke="#b8a888" stroke-width=".35" opacity=".7"/>
- <rect class="brass" x="-2.2" y="-26" width="5" height="1.6" rx=".5"/><circle class="brass" cx=".3" cy="-27" r="1.2"/></g>`;
+/* a sgian dubh: a short single-edged blade with a notched spine, a black carved grip between silver mounts, and an amber stone set in the cap */
+const DAGGER_SGIAN = `<g class="dg" filter="url(#dgShadow)">
+ <path class="slit" d="M-2.4 .9L2.4 -.9"/>
+ <path class="blade" d="M0 0L2.4 -3.4L2.6 -11L-1.9 -11L-2.2 -2.4Z"/><path d="M2.5 -5.2l-.7 .5l.7 .5M2.55 -7.2l-.7 .5l.7 .5M2.6 -9.2l-.7 .5l.7 .5" fill="none" stroke="#3a3e44" stroke-width=".3"/><path class="fuller" d="M.2 -2.6V-10.2"/>
+ <rect class="silver" x="-2.3" y="-12.6" width="5.1" height="1.7" rx=".4" stroke-width=".3"/>
+ <path class="ebon" d="M-2 -12.6L2.8 -12.6L2.4 -23L-1.6 -23Z"/><path d="M-1.8 -14L2.5 -17M-1.7 -17L2.5 -20M-1.6 -20L2.3 -22.6M2.7 -14L-1.8 -17M2.6 -17L-1.7 -20M2.4 -20L-1.6 -22.6" stroke="#5a4e42" stroke-width=".35" fill="none"/>
+ <rect class="silver" x="-2" y="-24.8" width="4.8" height="1.9" rx=".5" stroke-width=".3"/><circle class="silver" cx=".4" cy="-26.6" r="2.3" stroke-width=".3"/><circle cx=".4" cy="-26.6" r="1.6" fill="#d08a1e" stroke="#6a3c08" stroke-width=".25"/><circle cx="-.1" cy="-27.1" r=".45" fill="#fff" opacity=".7"/></g>`;
 /* a throwing dart, tip in the map at 0,0, shaft up and to the right, three flights */
 const DART = `<ellipse class="dsh" cx="1.4" cy=".5" rx="2.2" ry=".7"/><path class="dsh" d="M.8 .8L9 -6.4L10.6 -6L1.8 1.2Z" opacity=".22"/>
  <circle class="lamp" r="2.4"/>
@@ -570,8 +570,8 @@ function buildMap(){
  const graticule = [30,60,90,120,150,180,210,240,270,300,330].map(x => `<line class="mGrat" x1="${x}" y1="0" x2="${x}" y2="140"/>`).join('') + [20,50,80,110].map(y => `<line class="mGrat" x1="0" y1="${y}" x2="360" y2="${y}"/>`).join('');
  const land = LAND.map(l => `<polygon class="mLand" points="${l.split(' ').map(pt => P(...pt.split(',')).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
  const pp = parchPath();
- /* each corner a different dagger from a different hand: some handles point in across the map, some out past its edge */
- const corners = [[27, 27, -40, DAGGER_PLAIN], [393, 27, -150, DAGGER_KRIS], [27, 179, -70, DAGGER_RONDEL], [393, 179, 160, DAGGER_SEAX]];
+ /* each corner a different dagger from a different hand, driven in at the edge of the paper with its handle out past the map, so no handle covers any of the world */
+ const corners = [[24, 26, -38, DAGGER_PLAIN], [396, 26, 48, DAGGER_KRIS], [24, 180, -130, DAGGER_RONDEL], [396, 180, 138, DAGGER_SGIAN]];
  svg.innerHTML = `<defs>
   <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.3"/></filter>
   <filter id="dgShadow" x="-60%" y="-30%" width="220%" height="160%"><feDropShadow dx="2.2" dy="2.6" stdDeviation="1.1" flood-color="#000" flood-opacity=".6"/></filter>
@@ -582,12 +582,14 @@ function buildMap(){
   <radialGradient id="stain" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#8a5a20" stop-opacity="0"/><stop offset=".85" stop-color="#8a5a20" stop-opacity=".22"/><stop offset="1" stop-color="#8a5a20" stop-opacity="0"/></radialGradient>
   <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d949c"/><stop offset=".45" stop-color="#e8ecef"/><stop offset="1" stop-color="#6a7078"/></linearGradient>
   <linearGradient id="ironG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a625a"/><stop offset=".5" stop-color="#2e2a26"/><stop offset="1" stop-color="#14110e"/></linearGradient>
-  <clipPath id="mClip"><rect width="360" height="140"/></clipPath><clipPath id="mNightClip"><use href="#mNight"/></clipPath>
+  <clipPath id="dgSink" clipPathUnits="userSpaceOnUse"><rect x="-18" y="-46" width="36" height="46"/></clipPath><clipPath id="mClip"><rect width="360" height="140"/></clipPath><clipPath id="mNightClip"><use href="#mNight"/></clipPath>
  </defs>
  <path class="parchShadow" d="${pp}" transform="translate(5 7)" filter="url(#pShadow)"/>
  <path d="${pp}" fill="url(#parch)" stroke="#8a6a34" stroke-width=".6"/>
  <circle cx="340" cy="150" r="22" fill="url(#stain)"/><circle cx="70" cy="40" r="14" fill="url(#stain)"/>
  <g transform="translate(${MX} ${MY})"><g clip-path="url(#mClip)"><rect class="mSea" width="360" height="140"/>${graticule}${land}
+  <g id="tortuga" transform="translate(107 61)"><path class="mLand isle" d="M-3.4 .4Q-3 -1.3 -.6 -1.2Q1.6 -1.8 3.2 -.6Q3.8 .7 2 1.2Q-.4 1.8 -2.4 1.4Q-3.8 1.2 -3.4 .4Z"/>
+   <g transform="translate(0 -4.2) scale(.42)"><path d="M-5 -5L5 5M5 -5L-5 5" stroke="#1a1410" stroke-width="2.2" stroke-linecap="round"/><circle cx="-5" cy="-5" r="1.4" fill="#1a1410"/><circle cx="5" cy="5" r="1.4" fill="#1a1410"/><circle cx="5" cy="-5" r="1.4" fill="#1a1410"/><circle cx="-5" cy="5" r="1.4" fill="#1a1410"/><path d="M-3.6 -.8Q-3.8 -5 0 -5.2Q3.8 -5 3.6 -.8Q3.4 1 2 1.4V2.8H-2V1.4Q-3.4 1 -3.6 -.8Z" fill="#f2ead6" stroke="#1a1410" stroke-width=".8"/><circle cx="-1.4" cy="-1.6" r="1" fill="#1a1410"/><circle cx="1.4" cy="-1.6" r="1" fill="#1a1410"/></g></g>
   <g id="mShips" aria-hidden="true"></g>
   <path id="mNight" class="mNight" filter="url(#mNightBlur)"/>${ROSE}
   <g id="mLore"><text class="dragons" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text><g clip-path="url(#mNightClip)" aria-hidden="true"><text class="dragons glow" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text></g><g class="serpent"><defs><clipPath id="mSeaClip"><rect x="228" y="100" width="72" height="31.5"/></clipPath></defs><path class="swater" d="M233 131.3q1.5-.8 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0M240 133.4q1.5-.6 3 0t3 0t3 0M262 133.6q1.5-.6 3 0t3 0t3 0t3 0M280 133.3q1.5-.6 3 0t3 0"/><g clip-path="url(#mSeaClip)"><g class="srise" id="mSrise"><path class="sbody" d="M247.8 131C247 127 246 124 244.5 121.2L243.5 119.8C242 119.2 239.5 119.6 237.5 120.6L236.8 121.4L239.4 121.6L237.4 122.6C239.5 122.9 241.4 123 242.6 123.4C243.6 126 244.4 128.5 245 131ZM251 131C252 122.5 261 122.5 262 131L259.8 131C259 125.5 254 125.5 253.2 131ZM265.5 131C266.5 124.5 273.5 124.5 274.5 131L272.6 131C272 127 268 127 267.4 131ZM278 131C279 127 282 125 284.5 125.8C286 126.3 285.5 128 284 127.6C282.6 127.2 281 128.5 280.2 131ZM284.5 125.8L287.6 123.6L286.5 126.7L288.2 127.7L285.4 127.4Z"/><path class="screst" d="M244.4 121.6L246.6 121.4L245.4 123.2L247.3 123.4L245.9 125L247.6 125.6L246.3 127M254 124.2L255 121.9L256.2 123.7L257.4 121.8L258.4 124.1M268.4 126.1L269.4 124.2L270.4 125.8L271.6 124.3L272.4 126.2"/><path class="shatch" d="M245.6 129.6l1.2-.4M245.1 127.6l1.1-.4M244.3 125.4l1-.4M253.6 129.4l1-.8M260 129.4l-1-.8M267.8 129.6l.9-.7M272.3 129.6l-.9-.7"/><circle class="seye" cx="241.4" cy="120.7" r=".38"/></g></g><g id="mSrip"><ellipse class="srip" cx="243.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="256.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="270" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="281.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="249" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="276" cy="131.3" rx="4.2" ry=".9"/></g></g></g>
@@ -595,7 +597,7 @@ function buildMap(){
   <rect width="360" height="140" fill="none" stroke="#6e4f18" stroke-width=".7"/><rect x="-2.4" y="-2.4" width="364.8" height="144.8" fill="none" stroke="#6e4f18" stroke-width=".35"/>
  </g>
  <g transform="translate(210 26)"><path class="cart" d="M-48 -6H48Q44 0 48 6H-48Q-44 0 -48 -6Z"/><text class="cartT" x="0" y="2.5">THE KNOWN WORLD</text></g>
- ${corners.map(([x, y, a, d]) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.35)">${d}</g>`).join('')}`;
+ ${corners.map(([x, y, a, d]) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.35)"><g class="dg"><path class="slit" d="M-2.6 .9L2.6 -.9"/></g><g clip-path="url(#dgSink)"><g transform="translate(0 4)">${d.replace(/<path class="slit"[^>]*\/>/, '')}</g></g></g>`).join('')}`;
 }
 /* the sun's place now: the night side of the earth and which homes are in the dark */
 function sun(){
@@ -667,7 +669,7 @@ function throwHorn(){
  };
  requestAnimationFrame(step);
 }
-/* ---------- two ships at sea, a British tall ship and a pirate ship: each sails the open water of the Atlantic, at random times along random lanes, and both heave to while the mead slides or the horn flies ---------- */
+/* ---------- three ships at sea, a British tall ship, a pirate ship and a Viking longship: always out, roaming their own open waters, heaving to while the mead slides or the horn flies ---------- */
 const VIKING = `<g class="ship viking"><path class="wake" d="M-24 3q-4 -1.2 -8 0M-22 6.5q-5 -1.2 -10 0"/>
  <path class="mast" d="M0 -2V-21"/><path class="sail" d="M-9 -20H9V-7Q0 -5 -9 -7Z"/><path d="M-4.5 -20V-5.9M4.5 -20V-5.9" stroke="#b8261c" stroke-width="3"/>
  <path class="hull" d="M-18 -8Q-16 -2 -12 -1H12Q16 -2 18 -8Q19 -12 22.5 -11.5Q20.5 -9 19.5 -4.5Q16 4 10 5H-10Q-16 4 -19.5 -4.5Q-20.5 -9 -22.5 -11.5Q-19 -12 -18 -8Z"/>
@@ -679,23 +681,24 @@ const SHIP = (kind) => kind === 'viking' ? VIKING : `<g class="ship ${kind}"><pa
  <path class="sail" d="M8 -20Q12 -18.5 16 -20V-13Q12 -11.5 8 -13Z"/><path class="sail" d="M19 -2L26 -7.5L19 -9Z"/>
  <path class="hull" d="M-21 -7H-12V-2H19Q17 4 10 6H-15Q-20 4 -21 -2Z"/><path class="band" d="M-20 .6H17"/>
  ${kind === 'brit' ? '<path d="M2 -29L9 -30.6L2 -32.4Z" fill="#b8261c"/><rect x="-24" y="-12" width="5" height="3.4" fill="#fff" stroke="#6a5a40" stroke-width=".3"/><path d="M-21.5 -12V-8.6M-24 -10.3H-19" stroke="#b8261c" stroke-width=".9"/>' : '<rect x="2" y="-34" width="6" height="4" fill="#111"/><circle cx="5" cy="-32.2" r="1" fill="#eee"/>'}</g>`;
-/* the lanes, in the map's own units, all checked clear of land and the map's edges: down the middle of the Atlantic, the Caribbean toward Africa, the North and South Atlantic, England to the Cape and Australia, two in the Pacific and one in the Indian Ocean, and two Viking routes */
-const LANES = [[[144, 26], [140, 40], [146, 62], [156, 84], [154, 104], [146, 128]], [[116, 58], [130, 60], [146, 58], [158, 62]], [[132, 36], [148, 32], [168, 33]], [[188, 110], [170, 113], [150, 112], [134, 110]],
- [[172, 33], [160, 42], [158, 58], [163, 76], [182, 96], [192, 117], [201, 119], [212, 116], [226, 112], [234, 104], [240, 94], [252, 91], [276, 92], [290, 97]], [[172, 33], [160, 42], [158, 58], [163, 76], [182, 96], [192, 117]],
- [[40, 66], [70, 70], [90, 74]], [[240, 70], [256, 78], [272, 86]], [[318, 50], [330, 70], [345, 90]], [[184, 17], [166, 17], [150, 22], [132, 30]], [[184, 17], [168, 20], [164, 32], [162, 44], [164, 52]]];
-/* pirates sail anywhere there is open water; the British keep from England down Africa to the Cape and on to Australia; the Vikings go out round the north toward Iceland and Vinland, or south past Britain toward Iberia */
-const FLEET = [{kind: 'brit', lanes: [4, 5], k: .26}, {kind: 'pirate', lanes: [0, 1, 2, 3, 6, 7, 8], k: .26}, {kind: 'viking', lanes: [9, 10], k: .2}];
-const laneLen = L => L.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - L[i][0], q[1] - L[i][1]), 0);
-function lanePoint(L, d){ for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], s = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= s || i === L.length - 1) { const f = Math.min(1, d / s); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, b[0] - a[0]]; } d -= s; } return [...L[0], 1]; }
-function voyage(sh, midway){
- const L0 = LANES[sh.lanes[Math.floor(Math.random() * sh.lanes.length)]], L = Math.random() < .5 ? L0 : [...L0].reverse();
- sh.L = L; sh.len = laneLen(L); sh.speed = .45 + Math.random() * .35; sh.d = midway ? sh.len * (.2 + Math.random() * .5) : 0; sh.wait = 0;
-}
+/* the open water, as places a ship can make for and the legs between them, every leg checked so that no part of any ship ever touches land or leaves the map */
+const SEA = {A: [136, 30], Eng: [160, 34], F: [145, 45], G: [135, 62], H: [116, 64], I: [152, 70], J: [170, 95], T: [142, 114], K0: [185, 122], K: [205, 126], L: [215, 118], M: [242, 113], N: [255, 85], O: [282, 98], W1: [284, 126], W2: [325, 132], S2: [135, 132], C: [180, 17], D: [166, 17], E: [152, 25], E2: [134, 32], Va: [165, 20], Vb: [161, 32], Vc: [162, 44], Vd: [161, 52]};
+const LEGS = ['A-Eng', 'A-F', 'Eng-F', 'F-G', 'G-H', 'F-I', 'G-I', 'Eng-I', 'I-J', 'J-T', 'J-K0', 'K0-K', 'T-K0', 'T-S2', 'K-L', 'L-M', 'M-N', 'N-O', 'M-O', 'O-W1', 'W1-W2', 'C-D', 'D-E', 'E-E2', 'C-Va', 'Va-Vb', 'Vb-Vc', 'Vc-Vd'].map(s => s.split('-'));
+/* who sails where: pirates anywhere on the open water, out from Tortuga and back; the British from England down Africa to the Cape and on to Australia, never near Tortuga; the Vikings out round the north toward Iceland and Vinland, or south past Britain */
+const VIK = ['C', 'D', 'E', 'E2', 'Va', 'Vb', 'Vc', 'Vd'];
+const FLEET = [{kind: 'brit', k: .2, ok: ['A', 'Eng', 'F', 'I', 'J', 'K0', 'K', 'L', 'M', 'N', 'O'], home: 'Eng'}, {kind: 'pirate', k: .2, ok: Object.keys(SEA).filter(n => !VIK.includes(n)), home: 'H'}, {kind: 'viking', k: .16, ok: VIK, home: 'C'}];
+const nextPort = (sh, at, from) => {
+ const opts = LEGS.filter(l => l.includes(at)).map(l => l[0] === at ? l[1] : l[0]).filter(n => sh.ok.includes(n));
+ if (sh.kind === 'pirate' && at === 'G' && from !== 'H' && Math.random() < .6) return 'H';
+ const fwd = opts.filter(n => n !== from); const pool = fwd.length ? fwd : opts; return pool[Math.floor(Math.random() * pool.length)];
+};
+function setLeg(sh, a, b, d){ sh.a = a; sh.b = b; const A = SEA[a], B = SEA[b]; sh.len = Math.hypot(B[0] - A[0], B[1] - A[1]); sh.d = d || 0; }
+const shipAt = sh => { const A = SEA[sh.a], B = SEA[sh.b], f = Math.min(1, sh.d / sh.len); return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, B[0] - A[0]]; };
 function sailShips(){
  const box = $('mShips'); if (!box) return;
- box.innerHTML = FLEET.map((sh, i) => `<g id="ship${i}" opacity="0">${SHIP(sh.kind)}</g>`).join('');
- /* one is already out when the set is opened; the other puts to sea a little later */
- FLEET.forEach((sh, i) => { if (i === 0) voyage(sh, true); else { sh.L = null; sh.wait = 5 + Math.random() * 35; } });
+ box.innerHTML = FLEET.map((sh, i) => `<g id="ship${i}">${SHIP(sh.kind)}</g>`).join('');
+ /* every ship is always out, somewhere along a leg of its own waters */
+ FLEET.forEach(sh => { const legs = LEGS.filter(l => sh.ok.includes(l[0]) && sh.ok.includes(l[1])), l = legs[Math.floor(Math.random() * legs.length)], r = Math.random() < .5; setLeg(sh, r ? l[1] : l[0], r ? l[0] : l[1], 0); sh.d = sh.len * Math.random(); sh.speed = .5 + Math.random() * .3; });
  let last = performance.now();
  clearInterval(sailShips.t);
  sailShips.t = setInterval(() => {
@@ -704,12 +707,14 @@ function sailShips(){
   const still = reduced(), hold = meadFlying || hornFlying, nearSerpent = (x, y) => surfaced && x > 220 && x < 305 && y > 92 && y < 136;
   FLEET.forEach((sh, i) => {
    const g = $('ship' + i); if (!g) return;
-   if (!sh.L) { if (!hold && (sh.wait -= dt) <= 0) voyage(sh); else { g.setAttribute('opacity', 0); return; } }
-   if (!hold && !still) { const [x0, y0] = lanePoint(sh.L, sh.d), [x1, y1] = lanePoint(sh.L, sh.d + sh.speed * dt); if (!nearSerpent(x1, y1) || nearSerpent(x0, y0)) sh.d += sh.speed * dt; }
-   if (sh.d >= sh.len) { sh.L = null; sh.wait = 10 + Math.random() * 70; g.setAttribute('opacity', 0); return; }
-   const [x, y, dx] = lanePoint(sh.L, sh.d), fade = Math.min(1, sh.d / 6, (sh.len - sh.d) / 6), bob = still ? 0 : Math.sin(now / 900 + i * 2) * 3;
-   g.setAttribute('opacity', fade.toFixed(2));
-   g.setAttribute('transform', `translate(${x.toFixed(2)} ${(y + (still ? 0 : Math.sin(now / 1300 + i) * .25)).toFixed(2)}) scale(${dx < 0 ? -sh.k : sh.k} ${sh.k}) rotate(${bob.toFixed(2)})`);
+   if (!hold && !still) {
+    const [x0, y0] = shipAt(sh); sh.d += sh.speed * dt; const [x1, y1] = shipAt(sh);
+    if (nearSerpent(x1, y1) && !nearSerpent(x0, y0)) sh.d -= sh.speed * dt;
+    if (sh.d >= sh.len) { const from = sh.a, at = sh.b; setLeg(sh, at, nextPort(sh, at, from), sh.d - sh.len); }
+   }
+   const [x, y, dx] = shipAt(sh), bob = still ? 0 : Math.sin(now / 900 + i * 2) * 3;
+   if (dx) sh.face = dx < 0 ? -1 : 1;
+   g.setAttribute('transform', `translate(${x.toFixed(2)} ${(y + (still ? 0 : Math.sin(now / 1300 + i) * .25)).toFixed(2)}) scale(${(sh.face || 1) * sh.k} ${sh.k}) rotate(${bob.toFixed(2)})`);
   });
  }, 100);
 }

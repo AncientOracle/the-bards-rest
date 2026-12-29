@@ -6,13 +6,13 @@ A tavern on the edge of the known world, where the minstrels never stop and the 
 
 **Works on phones, tablets and desktops, held upright or sideways.** E-paper readers get a view of their own.
 
-A plank wall in a low tavern, a fire crackling in a tall brick hearth, embers glowing behind its iron grate, wooden barrels behind the bar and heavy pewter tankards on the shelf. An old parchment map of the known world is pinned to the wall by four different daggers, a kris among them. Beside it hangs a one-hand clock in an oak case, its wooden gears turning and its foliot rocking, and a fat crystal ball on a carved stand. Three drinking horns serve as the knobs. It plays fantasy and tavern music, and actual-play tales of dungeons and dragons.
+A plank wall in a low tavern, a fire crackling in a tall brick hearth, embers glowing behind its iron grate, wooden barrels behind the bar and heavy pewter tankards on the shelf. An old parchment map of the known world is pinned to the wall by four different daggers, among them a kris and a sgian dubh. Beside it hangs a one-hand clock in an oak case, its wooden gears turning and its foliot rocking, and a fat crystal ball on a carved stand. Three drinking horns serve as the knobs. It plays fantasy and tavern music, and actual-play tales of dungeons and dragons.
 
 Night slides across the map through the day. Every station in your log has a dart stuck in at its home, and the one you are listening to flies in with red flights and thunks into the parchment with a wobble.
 
 While the set is off, the crystal ball holds nothing but swirling fog. Tip the Power horn and it flashes gold, the fog clears, and the station, its home and what is playing come up in the glass.
 
-The bar keeps its own hours. Every half hour a full tankard of mead comes sliding down the bar and off to the left, and on the hour an empty drinking horn is tossed back across the room from the left. Out on the map, a British tall ship, a pirate ship and a Viking longship sail the open seas at their own times. Add `#mead` or `#horn` to the address to see them now. The rest you will have to find for yourself.
+The bar keeps its own hours. Every half hour a full tankard of mead comes sliding down the bar and off to the left, and on the hour an empty drinking horn is tossed back across the room from the left. Out on the map, a British tall ship, a pirate ship and a Viking longship are always at sea, each roaming its own open waters; the pirates sail out from Tortuga, marked with a skull and crossbones. Add `#mead` or `#horn` to the address to see them now. The rest you will have to find for yourself.
 
 ## Use
 
