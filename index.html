@@ -25,7 +25,7 @@ body.on #light{animation:flick 5s ease-in-out infinite}
 body.L-wide #app{height:100dvh;grid-template-columns:minmax(0,15fr) minmax(0,53fr) minmax(0,32fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"sign sign sign" "clock map ball" "hearth cellar scroll" "hearth horns ."}
 body.L-wide.D-desk #app{max-width:none;padding-left:max(14px,1vw);padding-right:max(10px,.5vw);column-gap:clamp(14px,1.4vw,30px);grid-template-columns:minmax(0,14fr) minmax(0,46fr) minmax(0,18fr) minmax(0,22fr);grid-template-areas:"sign sign sign scroll" "clock map ball scroll" "hearth . cellar scroll" "hearth horns cellar ."}
 body.L-wide #duo{display:contents}
-body.L-wide #clockBox{grid-area:clock;align-self:end}body.L-wide #ballBox{grid-area:ball;align-self:start}body.L-wide #mapbox{align-self:start;align-items:flex-start}
+body.L-wide #clockBox{grid-area:clock;align-self:start}body.L-wide #ballBox{grid-area:ball;align-self:start}body.L-wide #mapbox{align-self:start;align-items:flex-start}
 #hearthSpot,#cellar,#tavern{display:none}#hearthSpot{grid-area:hearth}#cellar{grid-area:cellar}#tavern{grid-area:tavern}
 body.L-wide #hearthSpot,body.L-wide #cellar{display:block;min-height:0}
 body.L-tall #tavern,body.L-short #tavern{display:block}
@@ -78,7 +78,7 @@ body.L-short #map{max-height:calc(100dvh - 24px)}
 /* the mug of mead thrown across on the hour */
 #mead,#flyHorn{visibility:hidden}#mead.fly,#flyHorn.fly{visibility:visible}
 /* the throws pass in front of the room but behind the wanted poster */
-#throws{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2;overflow:visible}#scroll{z-index:3}
+#throws{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2;overflow:visible}#scroll{z-index:3}#throwsTop{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:4;overflow:visible}
 .silver{fill:url(#silverG);stroke:#4a4e54;stroke-width:.8}
 .mug .foam{fill:#fbf3dc;stroke:#c9b48a}
 .ship .hull{stroke:#1a0c04;stroke-width:.7}.ship .mast{stroke:#2a1406;stroke-width:1}.ship .sail{stroke:#6a5a40;stroke-width:.45}.ship .wake{fill:none;stroke:#5a3a18;stroke-width:.7;opacity:.55}
@@ -257,8 +257,8 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
 
  <section id="horns" aria-label="Controls"></section>
  <div id="hearthSpot" aria-hidden="true"></div><div id="cellar" aria-hidden="true"></div>
- <section id="tavern" aria-hidden="true"><svg id="strip" viewBox="0 0 1000 400"></svg></section>
- <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="mead"></g><g id="flyHorn"></g></svg>
+ <section id="tavern" aria-hidden="true"><svg id="strip" viewBox="0 0 1000 460"></svg></section>
+ <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><g id="flyHorn"></g></svg>
 
  <section id="scroll" aria-label="Station log, a wanted poster">
   <div class="poster">
@@ -275,7 +275,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Thirteenth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Fourteenth printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -405,6 +405,8 @@ function counterArt(x0, x1, top, bot, u){
  h += `<rect class="footRail" x="${F(x0 + 16 * u)}" y="${F(ry)}" width="${F(x1 - x0)}" height="${F(7 * u)}" rx="${F(3 * u)}" stroke-width="${F(1.2 * u)}"/>`;
  h += `<rect class="barEnd" x="${F(x0 - 12 * u)}" y="${F(top + 14 * u)}" width="${F(24 * u)}" height="${F(bot - top)}" stroke-width="${F(2 * u)}"/>`;
  h += `<rect class="counterTop" x="${F(x0 - 16 * u)}" y="${F(top)}" width="${F(x1 - x0 + 20 * u)}" height="${F(22 * u)}" rx="${F(3 * u)}" stroke-width="${F(2 * u)}"/><rect x="${F(x0 - 14 * u)}" y="${F(top + 2 * u)}" width="${F(x1 - x0 + 16 * u)}" height="${F(2.6 * u)}" fill="#a06a3a" opacity=".45"/>`;
+ /* a little upturned lip at the end of the bar, where the half-hour mead takes off */
+ h += `<path class="counterTop barLip" d="M${F(x0 + 40 * u)} ${F(top)}Q${F(x0 - 4 * u)} ${F(top)} ${F(x0 - 17 * u)} ${F(top - 17 * u)}L${F(x0 - 24 * u)} ${F(top - 14 * u)}Q${F(x0 - 20 * u)} ${F(top + 6 * u)} ${F(x0 - 16 * u)} ${F(top + 22 * u)}H${F(x0 + 40 * u)}Z" stroke-width="${F(2 * u)}"/>`;
  return h;
 }
 /* flagstones on the floor round the hearth, up to the end of the bar */
@@ -467,20 +469,22 @@ function drawBg(){
 /* upright, and on a phone on its side: the hearth, the bar, the shelf of tankards and the barrels in a strip of their own */
 function drawStrip(){
  const st = $('strip'); if (document.body.classList.contains('L-wide')) { st.innerHTML = ''; return; }
- const r = rnd(23), H = 400, hb = 270;
+ const r = rnd(23), H = 460, hb = 330;
  let h = floorArt(318, H, 1) + hearthArt(24, 4, 240, H, r) + counterArt(318, 1012, hb, H, 1);
- h += `<rect class="shelf" x="320" y="150" width="380" height="12" stroke-width="2"/>`;
- [380, 470, 560, 650].forEach(x => h += tankOn(x, 150, .9, 'shelfTank'));
+ h += `<rect class="shelf" x="320" y="210" width="380" height="12" stroke-width="2"/>`;
+ [380, 470, 560, 650].forEach(x => h += tankOn(x, 210, .9, 'shelfTank'));
  h += barrelsArt(990 - 4.05 * 66, hb, 66);
  st.innerHTML = h;
 }
 /* the parchment's top edge and the top of the crystal ball's glass sit level on a big screen */
 function alignTops(){
- const mb = $('mapbox'), bb = $('ballBox'); mb.style.marginTop = ''; bb.style.marginTop = '';
+ const mb = $('mapbox'), bb = $('ballBox'), cb = $('clockBox'); mb.style.marginTop = ''; bb.style.marginTop = ''; cb.style.marginTop = '';
  if (!document.body.classList.contains('L-wide')) return;
  const fit = (el, vw, vh, y) => { const q = el.getBoundingClientRect(), f = Math.min(q.width / vw, q.height / vh); return q.top + (q.height - vh * f) / 2 + y * f; };
  const d = fit($('map'), 456, 218, 16) - fit($('ball'), 200, 210, 8);
  if (d > .5) bb.style.marginTop = d.toFixed(1) + 'px'; else if (d < -.5) mb.style.marginTop = (-d).toFixed(1) + 'px';
+ /* the clock hangs as high as the top of the map, so the fireplace under it can stand taller */
+ const c = fit($('map'), 456, 218, 16) - fit($('clock'), 160, 210, 0); if (c > .5) cb.style.marginTop = c.toFixed(1) + 'px';
 }
 
 /* ---------- the map: parchment, the known world, night sliding across, daggers at the corners ---------- */
@@ -633,30 +637,51 @@ function throwDart(g){
  w.animate([{transform: 'translate(34px,-40px) scale(1.7)', opacity: 0}, {transform: 'translate(0,0) scale(1)', opacity: 1}], {duration: 260, easing: 'cubic-bezier(.3,.0,.9,.6)', fill: 'backwards'});
  w.animate([{transform: 'rotate(0)'}, {transform: 'rotate(11deg)'}, {transform: 'rotate(-8deg)'}, {transform: 'rotate(5deg)'}, {transform: 'rotate(-3deg)'}, {transform: 'rotate(1deg)'}, {transform: 'rotate(0)'}], {duration: 1000, delay: 260, easing: 'ease-out'});
 }
-/* every half hour a full tankard of mead comes sliding along the bar from off to the right, behind the wanted poster, and off the screen to the left; it is the size the shelf tankards show on screen */
+/* every half hour a full tankard of mead comes sliding along the bar from off to the right, behind the wanted poster, rides up the little lip at the end of the bar and takes off into the distance, spilling a little; it is the size the shelf tankards show on screen */
 let meadFlying = false;
 const tankPx = () => { const q = [...document.querySelectorAll('.shelfTank')].map(e => e.getBoundingClientRect()).find(q => q.height > 0); return q ? q.height : 60; };
 /* where the top of the bar is on the screen right now: level with the top of the controls on a big screen, in the strip otherwise */
 function barTop(){
  if (document.body.classList.contains('L-wide')) { const W = 1000 * innerWidth / Math.max(1, innerHeight), s = Math.max(.42, Math.min(1, W / 1500)); return $('horns').getBoundingClientRect().top - 8 * s * innerHeight / 1000; }
- const q = $('strip').getBoundingClientRect(); return q.top + 270 * q.height / 400;
+ const q = $('strip').getBoundingClientRect(); return q.top + 330 * q.height / 460;
 }
 function throwMead(){
  if (meadFlying || document.hidden || reduced()) return;
+ const lip = document.querySelector((document.body.classList.contains('L-wide') ? '#bg' : '#strip') + ' .barLip');
+ const lq = lip ? lip.getBoundingClientRect() : null;
  meadFlying = true;
- const g = $('mead'), k = tankPx() / 96, T = 3600, t0 = performance.now(), x0 = innerWidth + 90 * k, x1 = -90 * k;
- g.innerHTML = MUG; g.classList.add('fly');
+ const g = $('mead'), sp = $('spill'), k = tankPx() / 96, t0 = performance.now(), W = innerWidth, x0 = W + 90 * k;
+ /* the lip: where the flat ends, the top of the curl, and its far edge */
+ const lr = lq && lq.width ? lq.right - lq.width * .35 : -60 * k, ll = lq && lq.width ? lq.left + lq.width * .12 : -80 * k, lt = lq && lq.width ? lq.top : 0;
+ const TS = 2700, TL = 260, TF = 1900, Dx = Math.min(Math.max(ll - 10, 60), W * .35), H1 = Math.min(innerHeight * .24, tankPx() * 3.6);
+ g.innerHTML = MUG; g.classList.add('fly'); sp.innerHTML = '';
+ const drops = []; let lastDrop = 0;
+ /* a few splashes of mead: thrown off the front rim, falling, fading fast */
+ const drop = (x, y, vx, vy, r, life) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', r.toFixed(1)); c.setAttribute('fill', '#e0a23a'); sp.appendChild(c); drops.push({c, x, y, vx, vy, life, born: performance.now()}); };
+ const rim = (x, y, rot, s) => { const a = rot * Math.PI / 180, lx = -40 * s, ly = -84 * s; return [x + lx * Math.cos(a) - ly * Math.sin(a), y + lx * Math.sin(a) + ly * Math.cos(a)]; };
  const step = now => {
-  const p = (now - t0) / T;
-  if (p >= 1) { g.classList.remove('fly'); meadFlying = false; return; }
-  /* shoved hard from the far end: it runs the length of the bar, rocking a little, and off the left-hand edge */
-  const q = 1 - Math.pow(1 - p, 1.35), x = x0 + (x1 - x0) * q, rot = Math.sin(p * 26) * 2.2 * (1 - p * .5);
-  g.setAttribute('transform', `translate(${x.toFixed(1)} ${(barTop() - 48 * k).toFixed(1)}) rotate(${rot.toFixed(2)} 0 ${(48).toFixed(0)}) scale(${k.toFixed(3)})`);
+  const t = now - t0; let x, y, rot = 0, f = 1, op = 1, phase;
+  const bt = barTop();
+  if (t < TS) { phase = 0; const p = t / TS, q = 1 - Math.pow(1 - p, 1.15); x = x0 + (lr - x0) * q; y = bt; rot = Math.sin(p * 26) * 2 * (1 - p * .6); }
+  else if (t < TS + TL) { phase = 1; const p = (t - TS) / TL, cx = ll + (lr - ll) * .25; x = (1 - p) * (1 - p) * lr + 2 * p * (1 - p) * cx + p * p * ll; y = (1 - p) * (1 - p) * bt + 2 * p * (1 - p) * bt + p * p * lt; rot = 24 * p; }
+  else if (t < TS + TL + TF) { phase = 2; const p = (t - TS - TL) / TF; x = ll - Dx * (1 - Math.pow(1 - p, 1.6)); y = lt - H1 * (1 - Math.pow(1 - p, 2)); rot = 24 + 150 * p; f = 1 - .86 * p; op = p < .55 ? 1 : Math.max(0, 1 - (p - .55) / .45); }
+  else { g.classList.remove('fly'); g.removeAttribute('opacity'); meadFlying = false; drops.forEach(d => d.c.remove()); return; }
+  g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${(k * f).toFixed(3)}) translate(0 -48)`);
+  g.setAttribute('opacity', op.toFixed(2));
+  /* spill: now and then on the bar, a burst at the take-off, a thin trail in the air */
+  const [rx, ry] = rim(x, y, rot, k * f);
+  if (phase === 0 && x < W && now - lastDrop > 380 && Math.random() < .5) { lastDrop = now; drop(rx, ry, 30 + Math.random() * 40, -40 - Math.random() * 40, (1.6 + Math.random()) * k * 2, 520); }
+  if (phase === 1 && !drops.burst) { drops.burst = 1; for (let i = 0; i < 6; i++) drop(rx, ry, -60 - Math.random() * 120, -90 - Math.random() * 120, (1.4 + Math.random() * 1.4) * k * 2, 700); }
+  if (phase === 2 && op > .2 && now - lastDrop > 140) { lastDrop = now; drop(rx, ry, -20 - Math.random() * 30, 10, (1 + Math.random()) * k * 2 * f, 500); }
+  for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i], a = (now - d.born) / d.life;
+   if (a >= 1) { d.c.remove(); drops.splice(i, 1); continue; }
+   const s = (now - d.born) / 1000, dy = d.y + d.vy * s + 420 * s * s, yy = phase === 0 ? Math.min(dy, bt) : dy;
+   d.c.setAttribute('cx', (d.x + d.vx * s).toFixed(1)); d.c.setAttribute('cy', yy.toFixed(1)); d.c.setAttribute('opacity', (.85 * (1 - a)).toFixed(2)); }
   requestAnimationFrame(step);
  };
  requestAnimationFrame(step);
 }
-/* on the hour a big empty drinking horn is tossed back from off to the left, tumbling across to the right and off behind the wanted poster */
+/* on the hour a big empty drinking horn is tossed back from off to the left, tumbling across to the right and off the screen, in front of the wanted poster pinned to the wall */
 let hornFlying = false;
 function throwHorn(){
  if (hornFlying || document.hidden || reduced()) return;
