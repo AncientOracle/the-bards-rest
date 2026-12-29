@@ -22,8 +22,8 @@ body.on #light{animation:flick 5s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:1}35%{opacity:.86}55%{opacity:.95}80%{opacity:.82}}
 #app{position:relative;z-index:1;display:grid;gap:clamp(8px,1.5vw,18px);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));margin:0 auto;max-width:1600px;min-height:100dvh}
 /* landscape, room to spare: one room. Desktop is the master: the clock over a standing hearth on the left, the map and the controls set into the bar, the crystal ball over the tankards and barrels, the wanted poster hard right. Tablet trims it to three columns, with the barrels behind the bar under the map and the poster under the ball */
-body.L-wide #app{height:100dvh;grid-template-columns:minmax(0,15fr) minmax(0,53fr) minmax(0,32fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"sign sign sign" "clock map ball" "hearth cellar scroll" "hearth horns scroll"}
-body.L-wide.D-desk #app{max-width:none;padding-left:max(14px,1vw);padding-right:max(10px,.5vw);column-gap:clamp(14px,1.4vw,30px);grid-template-columns:minmax(0,14fr) minmax(0,46fr) minmax(0,18fr) minmax(0,22fr);grid-template-areas:"sign sign sign scroll" "clock map ball scroll" "hearth . cellar scroll" "hearth horns cellar scroll"}
+body.L-wide #app{height:100dvh;grid-template-columns:minmax(0,15fr) minmax(0,53fr) minmax(0,32fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"sign sign sign" "clock map ball" "hearth cellar scroll" "hearth horns ."}
+body.L-wide.D-desk #app{max-width:none;padding-left:max(14px,1vw);padding-right:max(10px,.5vw);column-gap:clamp(14px,1.4vw,30px);grid-template-columns:minmax(0,14fr) minmax(0,46fr) minmax(0,18fr) minmax(0,22fr);grid-template-areas:"sign sign sign scroll" "clock map ball scroll" "hearth . cellar scroll" "hearth horns cellar ."}
 body.L-wide #duo{display:contents}
 body.L-wide #clockBox{grid-area:clock;align-self:end}body.L-wide #ballBox{grid-area:ball;align-self:start}body.L-wide #mapbox{align-self:start;align-items:flex-start}
 #hearthSpot,#cellar,#tavern{display:none}#hearthSpot{grid-area:hearth}#cellar{grid-area:cellar}#tavern{grid-area:tavern}
@@ -74,11 +74,15 @@ body.L-short #map{max-height:calc(100dvh - 24px)}
 /* the daggers that pin the corners */
 .dg .blade{fill:url(#steel);stroke:#3a3e44;stroke-width:.35}.dg .fuller{stroke:#f4f6f8;stroke-width:.35;opacity:.6}
 .dg .guard{fill:url(#ironG);stroke:#1e1a16;stroke-width:.35}.dg .grip{fill:#4a2a14;stroke:#1e0f06;stroke-width:.3}.dg .wrap{stroke:#2a1608;stroke-width:.45}
-.dg .pom{fill:url(#ironG);stroke:#1e1a16;stroke-width:.35}.dg .slit{stroke:#3a2410;stroke-width:.8;stroke-linecap:round}.dg .dsh{fill:#000;opacity:.45}
+.dg .pom{fill:url(#ironG);stroke:#1e1a16;stroke-width:.35}.dg .wood{fill:#6a3c18;stroke:#2a1406;stroke-width:.35}.dg .bone{fill:#e8dcc0;stroke:#7a6a4a;stroke-width:.35}.dg .brass{fill:#c9a24a;stroke:#5a3c0c;stroke-width:.3}.dg .slit{stroke:#3a2410;stroke-width:.8;stroke-linecap:round}.dg .dsh{fill:#000;opacity:.45}
 /* the mug of mead thrown across on the hour */
 #mead,#flyHorn{visibility:hidden}#mead.fly,#flyHorn.fly{visibility:visible}
+/* the throws pass in front of the room but behind the wanted poster */
+#throws{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2;overflow:visible}#scroll{z-index:3}
+.silver{fill:url(#silverG);stroke:#4a4e54;stroke-width:.8}
 .mug .foam{fill:#fbf3dc;stroke:#c9b48a}
-.drop{fill:#e8a83a;opacity:0}
+.ship .hull{stroke:#1a0c04;stroke-width:.7}.ship .mast{stroke:#2a1406;stroke-width:1}.ship .sail{stroke:#6a5a40;stroke-width:.45}.ship .wake{fill:none;stroke:#5a3a18;stroke-width:.7;opacity:.55}
+.brit .hull{fill:#6a3c18}.brit .band{stroke:#d8b048;stroke-width:1.3}.brit .sail{fill:#f4ecd6}.viking .hull{fill:#7a4a20}.viking .sail{fill:#efe3c4}.pirate .hull{fill:#1e1a18}.pirate .band{stroke:#7a1e14;stroke-width:1.3}.pirate .sail{fill:#55504a}
 
 /* ---------- the clock and the crystal ball ---------- */
 #duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(6px,1.2vw,14px);align-items:end}
@@ -253,6 +257,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
  <section id="horns" aria-label="Controls"></section>
  <div id="hearthSpot" aria-hidden="true"></div><div id="cellar" aria-hidden="true"></div>
  <section id="tavern" aria-hidden="true"><svg id="strip" viewBox="0 0 1000 400"></svg></section>
+ <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="mead"></g><g id="flyHorn"></g></svg>
 
  <section id="scroll" aria-label="Station log, a wanted poster">
   <div class="poster">
@@ -269,7 +274,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Eighth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Ninth printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -444,30 +449,25 @@ function drawBg(){
    for (let i = 0; i < 4; i++) h += tankOn(cx0 + cw * (i + .5) / 4 - 13 * ts, shB, ts, 'shelfTank');
    const bt = shB + 18 * s, br = Math.max(12, Math.min(80 * s, (hb - bt) / 3.78, cw / 4.15));
    h += barrelsArt(cx0 + (cw - 4.05 * br) / 2, hb, br);
-   /* and three more on the bar, under the map */
-   const bk = Math.max(.2, Math.min(ts, (hb - mapB.b - 14 * s) / 96)), mw = mapB.r - mapB.x;
-   [.6, .72, .84].forEach(f => h += tankOn(mapB.x + mw * f, hb, bk));
   } else {
-   /* Tablet: behind the bar, between the map and the controls, the barrels at the right and the tankards on a shelf and on the bar at the left */
+   /* Tablet: behind the bar, between the map and the controls, the barrels at the right and the tankards on a shelf at the left */
    const cx0 = cellB.x, cx1 = cellB.r, ch = hb - cellB.y;
    const br = Math.max(12, Math.min(80 * s, (ch - 6 * s) / 3.78, (cx1 - cx0) * .42 / 4.05)), px0 = cx1 - 4.05 * br - 4 * s;
    h += barrelsArt(px0, hb, br);
-   const lx0 = cx0 + 8 * s, lw = px0 - 18 * s - lx0, ts = Math.max(.18, Math.min(.9 * s, (ch - 34 * s) / 192, (lw / 4 - 8 * s) / 81)), shY = cellB.y + 96 * ts + 8 * s;
+   const lx0 = cx0 + 8 * s, lw = px0 - 18 * s - lx0, ts = Math.max(.18, Math.min(.9 * s, (ch - 30 * s) / 150, (lw / 4 - 8 * s) / 81)), shY = cellB.y + 96 * ts + 8 * s;
    h += `<rect class="shelf" x="${F(lx0 - 8 * s)}" y="${F(shY)}" width="${F(lw + 16 * s)}" height="${F(12 * s)}" stroke-width="${F(2 * s)}"/>`;
    for (let i = 0; i < 4; i++) h += tankOn(lx0 + lw * (i + .5) / 4 - 13 * ts, shY, ts, 'shelfTank');
-   for (let i = 0; i < 3; i++) h += tankOn(lx0 + lw * (i + .8) / 4 - 13 * ts, hb, ts);
   }
  }
  const bg = $('bg'); bg.setAttribute('viewBox', `0 0 ${W} ${H}`); bg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); bg.innerHTML = h;
 }
-/* upright, and on a phone on its side: the hearth, the bar, the tankards and the barrels in a strip of their own */
+/* upright, and on a phone on its side: the hearth, the bar, the shelf of tankards and the barrels in a strip of their own */
 function drawStrip(){
  const st = $('strip'); if (document.body.classList.contains('L-wide')) { st.innerHTML = ''; return; }
  const r = rnd(23), H = 400, hb = 270;
  let h = floorArt(318, H, 1) + hearthArt(24, 4, 240, H, r) + counterArt(318, 1012, hb, H, 1);
  h += `<rect class="shelf" x="320" y="150" width="380" height="12" stroke-width="2"/>`;
  [380, 470, 560, 650].forEach(x => h += tankOn(x, 150, .9, 'shelfTank'));
- [400, 510, 620].forEach(x => h += tankOn(x, hb, .9));
  h += barrelsArt(990 - 4.05 * 66, hb, 66);
  st.innerHTML = h;
 }
@@ -524,12 +524,32 @@ const ROSE = (() => {
  return `<g class="rose"><circle class="rring" cx="${cx}" cy="${cy}" r="${L - 3}"/><circle class="rring" cx="${cx}" cy="${cy}" r="${L - 4.4}"/><path class="rlight" d="${light}"/><path class="rdark" d="${dark}"/><circle class="rdark" cx="${cx}" cy="${cy}" r="1"/><text class="rn" x="${cx}" y="${f(cy - L - 1.6)}">N</text></g>`;
 })();
 /* a dagger driven into the wall through the parchment: tip at 0,0, pointing down into the wall at an angle */
-const DAGGER = `<g class="dg" filter="url(#dgShadow)">
+const DAGGER_PLAIN = `<g class="dg" filter="url(#dgShadow)">
  <path class="slit" d="M-2.5 .8L2.5 -.8"/>
  <path class="blade" d="M-1.5 0L1.5 0L2.2 -9L0 -11L-2.2 -9Z"/><path class="fuller" d="M0 -1V-8.6"/>
  <path class="guard" d="M-8 -10.2Q0 -12.6 8 -10.2L8.6 -12.2Q0 -14.4 -8.6 -12.2Z"/><circle class="guard" cx="-8.6" cy="-11.2" r="1.3"/><circle class="guard" cx="8.6" cy="-11.2" r="1.3"/>
  <path class="grip" d="M-1.9 -13L1.9 -13L1.6 -26L-1.6 -26Z"/>${[15,17.4,19.8,22.2,24.6].map(y => `<path class="wrap" d="M-1.9 -${y}L1.9 -${(y + 1.4).toFixed(1)}"/>`).join('')}
  <circle class="pom" cx="0" cy="-28.2" r="2.7"/><circle cx="-.8" cy="-29" r=".7" fill="#fff" opacity=".45"/></g>`;
+/* a kris: a wavy blade flaring at the base, an angled wooden grip */
+const DAGGER_KRIS = `<g class="dg" filter="url(#dgShadow)">
+ <path class="slit" d="M-2.2 .9L2.2 -.9"/>
+ <path class="blade" d="M0 0Q2 -1.5 1.3 -3.2Q.5 -4.8 2 -6.4Q3.2 -8 2.2 -9.6Q1.4 -11 2.4 -12.4L-2.2 -12.4Q-3.2 -11 -2.4 -9.6Q-1.6 -8 -2.8 -6.4Q-3.8 -4.8 -2.2 -3.2Q-1 -1.6 0 0Z"/>
+ <path class="guard" d="M-4.6 -12.2L3.4 -12.2L2.8 -13.8L-4.2 -14.4Z"/><ellipse class="guard" cx="-.2" cy="-14.8" rx="2.4" ry=".9"/>
+ <path class="wood" d="M-1.9 -15.2L1.6 -15.2Q2.6 -20 4.6 -23.6Q5.4 -25.6 3.2 -26.4Q1.6 -26.2 .6 -24.6Q-1.2 -20.4 -1.9 -15.2Z"/><path d="M.2 -17.5Q1.4 -20.4 3 -23.4" stroke="#c48a4a" stroke-width=".45" opacity=".6" fill="none"/></g>`;
+/* a rondel: a long narrow blade between two iron discs */
+const DAGGER_RONDEL = `<g class="dg" filter="url(#dgShadow)">
+ <path class="slit" d="M-1.8 .7L1.8 -.7"/>
+ <path class="blade" d="M0 0L1.2 -15L-1.2 -15Z"/><path class="fuller" d="M0 -1.4V-14"/>
+ <ellipse class="guard" cx="0" cy="-15.6" rx="3.8" ry="1.3"/>
+ <path class="grip" d="M-1.5 -16.6L1.5 -16.6L1.4 -26L-1.4 -26Z"/>${[18.4, 20.6, 22.8, 25].map(y => `<path class="wrap" d="M-1.5 -${y}L1.5 -${(y + 1.1).toFixed(1)}"/>`).join('')}
+ <ellipse class="pom" cx="0" cy="-27" rx="3.6" ry="1.3"/></g>`;
+/* a seax: a broad single-edged blade, no guard, a bone grip bound in brass */
+const DAGGER_SEAX = `<g class="dg" filter="url(#dgShadow)">
+ <path class="slit" d="M-2.6 .9L2.6 -.9"/>
+ <path class="blade" d="M0 0L2.8 -4.2L2.9 -12L-2.3 -12L-2.6 -2.6Z"/><path class="fuller" d="M1.6 -4.4V-11.4"/>
+ <rect class="brass" x="-2.6" y="-13.2" width="5.8" height="1.5" rx=".4"/>
+ <path class="bone" d="M-2.3 -13.2L2.9 -13.2L2.5 -24.6L-1.9 -24.6Z"/><path d="M-1 -15V-23M1.4 -15V-23" stroke="#b8a888" stroke-width=".35" opacity=".7"/>
+ <rect class="brass" x="-2.2" y="-26" width="5" height="1.6" rx=".5"/><circle class="brass" cx=".3" cy="-27" r="1.2"/></g>`;
 /* a throwing dart, tip in the map at 0,0, shaft up and to the right, three flights */
 const DART = `<ellipse class="dsh" cx="1.4" cy=".5" rx="2.2" ry=".7"/><path class="dsh" d="M.8 .8L9 -6.4L10.6 -6L1.8 1.2Z" opacity=".22"/>
  <circle class="lamp" r="2.4"/>
@@ -539,13 +559,19 @@ const DART = `<ellipse class="dsh" cx="1.4" cy=".5" rx="2.2" ry=".7"/><path clas
 const MUG = `<g class="mug" transform="translate(-12 -26)"><path d="M26 14Q52 14 52 40Q52 66 26 64" fill="none" stroke="#6a6e74" stroke-width="9"/><path class="pewter" d="M-26 0H26L23 72H-23Z"/><path class="pewter" d="M-29 -8H29V2H-29Z"/><path class="pewter" d="M-25 64H25V74H-25Z"/><path class="pewterHi" d="M-14 4V68"/><path d="M-24 22H24M-24 50H24" stroke="#3a3c40" stroke-width="2.4"/>
  <path class="foam" d="M-31 -5Q-34 -21 -19 -20Q-13 -32 0 -26Q10 -34 21 -24Q35 -26 31 -7Q27 -1 23 7Q19 -1 11 -2Q3 0 -4 -4Q-14 -8 -18 1Q-22 -5 -31 -5Z" stroke-width="1.2"/></g>`;
 /* the empty drinking horn, the same shape as the horn knobs, centred for spinning */
-const FLYHORN = `<g transform="translate(-2 16)"><path class="hBody" d="M-31 3Q-15 -7 -3 -9Q11 -15 21 -32Q25 -38 28 -40L30.5 -37.5Q29 -31 28 -25Q22 -4 5 7Q-12 17 -27 25Z"/><path class="hBand" d="M-20 -1L-15 19M-9 -5L-4 14M8 -12L14 0M17 -22L23 -14"/><path class="hTip" d="M27.4 -40.4L30.6 -38L33 -42.4L30 -44.8Z"/><circle class="hTip" cx="32.6" cy="-44.6" r="1.6"/><ellipse class="hRim" cx="-29" cy="14" rx="4" ry="11.5" transform="rotate(-26 -29 14)"/><ellipse cx="-28.4" cy="13.8" rx="2.2" ry="9" transform="rotate(-26 -28.4 13.8)" fill="#2a1406"/></g>`;
+const FLYHORN = `<g transform="translate(-78 30)">
+ <path class="hBody" d="M0 -22Q60 -26 110 -48Q134 -60 150 -72L156 -66Q141 -47 118 -27Q70 18 0 22Z" stroke-width="1.4"/>
+ <path d="M14 -18Q64 -20 112 -42" fill="none" stroke="#fff6dc" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+ <path class="silver" d="M0 -22Q6 -22.3 13 -22.8L13 22Q6 22 0 22Z"/><ellipse class="silver" cx="0" cy="0" rx="6.5" ry="22.6"/><ellipse cx="0.6" cy="0" rx="4.2" ry="19" fill="#2a1406"/>
+ <path class="silver" d="M139 -61L148 -68L154.5 -61.5L146 -53Z"/><path class="silver" d="M148 -68L150 -72L156 -66L154.5 -61.5Z"/><circle class="silver" cx="154" cy="-70" r="3.2"/>
+</g>`;
 function buildMap(){
  const svg = $('map');
  const graticule = [30,60,90,120,150,180,210,240,270,300,330].map(x => `<line class="mGrat" x1="${x}" y1="0" x2="${x}" y2="140"/>`).join('') + [20,50,80,110].map(y => `<line class="mGrat" x1="0" y1="${y}" x2="360" y2="${y}"/>`).join('');
  const land = LAND.map(l => `<polygon class="mLand" points="${l.split(' ').map(pt => P(...pt.split(',')).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
  const pp = parchPath();
- const corners = [[27, 27, 140], [393, 27, -140], [27, 179, 40], [393, 179, -40]];
+ /* each corner a different dagger from a different hand: some handles point in across the map, some out past its edge */
+ const corners = [[27, 27, -40, DAGGER_PLAIN], [393, 27, -150, DAGGER_KRIS], [27, 179, -70, DAGGER_RONDEL], [393, 179, 160, DAGGER_SEAX]];
  svg.innerHTML = `<defs>
   <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.3"/></filter>
   <filter id="dgShadow" x="-60%" y="-30%" width="220%" height="160%"><feDropShadow dx="2.2" dy="2.6" stdDeviation="1.1" flood-color="#000" flood-opacity=".6"/></filter>
@@ -562,15 +588,14 @@ function buildMap(){
  <path d="${pp}" fill="url(#parch)" stroke="#8a6a34" stroke-width=".6"/>
  <circle cx="340" cy="150" r="22" fill="url(#stain)"/><circle cx="70" cy="40" r="14" fill="url(#stain)"/>
  <g transform="translate(${MX} ${MY})"><g clip-path="url(#mClip)"><rect class="mSea" width="360" height="140"/>${graticule}${land}
+  <g id="mShips" aria-hidden="true"></g>
   <path id="mNight" class="mNight" filter="url(#mNightBlur)"/>${ROSE}
   <g id="mLore"><text class="dragons" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text><g clip-path="url(#mNightClip)" aria-hidden="true"><text class="dragons glow" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text></g><g class="serpent"><defs><clipPath id="mSeaClip"><rect x="228" y="100" width="72" height="31.5"/></clipPath></defs><path class="swater" d="M233 131.3q1.5-.8 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0M240 133.4q1.5-.6 3 0t3 0t3 0M262 133.6q1.5-.6 3 0t3 0t3 0t3 0M280 133.3q1.5-.6 3 0t3 0"/><g clip-path="url(#mSeaClip)"><g class="srise" id="mSrise"><path class="sbody" d="M247.8 131C247 127 246 124 244.5 121.2L243.5 119.8C242 119.2 239.5 119.6 237.5 120.6L236.8 121.4L239.4 121.6L237.4 122.6C239.5 122.9 241.4 123 242.6 123.4C243.6 126 244.4 128.5 245 131ZM251 131C252 122.5 261 122.5 262 131L259.8 131C259 125.5 254 125.5 253.2 131ZM265.5 131C266.5 124.5 273.5 124.5 274.5 131L272.6 131C272 127 268 127 267.4 131ZM278 131C279 127 282 125 284.5 125.8C286 126.3 285.5 128 284 127.6C282.6 127.2 281 128.5 280.2 131ZM284.5 125.8L287.6 123.6L286.5 126.7L288.2 127.7L285.4 127.4Z"/><path class="screst" d="M244.4 121.6L246.6 121.4L245.4 123.2L247.3 123.4L245.9 125L247.6 125.6L246.3 127M254 124.2L255 121.9L256.2 123.7L257.4 121.8L258.4 124.1M268.4 126.1L269.4 124.2L270.4 125.8L271.6 124.3L272.4 126.2"/><path class="shatch" d="M245.6 129.6l1.2-.4M245.1 127.6l1.1-.4M244.3 125.4l1-.4M253.6 129.4l1-.8M260 129.4l-1-.8M267.8 129.6l.9-.7M272.3 129.6l-.9-.7"/><circle class="seye" cx="241.4" cy="120.7" r=".38"/></g></g><g id="mSrip"><ellipse class="srip" cx="243.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="256.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="270" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="281.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="249" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="276" cy="131.3" rx="4.2" ry=".9"/></g></g></g>
-  <g id="mDarts"></g><g id="mDrops"></g>
-  <g id="mead">${MUG}</g><g id="flyHorn">${FLYHORN}</g></g>
+  <g id="mDarts"></g></g>
   <rect width="360" height="140" fill="none" stroke="#6e4f18" stroke-width=".7"/><rect x="-2.4" y="-2.4" width="364.8" height="144.8" fill="none" stroke="#6e4f18" stroke-width=".35"/>
  </g>
  <g transform="translate(210 26)"><path class="cart" d="M-48 -6H48Q44 0 48 6H-48Q-44 0 -48 -6Z"/><text class="cartT" x="0" y="2.5">THE KNOWN WORLD</text></g>
- ${corners.map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.35)">${DAGGER}</g>`).join('')}`;
- for (let i = 0; i < 12; i++) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'drop'); c.setAttribute('r', '.9'); $('mDrops').appendChild(c); }
+ ${corners.map(([x, y, a, d]) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.35)">${d}</g>`).join('')}`;
 }
 /* the sun's place now: the night side of the earth and which homes are in the dark */
 function sun(){
@@ -603,47 +628,90 @@ function throwDart(g){
  w.animate([{transform: 'translate(34px,-40px) scale(1.7)', opacity: 0}, {transform: 'translate(0,0) scale(1)', opacity: 1}], {duration: 260, easing: 'cubic-bezier(.3,.0,.9,.6)', fill: 'backwards'});
  w.animate([{transform: 'rotate(0)'}, {transform: 'rotate(11deg)'}, {transform: 'rotate(-8deg)'}, {transform: 'rotate(5deg)'}, {transform: 'rotate(-3deg)'}, {transform: 'rotate(1deg)'}, {transform: 'rotate(0)'}], {duration: 1000, delay: 260, easing: 'ease-out'});
 }
-/* every half hour a full tankard of mead is thrown from the bar, right to left, clean across the map, spinning and slopping; it is the size the shelf tankards show on screen */
+/* every half hour a full tankard of mead comes sliding along the bar from off to the right, behind the wanted poster, and off the screen to the left; it is the size the shelf tankards show on screen */
 let meadFlying = false;
-function mugScale(){
- const t = [...document.querySelectorAll('.shelfTank')].map(e => e.getBoundingClientRect()).find(q => q.height > 0), m = $('map').getBoundingClientRect();
- return t && m.width ? t.height / (96 * m.width / 420) : .4;
+const tankPx = () => { const q = [...document.querySelectorAll('.shelfTank')].map(e => e.getBoundingClientRect()).find(q => q.height > 0); return q ? q.height : 60; };
+/* where the top of the bar is on the screen right now: level with the top of the controls on a big screen, in the strip otherwise */
+function barTop(){
+ if (document.body.classList.contains('L-wide')) { const W = 1000 * innerWidth / Math.max(1, innerHeight), s = Math.max(.42, Math.min(1, W / 1500)); return $('horns').getBoundingClientRect().top - 8 * s * innerHeight / 1000; }
+ const q = $('strip').getBoundingClientRect(); return q.top + 270 * q.height / 400;
 }
 function throwMead(){
  if (meadFlying || document.hidden || reduced()) return;
  meadFlying = true;
- const g = $('mead'), drops = [...$('mDrops').children], dir = -1, mk = mugScale(), T = 4200, t0 = performance.now();
- const spill = drops.map((e, i) => ({e, t: .1 + i * .07, vx: (Math.random() - .5) * 6, life: 1.1}));
- g.classList.add('fly');
+ const g = $('mead'), k = tankPx() / 96, T = 3600, t0 = performance.now(), x0 = innerWidth + 90 * k, x1 = -90 * k;
+ g.innerHTML = MUG; g.classList.add('fly');
  const step = now => {
   const p = (now - t0) / T;
-  if (p >= 1.25) { g.classList.remove('fly'); drops.forEach(e => e.style.opacity = 0); meadFlying = false; return; }
-  /* chucked up from the bar below the map: in low at the foot, climbing and slowing, out over the top on the far side */
-  const q = Math.min(p, 1), x = 445 - q * 500, y = 158 - 200 * q + 28 * q * q - 18 * Math.sin(Math.PI * q), rot = dir * q * 720;
-  g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(1)}) scale(${mk.toFixed(3)})`);
-  spill.forEach(s => { const u = p - s.t; if (u < 0 || u > s.life) { s.e.style.opacity = 0; return; }
-   if (!s.x) { s.x = x; s.y = y - 4; }
-   s.e.setAttribute('cx', (s.x + s.vx * u * 10).toFixed(2)); s.e.setAttribute('cy', (s.y + 60 * u * u).toFixed(2)); s.e.style.opacity = (.9 * (1 - u / s.life)).toFixed(2); });
+  if (p >= 1) { g.classList.remove('fly'); meadFlying = false; return; }
+  /* shoved hard from the far end: it runs the length of the bar, rocking a little, and off the left-hand edge */
+  const q = 1 - Math.pow(1 - p, 1.35), x = x0 + (x1 - x0) * q, rot = Math.sin(p * 26) * 2.2 * (1 - p * .5);
+  g.setAttribute('transform', `translate(${x.toFixed(1)} ${(barTop() - 48 * k).toFixed(1)}) rotate(${rot.toFixed(2)} 0 ${(48).toFixed(0)}) scale(${k.toFixed(3)})`);
   requestAnimationFrame(step);
  };
  requestAnimationFrame(step);
 }
-/* on the hour a big empty drinking horn is thrown back the other way, left to right, dropping toward the bar */
+/* on the hour a big empty drinking horn is tossed back from off to the left, tumbling across to the right and off behind the wanted poster */
 let hornFlying = false;
 function throwHorn(){
  if (hornFlying || document.hidden || reduced()) return;
  hornFlying = true;
- const g = $('flyHorn'), dir = 1, T = 4600, t0 = performance.now();
- g.classList.add('fly');
+ const g = $('flyHorn'), k = tankPx() * 2.4 / 160, T = 4600, t0 = performance.now(), W = innerWidth, H = innerHeight;
+ g.innerHTML = FLYHORN; g.classList.add('fly');
  const step = now => {
   const p = (now - t0) / T;
   if (p >= 1) { g.classList.remove('fly'); hornFlying = false; return; }
-  /* tossed back: in over the top on the far side, dropping faster and faster, down off the foot of the map to the bar */
-  const x = -25 + p * 450, y = -18 + 26 * p + 150 * p * p, rot = dir * p * 540;
-  g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(1)}) scale(.62)`);
+  const x = -120 * k + (W + 240 * k) * p, y = H * .55 * (1 - p) + barTop() * p - Math.sin(Math.PI * p) * H * .32, rot = p * 540;
+  g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${k.toFixed(3)})`);
   requestAnimationFrame(step);
  };
  requestAnimationFrame(step);
+}
+/* ---------- two ships at sea, a British tall ship and a pirate ship: each sails the open water of the Atlantic, at random times along random lanes, and both heave to while the mead slides or the horn flies ---------- */
+const VIKING = `<g class="ship viking"><path class="wake" d="M-24 3q-4 -1.2 -8 0M-22 6.5q-5 -1.2 -10 0"/>
+ <path class="mast" d="M0 -2V-21"/><path class="sail" d="M-9 -20H9V-7Q0 -5 -9 -7Z"/><path d="M-4.5 -20V-5.9M4.5 -20V-5.9" stroke="#b8261c" stroke-width="3"/>
+ <path class="hull" d="M-18 -8Q-16 -2 -12 -1H12Q16 -2 18 -8Q19 -12 22.5 -11.5Q20.5 -9 19.5 -4.5Q16 4 10 5H-10Q-16 4 -19.5 -4.5Q-20.5 -9 -22.5 -11.5Q-19 -12 -18 -8Z"/>
+ ${[-9, -5, -1, 3, 7].map((x, i) => `<circle cx="${x}" cy="-1.2" r="1.7" fill="${i % 2 ? '#b8261c' : '#d8b048'}" stroke="#2a1406" stroke-width=".4"/>`).join('')}</g>`;
+const SHIP = (kind) => kind === 'viking' ? VIKING : `<g class="ship ${kind}"><path class="wake" d="M-24 4q-4 -1.2 -8 0M-22 7.5q-5 -1.2 -11 0"/>
+ <path class="mast" d="M18 -1L27 -8M-9 -2V-24M2 -2V-29M12 -2V-21"/>
+ <path class="sail" d="M-14 -23Q-9 -21 -4 -23V-15Q-9 -13 -14 -15Z"/><path class="sail" d="M-13 -13Q-9 -11 -5 -13V-5Q-9 -3 -13 -5Z"/>
+ <path class="sail" d="M-4 -28Q2 -26 8 -28V-19Q2 -17 -4 -19Z"/><path class="sail" d="M-3 -17Q2 -15 7 -17V-6Q2 -4 -3 -6Z"/>
+ <path class="sail" d="M8 -20Q12 -18.5 16 -20V-13Q12 -11.5 8 -13Z"/><path class="sail" d="M19 -2L26 -7.5L19 -9Z"/>
+ <path class="hull" d="M-21 -7H-12V-2H19Q17 4 10 6H-15Q-20 4 -21 -2Z"/><path class="band" d="M-20 .6H17"/>
+ ${kind === 'brit' ? '<path d="M2 -29L9 -30.6L2 -32.4Z" fill="#b8261c"/><rect x="-24" y="-12" width="5" height="3.4" fill="#fff" stroke="#6a5a40" stroke-width=".3"/><path d="M-21.5 -12V-8.6M-24 -10.3H-19" stroke="#b8261c" stroke-width=".9"/>' : '<rect x="2" y="-34" width="6" height="4" fill="#111"/><circle cx="5" cy="-32.2" r="1" fill="#eee"/>'}</g>`;
+/* the lanes, in the map's own units, all checked clear of land and the map's edges: down the middle of the Atlantic, the Caribbean toward Africa, the North and South Atlantic, England to the Cape and Australia, two in the Pacific and one in the Indian Ocean, and two Viking routes */
+const LANES = [[[144, 26], [140, 40], [146, 62], [156, 84], [154, 104], [146, 128]], [[116, 58], [130, 60], [146, 58], [158, 62]], [[132, 36], [148, 32], [168, 33]], [[188, 110], [170, 113], [150, 112], [134, 110]],
+ [[172, 33], [160, 42], [158, 58], [163, 76], [182, 96], [192, 117], [201, 119], [212, 116], [226, 112], [234, 104], [240, 94], [252, 91], [276, 92], [290, 97]], [[172, 33], [160, 42], [158, 58], [163, 76], [182, 96], [192, 117]],
+ [[40, 66], [70, 70], [90, 74]], [[240, 70], [256, 78], [272, 86]], [[318, 50], [330, 70], [345, 90]], [[184, 17], [166, 17], [150, 22], [132, 30]], [[184, 17], [168, 20], [164, 32], [162, 44], [164, 52]]];
+/* pirates sail anywhere there is open water; the British keep from England down Africa to the Cape and on to Australia; the Vikings go out round the north toward Iceland and Vinland, or south past Britain toward Iberia */
+const FLEET = [{kind: 'brit', lanes: [4, 5], k: .26}, {kind: 'pirate', lanes: [0, 1, 2, 3, 6, 7, 8], k: .26}, {kind: 'viking', lanes: [9, 10], k: .2}];
+const laneLen = L => L.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - L[i][0], q[1] - L[i][1]), 0);
+function lanePoint(L, d){ for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], s = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= s || i === L.length - 1) { const f = Math.min(1, d / s); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, b[0] - a[0]]; } d -= s; } return [...L[0], 1]; }
+function voyage(sh, midway){
+ const L0 = LANES[sh.lanes[Math.floor(Math.random() * sh.lanes.length)]], L = Math.random() < .5 ? L0 : [...L0].reverse();
+ sh.L = L; sh.len = laneLen(L); sh.speed = .45 + Math.random() * .35; sh.d = midway ? sh.len * (.2 + Math.random() * .5) : 0; sh.wait = 0;
+}
+function sailShips(){
+ const box = $('mShips'); if (!box) return;
+ box.innerHTML = FLEET.map((sh, i) => `<g id="ship${i}" opacity="0">${SHIP(sh.kind)}</g>`).join('');
+ /* one is already out when the set is opened; the other puts to sea a little later */
+ FLEET.forEach((sh, i) => { if (i === 0) voyage(sh, true); else { sh.L = null; sh.wait = 5 + Math.random() * 35; } });
+ let last = performance.now();
+ clearInterval(sailShips.t);
+ sailShips.t = setInterval(() => {
+  const now = performance.now(), dt = Math.min(1, (now - last) / 1000); last = now;
+  if (document.hidden) return;
+  const still = reduced(), hold = meadFlying || hornFlying, nearSerpent = (x, y) => surfaced && x > 220 && x < 305 && y > 92 && y < 136;
+  FLEET.forEach((sh, i) => {
+   const g = $('ship' + i); if (!g) return;
+   if (!sh.L) { if (!hold && (sh.wait -= dt) <= 0) voyage(sh); else { g.setAttribute('opacity', 0); return; } }
+   if (!hold && !still) { const [x0, y0] = lanePoint(sh.L, sh.d), [x1, y1] = lanePoint(sh.L, sh.d + sh.speed * dt); if (!nearSerpent(x1, y1) || nearSerpent(x0, y0)) sh.d += sh.speed * dt; }
+   if (sh.d >= sh.len) { sh.L = null; sh.wait = 10 + Math.random() * 70; g.setAttribute('opacity', 0); return; }
+   const [x, y, dx] = lanePoint(sh.L, sh.d), fade = Math.min(1, sh.d / 6, (sh.len - sh.d) / 6), bob = still ? 0 : Math.sin(now / 900 + i * 2) * 3;
+   g.setAttribute('opacity', fade.toFixed(2));
+   g.setAttribute('transform', `translate(${x.toFixed(2)} ${(y + (still ? 0 : Math.sin(now / 1300 + i) * .25)).toFixed(2)}) scale(${dx < 0 ? -sh.k : sh.k} ${sh.k}) rotate(${bob.toFixed(2)})`);
+  });
+ }, 100);
 }
 /* every half hour, at a quarter past and a quarter to, the sea dragon comes up in the southern ocean for half a minute, well clear of the mead */
 let surfaced = 0;
@@ -932,11 +1000,11 @@ function hashEggs(){ const h = location.hash.slice(1); if (h === 'mead') setTime
 addEventListener('hashchange', hashEggs);
 
 /* ---------- start ---------- */
-buildMap(); buildClock(); buildBall(); buildHorns(); layout();
+buildMap(); buildClock(); buildBall(); buildHorns(); layout(); sailShips();
 current = all().find(s => norm(s.url) === norm(store.get(K.last, ''))) || null;
 drawAll(); setHand(); requestAnimationFrame(works); requestAnimationFrame(mist); hashEggs();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-window.__bard = {tune: i => tune(all()[i]), power, throwMead, throwHorn, serpent, layout};
+window.__bard = {tune: i => tune(all()[i]), power, throwMead, throwHorn, serpent, layout, fleet: FLEET};
 }
 </script>
 </body>
