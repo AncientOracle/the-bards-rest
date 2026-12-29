@@ -1,0 +1,50 @@
+# The Bard's Rest
+
+A tavern on the edge of the known world, where the minstrels never stop and the tales run late.
+
+*Vibe-coded with Claude.*
+
+**Works on phones, tablets and desktops, held upright or sideways.** E-paper readers get a view of their own.
+
+A plank wall in a low tavern, a fire crackling in the stone hearth, wooden barrels behind the bar and heavy pewter tankards on the shelf. An old parchment map of the known world is pinned to the wall by four daggers. Beside it hangs a one-hand clock in an oak case, its wooden gears turning and its foliot rocking, and a fat crystal ball on a carved stand. Three drinking horns serve as the knobs. It plays fantasy and tavern music, and actual-play tales of dungeons and dragons.
+
+Night slides across the map through the day. Every station in your log has a dart stuck in at its home, and the one you are listening to flies in with red flights and thunks into the parchment with a wobble.
+
+While the set is off, the crystal ball holds nothing but swirling fog. Tip the Power horn and it flashes gold, the fog clears, and the station, its home and what is playing come up in the glass.
+
+The bar keeps its own hours. Every half hour a full tankard of mead is chucked from the bar across the map, and on the hour an empty drinking horn is tossed back. Add `#mead` or `#horn` to the address to see them now. The rest you will have to find for yourself.
+
+## Use
+
+- **Power:** tap the Power horn. It tips over when the set is on, and the jewel at its hub glows.
+- **Tune:** turn the Tune horn (drag it round, or use the arrow keys). It steps from station to station.
+- **Volume:** turn the Volume horn.
+- **Station log:** the wanted poster nailed to the wall. Tap a name to tune to it; the one you are hearing is stamped *Caught*. Pin a new station with its stream link and its home (country, and state for the United States), or unpin one you added with the x.
+- **View:** the View button on the poster picks the view. Auto follows your screen, or choose Desktop, Tablet, Phone or E-ink. E-ink is still black and white for e-paper readers, with nothing that moves. The set remembers your choice.
+
+The clock tells the hour the way the first mechanical clocks did, with a single hand. Each hour is split into quarters around the dial.
+
+## Stations
+
+Every built-in station and tale played in a browser over https when it was added.
+
+| Station | Home | Plays |
+|---|---|---|
+| Explorers Emporium Radio | Arizona | Celtic, Renfaire and adventure film music |
+| Early Music | Upper Austria, Austria | Medieval, Renaissance and Baroque |
+| CeltCast | South Holland, Netherlands | Celtic and pagan folk |
+| Radio Rivendell | Sweden | Fantasy music, day and night |
+| RPPR: Dark Sun, session one | United States | D&D actual play from Role Playing Public Radio (CC BY-NC-SA 3.0) |
+| RPPR: New World, session two | United States | D&D actual play from Role Playing Public Radio (CC BY-NC-SA 3.0) |
+| The Adventure Zone: Providence 4 | West Virginia | Actual play from the McElroys |
+
+Stations and tales belong to their makers. Streams can move or close; edit the `BUILT` list in `index.html` to change them.
+
+## Good to know
+
+- One file, `index.html`. Open it in a browser, or serve it from any static host.
+- Streams must be `https://`.
+- Tales play from the start and keep your place.
+- On iPhone and iPad, use the side buttons for loudness; a web page cannot set the device volume.
+- Now playing is read from the station's public status page where it publishes one.
+- Your log and a few other things are kept in your browser only.
