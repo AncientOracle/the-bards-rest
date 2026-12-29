@@ -109,11 +109,11 @@ body.L-short #clockBox svg,body.L-short #ballBox svg{max-height:170px}
 .flash{fill:url(#flashG);opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
 #readout{opacity:1;transition:opacity .9s ease-in .55s}body:not(.on) #readout{opacity:0;transition:opacity .4s}
 #readout{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;pointer-events:none;color:#f3eaff;text-shadow:0 0 6px rgba(200,150,255,.9),0 0 2px #000;padding:0 3%}
-#readout .rName{font:1.15em/1.05 var(--unc);overflow-wrap:anywhere}
+#readout .rName{font:1.15em/1.08 var(--unc);overflow-wrap:break-word;text-wrap:balance}
 #readout .rHome{font:italic .86em/1.2 var(--fell);opacity:.92;margin-top:.2em}
 #readout .rAir{font:.74em var(--fellsc);letter-spacing:.12em;margin-top:.3em;color:#ffd88a}
-#readout .rSong{font:.82em/1.15 var(--fell);margin-top:.25em;max-height:2.35em;overflow:hidden;opacity:.95}
-#readout.tight .rSong{display:none}#readout.tight .rHome{max-height:2.4em;overflow:hidden}#readout .rName{max-height:2.2em;overflow:hidden}
+#readout .rSong{font:.82em/1.15 var(--fell);margin-top:.25em;overflow-wrap:break-word;text-wrap:balance;opacity:.95}
+#readout .rHome{overflow-wrap:break-word;text-wrap:balance}
 
 /* ---------- the drinking-horn knobs ---------- */
 #horns{display:flex;justify-content:space-around;align-items:flex-end;gap:8px;padding:6px 4px 4px;background:linear-gradient(#4a2c16,#2c180a);border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,220,160,.12),0 6px 14px rgba(0,0,0,.55);border:1px solid #1a0c04}
@@ -275,7 +275,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Eleventh printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Twelfth printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -798,26 +798,37 @@ function buildBall(){
   <radialGradient id="fogG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2ecff" stop-opacity=".75"/><stop offset=".55" stop-color="#c8b8ec" stop-opacity=".42"/><stop offset="1" stop-color="#8a70c8" stop-opacity="0"/></radialGradient>
   <radialGradient id="flashG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0" stop-opacity="1"/><stop offset=".45" stop-color="#ffd24a" stop-opacity=".85"/><stop offset=".8" stop-color="#e8a020" stop-opacity=".35"/><stop offset="1" stop-color="#c88010" stop-opacity="0"/></radialGradient>
  </defs>
- <ellipse cx="100" cy="205" rx="34" ry="4" fill="#000" opacity=".5" filter="url(#soft)"/>
+ <ellipse cx="100" cy="205" rx="54" ry="4" fill="#000" opacity=".5" filter="url(#soft)"/>
  <circle class="ballGlass" cx="100" cy="88" r="80"/>
  <g id="mistG2"><ellipse class="mist" cx="88" cy="100" rx="62" ry="40"/><ellipse class="mist" cx="114" cy="78" rx="50" ry="32"/><ellipse class="mist" cx="96" cy="66" rx="34" ry="20"/></g><circle id="ballFlash" class="flash" cx="100" cy="88" r="78"/>
+ <clipPath id="glassClip"><circle cx="100" cy="88" r="77"/></clipPath><g id="runeLayer" clip-path="url(#glassClip)"></g>
  <circle class="ballRim" cx="100" cy="88" r="79.5"/>
  <ellipse cx="72" cy="52" rx="22" ry="12" fill="#fff" opacity=".28" transform="rotate(-30 72 52)"/><circle cx="62" cy="48" r="4" fill="#fff" opacity=".6"/>
- <path class="pewterBase" d="M62 207Q64 199 80 197H120Q136 199 138 207Z"/><g transform="translate(80 202.4)"><circle r="2.6" class="pewterBase" stroke-width=".7"/><circle r="1" fill="#e6e8ea" opacity=".55"/></g><g transform="translate(100 202.4)"><circle r="2.6" class="pewterBase" stroke-width=".7"/><circle r="1" fill="#e6e8ea" opacity=".55"/></g><g transform="translate(120 202.4)"><circle r="2.6" class="pewterBase" stroke-width=".7"/><circle r="1" fill="#e6e8ea" opacity=".55"/></g>
- <path class="pewterBase" d="M80 197.5Q82 192.5 93 191.5H107Q118 192.5 120 197.5Z"/>
- <path class="pewterBase" d="M95 179H105L108 191H92Z"/><path d="M97.5 180V190.5M100 180V190.8M102.5 180V190.5" stroke="#3a3c40" stroke-width=".6" opacity=".7"/>
- <ellipse class="pewterBase" cx="100" cy="179" rx="9.5" ry="3"/><ellipse class="pewterBase" cx="100" cy="176" rx="7" ry="2.2"/>
- <path class="pewterBase" d="M54 147Q100 165 146 147Q141 166 116 173H84Q59 166 54 147Z"/>
- <path d="M58.5 152.5Q100 169 141.5 152.5M61.5 158.5Q100 173 138.5 158.5" fill="none" stroke="#3a3c40" stroke-width=".8" opacity=".75"/>
- <path d="M63.3 159.0L65.7 155.4M69.7 160.5L72.1 156.9M76.1 161.8L78.5 158.2M82.5 162.7L84.9 159.1M88.9 163.3L91.3 159.7M95.3 163.7L97.7 160.1M101.7 163.7L104.1 160.1M108.1 163.4L110.5 159.8M114.5 162.8L116.9 159.2M120.9 161.9L123.3 158.3M127.3 160.7L129.7 157.1M133.7 159.1L136.1 155.5" fill="none" stroke="#3a3c40" stroke-width=".65" opacity=".6"/><g class="pewterBase" stroke-width=".5"><circle cx="57.7" cy="148.4" r="1.7"/><circle cx="64.7" cy="150.7" r="1.7"/><circle cx="71.8" cy="152.6" r="1.7"/><circle cx="78.8" cy="154.1" r="1.7"/><circle cx="85.9" cy="155.2" r="1.7"/><circle cx="93.0" cy="155.8" r="1.7"/><circle cx="100.0" cy="156.0" r="1.7"/><circle cx="107.1" cy="155.8" r="1.7"/><circle cx="114.1" cy="155.2" r="1.7"/><circle cx="121.2" cy="154.1" r="1.7"/><circle cx="128.2" cy="152.6" r="1.7"/><circle cx="135.3" cy="150.7" r="1.7"/><circle cx="142.4" cy="148.4" r="1.7"/></g>`;
+ <path class="pewterBase" d="M48 207Q50 198 70 196H130Q150 198 152 207Z"/><g transform="translate(74 202)"><circle r="2.8" class="pewterBase" stroke-width=".7"/><circle r="1.1" fill="#e6e8ea" opacity=".55"/></g><g transform="translate(100 202)"><circle r="2.8" class="pewterBase" stroke-width=".7"/><circle r="1.1" fill="#e6e8ea" opacity=".55"/></g><g transform="translate(126 202)"><circle r="2.8" class="pewterBase" stroke-width=".7"/><circle r="1.1" fill="#e6e8ea" opacity=".55"/></g>
+ <path class="pewterBase" d="M72 196.5Q75 191 90 190H110Q125 191 128 196.5Z"/>
+ <path class="pewterBase" d="M95 180H105L109 190.5H91Z"/><path d="M97.5 181V190M100 181V190.3M102.5 181V190" stroke="#3a3c40" stroke-width=".6" opacity=".7"/>
+ <ellipse class="pewterBase" cx="100" cy="179.5" rx="10.5" ry="3"/><ellipse class="pewterBase" cx="100" cy="176.2" rx="8" ry="2.3"/>
+ <path class="pewterBase" d="M29 128Q100 152 171 128Q166 160 124 173.5H76Q34 160 29 128Z"/>
+ <path d="M31 135Q100 157 169 135M38 145Q100 166 162 145" fill="none" stroke="#3a3c40" stroke-width=".8" opacity=".75"/>
+ <path d="M45.8 146.4L41.5 138.5M52.7 148.3L49.1 140.5M59.5 149.9L56.7 142.2M66.3 151.3L64.2 143.7M73.1 152.5L71.8 144.9M79.9 153.4L79.4 145.8M86.8 154.0L87.0 146.5M93.6 154.4L94.6 146.9M100.4 154.5L102.2 147.0M107.2 154.4L109.8 146.9M114.0 154.0L117.4 146.5M120.9 153.4L125.0 145.8M127.7 152.5L132.6 144.9M134.5 151.3L140.1 143.7M141.3 149.9L147.7 142.2M148.1 148.3L155.3 140.5M155.0 146.4L162.9 138.5" fill="none" stroke="#3a3c40" stroke-width=".65" opacity=".6"/>
+ <path d="M42 150Q52 163 72 169" fill="none" stroke="#eef0f2" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
+ <g class="pewterBase" stroke-width=".5"><circle cx="33.3" cy="129.4" r="1.9"/><circle cx="40.7" cy="131.6" r="1.9"/><circle cx="48.1" cy="133.6" r="1.9"/><circle cx="55.5" cy="135.3" r="1.9"/><circle cx="62.9" cy="136.7" r="1.9"/><circle cx="70.3" cy="137.9" r="1.9"/><circle cx="77.8" cy="138.8" r="1.9"/><circle cx="85.2" cy="139.5" r="1.9"/><circle cx="92.6" cy="139.9" r="1.9"/><circle cx="100.0" cy="140.0" r="1.9"/><circle cx="107.4" cy="139.9" r="1.9"/><circle cx="114.8" cy="139.5" r="1.9"/><circle cx="122.2" cy="138.8" r="1.9"/><circle cx="129.7" cy="137.9" r="1.9"/><circle cx="137.1" cy="136.7" r="1.9"/><circle cx="144.5" cy="135.3" r="1.9"/><circle cx="151.9" cy="133.6" r="1.9"/><circle cx="159.3" cy="131.6" r="1.9"/><circle cx="166.7" cy="129.4" r="1.9"/></g>`;
 }
 function sizeReadout(){
  const s = $('ball'), box = $('ballBox'), r = $('readout'); if (!s || !s.getBoundingClientRect) return;
  const b = s.getBoundingClientRect(), bb = box.getBoundingClientRect(); if (!b.width) return;
  /* the drawing is fitted inside the box, so find the globe's own centre and size */
  const k = Math.min(b.width / 200, b.height / 210), ox = b.left + (b.width - 200 * k) / 2, oy = b.top + (b.height - 210 * k) / 2, d = 128 * k;
- r.style.width = d + 'px'; r.style.height = d + 'px'; r.style.left = (ox - bb.left + 100 * k) + 'px'; r.style.top = (oy - bb.top + (88 - 64) * k) + 'px';
- r.style.fontSize = Math.max(7.5, Math.min(17, d / 8.6)) + 'px'; r.classList.toggle('tight', d < 120);
+ /* the words keep to the middle of the glass, between the two lanes of runes */
+ r.style.width = 100 * k + 'px'; r.style.height = 108 * k + 'px'; r.style.left = (ox - bb.left + 100 * k) + 'px'; r.style.top = (oy - bb.top + 26 * k) + 'px';
+ r.dataset.fs = Math.max(7.5, Math.min(17, d / 8.6)); r.classList.toggle('tight', d < 120);
+ fitReadout();
+}
+function fitReadout(){
+ /* start at the full size and step down only as far as needed, so every word shows */
+ const r = $('readout'); if (!r || !r.dataset.fs) return;
+ let fs = +r.dataset.fs; r.style.fontSize = fs + 'px';
+ for (let i = 0; i < 24 && fs > 6 && (r.scrollHeight > r.clientHeight + 1 || r.scrollWidth > r.clientWidth + 1); i++) { fs -= .5; r.style.fontSize = fs + 'px'; }
 }
 let mistT = 0;
 function mist(now){
@@ -904,17 +915,27 @@ const silent = () => 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8A
 let unlocked = false, failed = '', song = '', metaTimer = 0;
 /* ---------- the runes: while a station plays, the 24 staves of the Elder Futhark rise one at a time out of the crystal ball, glowing gold, and fade; drawn as strokes so every screen shows the true Elder shapes ---------- */
 const FUTHARK = ['M1 0V10M1 2L5 0M1 5L5 3', 'M1 10V0L5 3V10', 'M1 0V10M1 3L4 5L1 7', 'M1 0V10M1 1L5 3M1 4L5 6', 'M1 10V0L4 2L1 4L5 10', 'M4.5 1L1.5 3.5L4.5 6', 'M1 1L5 9M5 1L1 9', 'M1 10V0L4 2L1 4',
- 'M1 0V10M5 0V10M1 4L5 6', 'M3 0V10M1.5 3.5L4.5 6', 'M3 0V10', 'M3.5 1L1 3.5L3.5 6M2.5 4L5 6.5L2.5 9', 'M3 0V10M3 0L5 2M3 10L1 8', 'M1.5 0V10M1.5 0L4 2.5V3.5M1.5 10L4 7.5V6.5', 'M3 0V10M3 4L1 1M3 4L5 1', 'M5 1L1 4L5 6L1 9',
+ 'M1 0V10M5 0V10M1 4L5 6', 'M3 0V10M1.5 3.5L4.5 6', 'M3 0V10', 'M2 1L0 3.5L2 6M3.4 4L5.4 6.5L3.4 9', 'M3 0V10M3 0L5 2M3 10L1 8', 'M1.5 0V10M1.5 0L4 2.5V3.5M1.5 10L4 7.5V6.5', 'M3 0V10M3 4L1 1M3 4L5 1', 'M4.6 0.5L1.4 4.4L4.6 5.6L1.4 9.5',
  'M3 0V10M1 3L3 0L5 3', 'M1 0V10L4.5 7.5L1 5L4.5 2.5L1 0', 'M1 10V0L3 3L5 0V10', 'M1 10V0L5 5M5 10V0L1 5', 'M2 10V0L5 3', 'M3 2L5 5L3 8L1 5Z', 'M1 1L5 9V1L1 9Z', 'M1 10L5 4L3 1L1 4L5 10'];
-let runeBag = [];
+let runeBag = [], runeLast = [];
+function nextRune(){
+ if (!runeBag.length) { runeBag = FUTHARK.map((_, i) => i); for (let i = runeBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [runeBag[i], runeBag[j]] = [runeBag[j], runeBag[i]]; } }
+ let k = runeBag.length - 1;
+ for (let j = runeBag.length - 1; j >= 0; j--) if (!runeLast.includes(runeBag[j])) { k = j; break; }
+ const r = runeBag.splice(k, 1)[0];
+ runeLast.push(r); if (runeLast.length > 6) runeLast.shift();
+ return r;
+}
+let runeSide = 0;
 function riseRune(){
  if (!on || reduced() || document.hidden) return;
- const ball = $('ball'); if (!ball) return;
- if (!runeBag.length) runeBag = FUTHARK.map((_, i) => i).sort(() => Math.random() - .5);
- const d = FUTHARK[runeBag.pop()], x = 74 + Math.random() * 52, dx = (Math.random() - .5) * 22, g = document.createElementNS(NS, 'g');
+ const layer = $('runeLayer'); if (!layer) return;
+ /* the runes rise inside the glass in two lanes, either side of the words, from the bottom of the ball, and are gone before the top */
+ runeSide ^= 1;
+ const d = FUTHARK[nextRune()], x = (runeSide ? 40 : 160) + (Math.random() - .5) * 4, dx = (Math.random() - .5) * 3, g = document.createElementNS(NS, 'g');
  g.setAttribute('class', 'rune'); g.innerHTML = `<path d="${d}" transform="translate(-4.2 -7) scale(1.4)"/>`;
- ball.appendChild(g);
- const a = g.animate ? g.animate([{transform: `translate(${x}px, 30px)`, opacity: 0}, {opacity: .8, offset: .22}, {opacity: .7, offset: .7}, {transform: `translate(${x + dx}px, -46px)`, opacity: 0}], {duration: 5600, easing: 'ease-out'}) : null;
+ layer.appendChild(g);
+ const a = g.animate ? g.animate([{transform: `translate(${x}px, 116px)`, opacity: 0}, {opacity: .8, offset: .2}, {opacity: .7, offset: .65}, {transform: `translate(${x + dx}px, 50px)`, opacity: 0}], {duration: 5600, easing: 'linear'}) : null;
  if (a) a.onfinish = () => g.remove(); else setTimeout(() => g.remove(), 100);
 }
 setInterval(riseRune, 1700);
@@ -966,6 +987,7 @@ function readout(){
  set('rName', current.name); set('rHome', home(current));
  set('rAir', failed === current.url ? 'NO SIGNAL' : au.paused || au.readyState < 3 ? 'SEEKING' : current.kind === 'tale' ? 'TELLING' : 'ON AIR');
  set('rSong', song || (current.kind === 'music' ? current.what || '' : ''));
+ fitReadout();
 }
 
 /* ---------- the scroll ---------- */
@@ -1031,7 +1053,7 @@ buildMap(); buildClock(); buildBall(); buildHorns(); layout(); sailShips();
 current = all().find(s => norm(s.url) === norm(store.get(K.last, ''))) || null;
 drawAll(); setHand(); requestAnimationFrame(works); requestAnimationFrame(mist); hashEggs();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-window.__bard = {tune: i => tune(all()[i]), power, throwMead, throwHorn, serpent, layout, fleet: FLEET, futhark: FUTHARK};
+window.__bard = {tune: i => tune(all()[i]), power, throwMead, throwHorn, serpent, layout, fleet: FLEET, futhark: FUTHARK, nextRune};
 }
 </script>
 </body>
