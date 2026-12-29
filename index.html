@@ -177,10 +177,9 @@ body.eink #bg{display:none}
 .rod{position:relative;height:18px;flex:none;margin:0 -14px;border-radius:9px;background:linear-gradient(#3a1d0a,#8a5a2e 40%,#5a3416 70%,#2a1406);z-index:2}
 .rod::before,.rod::after{content:"";position:absolute;top:-5px;width:22px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c9a24a,#7a5a22 60%,#3a2808)}
 .rod::before{left:-12px}.rod::after{right:-12px}
-.unroll{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.4,0,.2,1)}
-.procl.unrolled .unroll{grid-template-rows:1fr}
-.decree{min-height:0;overflow:hidden;max-height:calc(90dvh - 40px);background:linear-gradient(90deg,rgba(120,80,30,.3),transparent 7%,transparent 93%,rgba(120,80,30,.3)),linear-gradient(#f0e2ba,#e3cb93);color:var(--ink);padding:0 22px;position:relative}
-.procl.open-done .decree{overflow:auto;overscroll-behavior:contain}
+.unroll{display:block}
+.decree{height:0;transition:height .65s cubic-bezier(.4,0,.2,1);overflow:hidden;max-height:calc(90dvh - 40px);background:linear-gradient(90deg,rgba(120,80,30,.3),transparent 7%,transparent 93%,rgba(120,80,30,.3)),linear-gradient(#f0e2ba,#e3cb93);color:var(--ink);padding:0 22px;position:relative}
+.procl.open-done .decree{height:auto;overflow:auto;overscroll-behavior:contain}
 .decree>:first-child{margin-top:16px}.decree>:last-child{margin-bottom:18px}
 .decree .hear{font:italic 1em var(--fell);text-align:center;margin:0;color:#5a2a0c}
 .decree h2{font:1.6em/1.1 var(--unc);margin:.1em 0 .1em;color:#5a140a;text-align:center}
@@ -787,9 +786,13 @@ function drawAll(thunk){ drawScroll(); drawMap(thunk); setHornAngles(); readout(
 const pop = id => { $(id).classList.add('open'); }, shut = id => $(id).classList.remove('open');
 /* the proclamation unrolls from the top rod; closing rolls it back up before it goes */
 let rollT = 0;
-function openDecree(){ clearTimeout(rollT); $('fErr').textContent = ''; pop('addPop'); const pr = $('procl'); pr.classList.remove('open-done');
- requestAnimationFrame(() => requestAnimationFrame(() => pr.classList.add('unrolled'))); rollT = setTimeout(() => { pr.classList.add('open-done'); $('fName').focus(); }, 680); }
-function closeDecree(){ clearTimeout(rollT); const pr = $('procl'); pr.classList.remove('open-done', 'unrolled'); rollT = setTimeout(() => shut('addPop'), reduced() || document.body.classList.contains('eink') ? 0 : 660); }
+function openDecree(){ clearTimeout(rollT); $('fErr').textContent = ''; pop('addPop'); const pr = $('procl'), d = $('addForm'); pr.classList.remove('open-done');
+ const still = reduced() || document.body.classList.contains('eink'); d.style.transition = still ? 'none' : ''; d.style.height = '0px';
+ requestAnimationFrame(() => requestAnimationFrame(() => { d.style.height = Math.min(d.scrollHeight, d.parentNode.parentNode.parentNode.clientHeight * .9 - 40) + 'px'; pr.classList.add('unrolled'); }));
+ rollT = setTimeout(() => { pr.classList.add('open-done'); d.style.height = ''; $('fName').focus(); }, still ? 40 : 680); }
+function closeDecree(){ clearTimeout(rollT); const pr = $('procl'), d = $('addForm'); const still = reduced() || document.body.classList.contains('eink');
+ d.style.transition = 'none'; d.style.height = d.offsetHeight + 'px'; pr.classList.remove('open-done', 'unrolled'); void d.offsetHeight;
+ d.style.transition = still ? 'none' : ''; d.style.height = '0px'; rollT = setTimeout(() => shut('addPop'), still ? 0 : 660); }
 $('addBtn').addEventListener('click', openDecree);
 $('fCancel').addEventListener('click', closeDecree);
 $('addForm').addEventListener('submit', e => {
