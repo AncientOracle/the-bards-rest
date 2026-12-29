@@ -915,7 +915,7 @@ const VIEWS = [['auto', 'Choose for me'], ['desktop', 'Desktop'], ['tablet', 'Ta
 function drawViews(){ $('viewOpts').innerHTML = VIEWS.map(([k, t]) => `<button class="tag opt${view === k ? ' sel' : ''}" type="button" data-v="${k}">${t}</button>`).join(''); }
 document.addEventListener('click', e => { if (e.target.closest('#viewBtn')) { drawViews(); pop('viewPop'); } });
 $('vClose').addEventListener('click', () => shut('viewPop'));
-$('viewOpts').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v; store.set(K.view, view); drawViews(); layout(); drawMap(); });
+$('viewOpts').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v; store.set(K.view, view); drawViews(); shut('viewPop'); layout(); drawMap(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('addPop').classList.contains('open')) closeDecree(); shut('viewPop'); } });
 document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => { if (e.target === p) p.id === 'addPop' ? closeDecree() : shut(p.id); }));
 
