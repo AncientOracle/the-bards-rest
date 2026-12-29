@@ -25,6 +25,9 @@ body.on #light{animation:flick 5s ease-in-out infinite}
 body.L-wide #app{height:100dvh;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"sign sign" "map duo" "map scroll" "horns scroll"}
 /* upright: everything in one column, the page scrolls */
 body.L-tall #app{grid-template-columns:minmax(0,1fr);grid-template-areas:"sign" "map" "duo" "horns" "scroll";max-width:900px}
+body.L-tall.D-phone #app{max-width:460px}
+body.L-wide.D-tablet #app{max-width:1280px}
+body.L-wide.D-desk #app{max-width:1340px}
 /* a phone on its side: little height, so the sign goes small and the right side scrolls on its own */
 body.L-short #app{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"map sign" "map duo" "map horns" "map scroll";gap:8px;align-items:start}
 body.L-short #mapbox{position:sticky;top:max(8px,env(safe-area-inset-top));height:calc(100dvh - 20px);align-self:start}
@@ -50,7 +53,7 @@ body.L-short #map{max-height:calc(100dvh - 24px)}
 .mNight{fill:#14173a;opacity:.32;pointer-events:none}
 .rose .rring{fill:none;stroke:#6e4f18;stroke-width:.4;stroke-opacity:.8}.rose .rdark{fill:#6e4f18}.rose .rlight{fill:#ead59e;stroke:#6e4f18;stroke-width:.3}.rose .rn{font:6px var(--fellsc);fill:#6e4f18;text-anchor:middle}
 .dragons{font:400 10.6px 'Parisienne',cursive;fill:#6b4420;opacity:.66;text-anchor:middle;transition:fill 2s,opacity 2s}
-#mLore.dusk .dragons{fill:#ffc93c;stroke:#5a2e02;stroke-width:.42px;paint-order:stroke;opacity:1;filter:drop-shadow(0 0 1.4px rgba(255,205,90,1)) drop-shadow(0 0 3px rgba(255,160,30,.9))}
+.dragons.glow{fill:#ffc93c;stroke:#5a2e02;stroke-width:.42px;paint-order:stroke;opacity:1;filter:drop-shadow(0 0 1.4px rgba(255,205,90,1)) drop-shadow(0 0 3px rgba(255,160,30,.9))}
 .serpent .sbody{fill:#b08a4e;stroke:#3a1e08;stroke-width:.6;stroke-linejoin:round}.serpent .screst,.serpent .shatch{fill:none;stroke:#3a1e08;stroke-width:.45;stroke-linejoin:round}.serpent .swater{fill:none;stroke:#4a2a10;stroke-width:.4;opacity:.8}.serpent .seye{fill:#2a1606}
 .srise{transform:translateY(14px);transition:transform .5s cubic-bezier(.6,0,.95,.45)}.srise.up{transform:none;transition:transform 1.7s cubic-bezier(.2,.75,.35,1.12)}
 .srip{fill:none;stroke:#4a2a10;stroke-width:.35;opacity:0;transform-box:fill-box;transform-origin:center}
@@ -131,6 +134,8 @@ body.L-tall .sheet{max-height:none}
 .entries li.cur .caught{display:inline-block}
 .sheet h3{font:.95em var(--fellsc);letter-spacing:.14em;margin:.7em 0 .2em;color:#6b3a12;border-bottom:1px solid rgba(107,58,18,.35)}
 .entries{list-style:none;margin:0;padding:0}
+body.L-wide.D-desk .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
 .entries li{display:flex;align-items:center;gap:6px;border-bottom:1px dotted rgba(90,50,10,.3)}
 .entries button.tune{flex:1;display:flex;align-items:center;gap:8px;text-align:left;background:none;border:0;padding:8px 2px;min-height:44px;color:inherit;font:inherit;cursor:pointer}
 .entries .nm{font:1.02em var(--fell);display:block}.entries .hm{font:italic .82em var(--fell);opacity:.78;display:block}
@@ -201,7 +206,7 @@ body.eink #light,body.eink .flash,body.eink #mead,body.eink .srip{display:none}
 body.eink *{animation:none!important;transition:none!important}
 body.eink .signName{fill:#000;stroke:none}body.eink .signSub{fill:#000}
 body.eink .mLand{fill:#d8d8d8;stroke:#000}body.eink .mSea{fill:#fff}body.eink .mNight{fill:#000;opacity:.12}body.eink .mGrat{stroke:#999}
-body.eink .dragons,body.eink #mLore.dusk .dragons{fill:#000;stroke:none;filter:none;opacity:1}
+body.eink .dragons,body.eink .dragons.glow{fill:#000;stroke:none;filter:none;opacity:1}
 body.eink .dart .fl,body.eink .dart .fl2{fill:#fff;stroke:#000}body.eink .dart.tuned .fl,body.eink .dart.tuned .fl2{fill:#000}body.eink .dart .lamp{display:none}body.eink .dart .shaft{stroke:#000}
 body.eink #horns{background:#fff;border:2px solid #000;box-shadow:none}body.eink .horn .lab{color:#000}
 body.eink .poster{background:#fff;transform:none;clip-path:none;border:2px solid #000}body.eink #scroll{filter:none}body.eink .wanted,body.eink .reward,body.eink .caught{color:#000;border-color:#000;text-shadow:none}
@@ -257,15 +262,15 @@ body.eink #signBoard rect{fill:#fff}body.eink .mark,body.eink .mark.on{stroke:#0
     <h2 class="wanted" aria-label="Wanted"><span aria-hidden="true">WAN<svg class="tdag" viewBox="0 0 40 92"><defs><linearGradient id="tdSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d848c"/><stop offset=".45" stop-color="#eef1f3"/><stop offset="1" stop-color="#5e646c"/></linearGradient><linearGradient id="tdIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a625a"/><stop offset="1" stop-color="#1e1a16"/></linearGradient></defs><circle cx="20" cy="6.5" r="5" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".8"/><circle cx="18.4" cy="5" r="1.4" fill="#fff" opacity=".4"/><path d="M16.4 11H23.6L23 27H17Z" fill="#5a3216" stroke="#1e0f06" stroke-width=".8"/><path d="M16.6 14L23.4 16M16.6 18L23.4 20M16.6 22L23.4 24" stroke="#2a1608" stroke-width="1.1"/><path d="M.6 26.6Q20 23.4 39.4 26.6L39.8 34Q20 31.2 .2 34Z" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".8"/><circle cx="1.6" cy="30.2" r="2.6" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".6"/><circle cx="38.4" cy="30.2" r="2.6" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".6"/><ellipse cx="20" cy="83" rx="13" ry="5" fill="#6b4418" opacity=".22"/><path d="M8.6 82.6L4.6 86.6M31.4 82.2L35.6 85.8M14 85.4L12 90.4M26.4 85.2L28.8 90M20 86.4V91.4" stroke="#6b3e14" stroke-width=".9" opacity=".8" stroke-linecap="round"/><path d="M16 32.6H24L23.4 82H16.6Z" fill="url(#tdSteel)" stroke="#2e3238" stroke-width=".8"/><path d="M20 35V80.6" stroke="#fff" stroke-width=".9" opacity=".55"/><path d="M9.4 82.4Q20 87.4 30.6 82Q20 84.6 9.4 82.4Z" fill="#160802"/><path d="M9 81.6Q14 79.4 17 80.6L16.6 82.2Q13 81.4 9 81.6ZM31 81.2Q26 79.2 23 80.6L23.4 82.2Q27 81.2 31 81.2Z" fill="#f3e2b6" stroke="#8a5a20" stroke-width=".5"/><path d="M10 84.6Q20 89.2 30 84.2" fill="none" stroke="#4a2a0c" stroke-width="1" opacity=".75"/></svg>ED</span></h2>
     <p class="crime">for disturbing the peace with song and tale</p>
     <svg class="ornament" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8H46M74 8H116" stroke="#5a2a0c" stroke-width="1.2"/><path d="M50 2L70 14M70 2L50 14" stroke="#3a1806" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="8" r="2.4" fill="#5a140a"/></svg>
-    <h3>Minstrels at large</h3><ul class="entries" id="lMusic"></ul>
-    <h3>Tale-tellers at large</h3><ul class="entries" id="lTales"></ul>
+    <div class="lists"><div class="col"><h3>Minstrels at large</h3><ul class="entries" id="lMusic"></ul></div>
+    <div class="col"><h3>Tale-tellers at large</h3><ul class="entries" id="lTales"></ul></div></div>
     <p class="reward">REWARD</p>
     <p class="rewardSub">One tankard of mead, paid at the bar</p>
     <p class="order">By order of the innkeeper</p>
-    <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button><button class="tag" id="viewBtn" type="button">View</button></div>
+    <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button><button class="tag" id="viewBtn" type="button">Optics</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Sixth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Seventh printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -293,7 +298,7 @@ body.eink #signBoard rect{fill:#fff}body.eink .mark,body.eink .mark.on{stroke:#0
  </div>
 </div>
 <div class="pop" id="viewPop" role="dialog" aria-modal="true" aria-labelledby="viewT">
- <div class="card"><h2 id="viewT">View</h2><div id="viewOpts"></div><div class="btnRow"><button class="tag" type="button" id="vClose">Close</button></div></div>
+ <div class="card"><h2 id="viewT">Optics</h2><div id="viewOpts"></div><div class="btnRow"><button class="tag" type="button" id="vClose">Close</button></div></div>
 </div>
 <audio id="au" preload="none" playsinline></audio>
 
@@ -322,12 +327,13 @@ const all = () => BUILT.map(s => ({...s, built: true})).concat(mine);
 let current = null, on = false, vol = Math.min(1, Math.max(0, +store.get(K.vol, .6)));
 const au = $('au'); au.volume = vol;
 
-/* ---------- views: layout follows the window's shape; the View menu can force a device scale or E-ink ---------- */
+/* ---------- optics: layout follows the window's shape; the Optics menu can pick Mobile, Tablet, Desktop or E-ink ---------- */
 let view = store.get(K.view, 'auto');
 function layout(){
  const w = innerWidth, h = innerHeight, b = document.body;
  const eink = view === 'eink' || (view === 'auto' && window.matchMedia && (matchMedia('(monochrome)').matches || matchMedia('(update: slow)').matches));
- const L = w >= h * 1.05 ? (h < 560 ? 'L-short' : 'L-wide') : 'L-tall';
+ /* Mobile always stacks into one narrow column, as on a phone held upright, unless the window itself is a phone on its side */
+ const L = w >= h * 1.05 ? (h < 560 ? 'L-short' : view === 'phone' ? 'L-tall' : 'L-wide') : 'L-tall';
  const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
  const D = view === 'phone' ? 'D-phone' : view === 'tablet' ? 'D-tablet' : view === 'desktop' ? 'D-desk' : Math.min(w, h) < 520 ? 'D-phone' : (coarse || Math.max(w, h) <= 1366) ? 'D-tablet' : 'D-desk';
  b.classList.remove('L-wide', 'L-tall', 'L-short', 'D-phone', 'D-tablet', 'D-desk');
@@ -359,7 +365,22 @@ function drawBg(){
  h += `<rect class="counter" x="-4" y="${cy}" width="${W + 8}" height="200"/><rect class="counterTop" x="-4" y="${cy - 18}" width="${W + 8}" height="22" rx="3"/>`;
  for (let x = 20; x < W; x += 180) h += `<rect class="panel" x="${x}" y="${cy + 26}" width="150" height="140" rx="6"/>`;
  /* the hearth, left: a stone surround with a fire of logs */
- const hx = 10 * s, hw = 360 * s, ht = 380 * s;
+ /* on a wide screen the map, clock, ball, controls and poster stand in front of the wall, so each piece behind goes only where it shows whole */
+ const wide = document.body.classList.contains('L-wide'), k = H / Math.max(1, innerHeight);
+ const box = (el, vw, vh) => { if (!el) return null; const q = el.getBoundingClientRect(); let x = q.left, y = q.top, w = q.width, hh = q.height;
+  if (vw) { const f = Math.min(w / vw, hh / vh); x += (w - vw * f) / 2; y += (hh - vh * f) / 2; w = vw * f; hh = vh * f; }
+  return {x: x * k, y: y * k, r: (x + w) * k, b: (y + hh) * k}; };
+ const mapB = box($('map'), 420, 206), ballB = box($('ball'), 200, 210), postB = box(document.querySelector('.poster'));
+ const obs = wide ? [mapB, box($('clock'), 160, 210), ballB, box($('horns')), postB, box(document.querySelector('#sign svg'))] : [];
+ const hits = (x0, y0, x1, y1) => obs.some(o => o && x0 < o.r + 6 && x1 > o.x - 6 && y0 < o.b + 6 && y1 > o.y - 6);
+ const placed = [];
+ const clash = (x0, y0, x1, y1) => hits(x0, y0, x1, y1) || placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]);
+ /* the hearth, left: a stone surround with a fire of logs; on a wide screen it fits the wall left of the map */
+ let hx = 10 * s, hw = 360 * s;
+ if (wide && mapB) { const free = mapB.x - 12; hw = Math.min(360 * s, free - 24); hx = Math.max(8, (free - hw) / 2); }
+ const ht = hw * 380 / 360, hs = hw / 360;
+ const hearthOK = hw >= 110 && !clash(hx - 14 * hs, hb - ht - 20 * hs, hx + hw + 14 * hs, hb);
+ if (hearthOK) {
  h += `<ellipse class="hglow" cx="${(hx + hw / 2).toFixed(0)}" cy="${(hb - ht * .3).toFixed(0)}" rx="${(hw * 1.1).toFixed(0)}" ry="${(ht * .9).toFixed(0)}" fill="url(#fireGlow)"/>`;
  const rows = 8, sh = ht / rows;
  for (let i = 0; i < rows; i++) for (let x = hx - (i % 2 ? sh * .6 : 0); x < hx + hw; x += sh * 1.4) {
@@ -368,14 +389,23 @@ function drawBg(){
  const fx = hx + hw * .18, fw = hw * .64, fh = ht * .6, fcx = fx + fw / 2;
  h += `<path class="firebox" d="M${fx.toFixed(1)} ${hb}V${(hb - fh * .62).toFixed(1)}Q${fcx.toFixed(1)} ${(hb - fh * 1.2).toFixed(1)} ${(fx + fw).toFixed(1)} ${(hb - fh * .62).toFixed(1)}V${hb}Z"/>`;
  [[-.18, .9, ''], [.12, 1.05, 'f2'], [0, 1.3, 'f3'], [-.05, .75, 'f2'], [.22, .7, '']].forEach(([dx, k, c]) => {
-  const bx = fcx + dx * fw, w2 = fw * .16, top = hb - 22 * s - fh * .5 * k;
-  h += `<path class="flame ${c}" fill="url(#flameG)" d="M${(bx - w2).toFixed(1)} ${(hb - 18 * s).toFixed(1)}Q${(bx - w2 * 1.2).toFixed(1)} ${((hb + top) / 2).toFixed(1)} ${bx.toFixed(1)} ${top.toFixed(1)}Q${(bx + w2 * 1.3).toFixed(1)} ${((hb + top) / 2).toFixed(1)} ${(bx + w2).toFixed(1)} ${(hb - 18 * s).toFixed(1)}Z"/>`; });
- h += `<rect class="logw" x="${(fx + fw * .1).toFixed(1)}" y="${(hb - 22 * s).toFixed(1)}" width="${(fw * .8).toFixed(1)}" height="${(14 * s).toFixed(1)}" rx="6" transform="rotate(-4 ${fcx.toFixed(1)} ${hb})"/><rect class="logw" x="${(fx + fw * .14).toFixed(1)}" y="${(hb - 16 * s).toFixed(1)}" width="${(fw * .72).toFixed(1)}" height="${(14 * s).toFixed(1)}" rx="6" transform="rotate(5 ${fcx.toFixed(1)} ${hb})"/>`;
- for (let i = 0; i < 6; i++) h += `<circle class="ember" cx="${(fcx + (r() - .5) * fw * .5).toFixed(1)}" cy="${(hb - fh * .5).toFixed(1)}" r="${(2 * s + 1).toFixed(1)}" style="animation-delay:-${(i * .55).toFixed(2)}s"/>`;
- h += `<rect x="${(hx - 14 * s).toFixed(1)}" y="${(hb - ht - 20 * s).toFixed(1)}" width="${(hw + 28 * s).toFixed(1)}" height="${(24 * s).toFixed(1)}" fill="#3a2414" stroke="#1a0c04" stroke-width="2"/>`;
+  const bx = fcx + dx * fw, w2 = fw * .16, top = hb - 22 * hs - fh * .5 * k;
+  h += `<path class="flame ${c}" fill="url(#flameG)" d="M${(bx - w2).toFixed(1)} ${(hb - 18 * hs).toFixed(1)}Q${(bx - w2 * 1.2).toFixed(1)} ${((hb + top) / 2).toFixed(1)} ${bx.toFixed(1)} ${top.toFixed(1)}Q${(bx + w2 * 1.3).toFixed(1)} ${((hb + top) / 2).toFixed(1)} ${(bx + w2).toFixed(1)} ${(hb - 18 * hs).toFixed(1)}Z"/>`; });
+ h += `<rect class="logw" x="${(fx + fw * .1).toFixed(1)}" y="${(hb - 22 * hs).toFixed(1)}" width="${(fw * .8).toFixed(1)}" height="${(14 * hs).toFixed(1)}" rx="6" transform="rotate(-4 ${fcx.toFixed(1)} ${hb})"/><rect class="logw" x="${(fx + fw * .14).toFixed(1)}" y="${(hb - 16 * hs).toFixed(1)}" width="${(fw * .72).toFixed(1)}" height="${(14 * hs).toFixed(1)}" rx="6" transform="rotate(5 ${fcx.toFixed(1)} ${hb})"/>`;
+ for (let i = 0; i < 6; i++) h += `<circle class="ember" cx="${(fcx + (r() - .5) * fw * .5).toFixed(1)}" cy="${(hb - fh * .5).toFixed(1)}" r="${(2 * hs + 1).toFixed(1)}" style="animation-delay:-${(i * .55).toFixed(2)}s"/>`;
+ h += `<rect x="${(hx - 14 * hs).toFixed(1)}" y="${(hb - ht - 20 * hs).toFixed(1)}" width="${(hw + 28 * hs).toFixed(1)}" height="${(24 * hs).toFixed(1)}" fill="#3a2414" stroke="#1a0c04" stroke-width="2"/>`;
+ placed.push([hx - 14 * hs, hb - ht - 20 * hs, hx + hw + 14 * hs, hb]); }
  /* wooden barrels on their sides, right, each with a brass tap */
- const br = 78 * s, bx0 = W - 2 * br * 2.05 - 10 * s;
- [[0, 0], [1, 0], [.5, 1]].forEach(([i, j]) => {
+ let br = 78 * s, bx0 = W - 2 * br * 2.05 - 10 * s;
+ /* on a wide screen the barrels sit in the wall right of the poster, smaller if they must be, and stay off if they can't show whole */
+ let shelfY = hb - 2 * br * 1.75 - 70 * s, sx0 = bx0 - 10 * s;
+ if (wide && ballB) { shelfY = ballB.b - 4; sx0 = ballB.x - 10 * s; }
+ const pile = (b0, r0) => [b0, hb - r0 * 3.75 - 4, b0 + r0 * 4.1, hb];
+ if (wide && postB) { const free = W - postB.r - 12; br = Math.min(78 * s, free / 4.4); bx0 = postB.r + 6 + (free - br * 4.1) / 2;
+  while (br >= 30 && (clash(...pile(bx0, br)) || pile(bx0, br)[1] < shelfY + 18 * s)) { br -= 2; bx0 = postB.r + 6 + (free - br * 4.1) / 2; } }
+ const barrelsOK = br >= 30 && !clash(...pile(bx0, br));
+ if (barrelsOK) placed.push(pile(bx0, br));
+ if (barrelsOK) [[0, 0], [1, 0], [.5, 1]].forEach(([i, j]) => {
   const cx = bx0 + br + i * br * 2.05, cyb = hb - br - j * br * 1.75;
   h += `<circle class="bend" cx="${cx.toFixed(1)}" cy="${cyb.toFixed(1)}" r="${br.toFixed(1)}"/>`
    + [-.5, -.17, .17, .5].map(k => `<path class="bstave" d="M${(cx + k * br * 1.6).toFixed(1)} ${(cyb - Math.sqrt(1 - (k * .8) ** 2) * br * .98).toFixed(1)}V${(cyb + Math.sqrt(1 - (k * .8) ** 2) * br * .98).toFixed(1)}"/>`).join('')
@@ -383,10 +413,19 @@ function drawBg(){
    + `<rect class="tap" x="${(cx - 5 * s).toFixed(1)}" y="${(cyb + br * .2).toFixed(1)}" width="${(10 * s).toFixed(1)}" height="${(34 * s).toFixed(1)}" rx="3"/><rect class="tap" x="${(cx - 12 * s).toFixed(1)}" y="${(cyb + br * .2 + 4 * s).toFixed(1)}" width="${(24 * s).toFixed(1)}" height="${(7 * s).toFixed(1)}" rx="3"/>`; });
  /* heavy pewter tankards: a row on the shelf above the barrels, three more on the bar */
  const tank = (x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})"><path d="M26 14Q52 14 52 40Q52 66 26 64" fill="none" stroke="#6a6e74" stroke-width="9"/><path class="pewter" d="M-26 0H26L23 72H-23Z"/><path class="pewter" d="M-29 -8H29V2H-29Z"/><path class="pewter" d="M-25 64H25V74H-25Z"/><path class="pewterHi" d="M-14 4V68"/><path d="M-24 22H24M-24 50H24" stroke="#3a3c40" stroke-width="2.4"/><path class="pewter" d="M-6 -16Q10 -22 22 -10L22 -6H-6Z"/></g>`;
- const shelfY = hb - 2 * br * 1.75 - 70 * s, sx0 = bx0 - 10 * s;
- h += `<rect x="${sx0.toFixed(1)}" y="${shelfY.toFixed(1)}" width="${(W - sx0 + 10).toFixed(1)}" height="${(14 * s).toFixed(1)}" fill="#5a3216" stroke="#1a0c04" stroke-width="2"/>`;
- for (let i = 0; i < 4; i++) h += tank(sx0 + 44 * s + i * 76 * s, shelfY - 74 * s * .9, .9 * s);
- for (let i = 0; i < 3; i++) h += tank(W * .44 + i * 120 * s, hb - 74 * s, s);
+ /* the shelf runs under the crystal ball's stand; its tankards stand only where the ball and the poster leave them whole */
+ const shelfOK = !wide || !clash(Math.max(sx0, ballB ? ballB.r + 10 : sx0), shelfY, W, shelfY + 14 * s);
+ if (shelfOK) h += `<rect x="${sx0.toFixed(1)}" y="${shelfY.toFixed(1)}" width="${(W - sx0 + 10).toFixed(1)}" height="${(14 * s).toFixed(1)}" fill="#5a3216" stroke="#1a0c04" stroke-width="2"/>`;
+ const ts = .9 * s;
+ for (let i = 0, x = (wide && ballB ? ballB.r + 40 * ts : sx0 + 44 * s); i < 4 && x + 52 * ts < W - 4; i++, x += 76 * s) {
+  const t = [x - 29 * ts, shelfY - 82 * ts, x + 52 * ts, shelfY]; if (wide && (!shelfOK || clash(...t))) continue; h += tank(x, shelfY - 74 * ts, ts); }
+ /* three more on the bar, in the first stretch of counter nothing stands in front of; failing that, two on the hearth's mantel */
+ const row = x => [x - 29 * s, hb - 82 * s, x + 2 * 120 * s + 52 * s, hb];
+ let bx = wide ? -1 : W * .44;
+ if (wide) { const tries = []; for (let x = 40 * s; x < W - 300 * s; x += 10) tries.push(x); tries.sort((p, q) => Math.abs(p - W * .44) - Math.abs(q - W * .44)); bx = tries.find(x => !clash(...row(x))) ?? -1; }
+ if (bx >= 0) for (let i = 0; i < 3; i++) h += tank(bx + i * 120 * s, hb - 74 * s, s);
+ else if (hearthOK) { const ms = Math.min(.7 * s, hw / 300), my = hb - ht - 20 * hs, mx = [hx + hw * .25, hx + hw * .72];
+  if (!mx.some(x => clash(x - 29 * ms, my - 82 * ms, x + 52 * ms, my - 1))) mx.forEach(x => h += tank(x, my - 74 * ms, ms)); }
  const bg = $('bg'); bg.setAttribute('viewBox', `0 0 ${W} ${H}`); bg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); bg.innerHTML = h;
 }
 
@@ -469,14 +508,14 @@ function buildMap(){
   <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d949c"/><stop offset=".45" stop-color="#e8ecef"/><stop offset="1" stop-color="#6a7078"/></linearGradient>
   <linearGradient id="ironG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a625a"/><stop offset=".5" stop-color="#2e2a26"/><stop offset="1" stop-color="#14110e"/></linearGradient>
   <linearGradient id="mugWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3414"/><stop offset=".45" stop-color="#9a6630"/><stop offset="1" stop-color="#4a2a10"/></linearGradient>
-  <clipPath id="mClip"><rect width="360" height="140"/></clipPath>
+  <clipPath id="mClip"><rect width="360" height="140"/></clipPath><clipPath id="mNightClip"><use href="#mNight"/></clipPath>
  </defs>
  <path class="parchShadow" d="${pp}" transform="translate(5 7)" filter="url(#pShadow)"/>
  <path d="${pp}" fill="url(#parch)" stroke="#8a6a34" stroke-width=".6"/>
  <circle cx="340" cy="150" r="22" fill="url(#stain)"/><circle cx="70" cy="40" r="14" fill="url(#stain)"/>
  <g transform="translate(${MX} ${MY})"><g clip-path="url(#mClip)"><rect class="mSea" width="360" height="140"/>${graticule}${land}
   <path id="mNight" class="mNight" filter="url(#mNightBlur)"/>${ROSE}
-  <g id="mLore"><text class="dragons" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text><g class="serpent"><defs><clipPath id="mSeaClip"><rect x="228" y="100" width="72" height="31.5"/></clipPath></defs><path class="swater" d="M233 131.3q1.5-.8 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0M240 133.4q1.5-.6 3 0t3 0t3 0M262 133.6q1.5-.6 3 0t3 0t3 0t3 0M280 133.3q1.5-.6 3 0t3 0"/><g clip-path="url(#mSeaClip)"><g class="srise" id="mSrise"><path class="sbody" d="M247.8 131C247 127 246 124 244.5 121.2L243.5 119.8C242 119.2 239.5 119.6 237.5 120.6L236.8 121.4L239.4 121.6L237.4 122.6C239.5 122.9 241.4 123 242.6 123.4C243.6 126 244.4 128.5 245 131ZM251 131C252 122.5 261 122.5 262 131L259.8 131C259 125.5 254 125.5 253.2 131ZM265.5 131C266.5 124.5 273.5 124.5 274.5 131L272.6 131C272 127 268 127 267.4 131ZM278 131C279 127 282 125 284.5 125.8C286 126.3 285.5 128 284 127.6C282.6 127.2 281 128.5 280.2 131ZM284.5 125.8L287.6 123.6L286.5 126.7L288.2 127.7L285.4 127.4Z"/><path class="screst" d="M244.4 121.6L246.6 121.4L245.4 123.2L247.3 123.4L245.9 125L247.6 125.6L246.3 127M254 124.2L255 121.9L256.2 123.7L257.4 121.8L258.4 124.1M268.4 126.1L269.4 124.2L270.4 125.8L271.6 124.3L272.4 126.2"/><path class="shatch" d="M245.6 129.6l1.2-.4M245.1 127.6l1.1-.4M244.3 125.4l1-.4M253.6 129.4l1-.8M260 129.4l-1-.8M267.8 129.6l.9-.7M272.3 129.6l-.9-.7"/><circle class="seye" cx="241.4" cy="120.7" r=".38"/></g></g><g id="mSrip"><ellipse class="srip" cx="243.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="256.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="270" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="281.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="249" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="276" cy="131.3" rx="4.2" ry=".9"/></g></g></g>
+  <g id="mLore"><text class="dragons" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text><g clip-path="url(#mNightClip)" aria-hidden="true"><text class="dragons glow" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text></g><g class="serpent"><defs><clipPath id="mSeaClip"><rect x="228" y="100" width="72" height="31.5"/></clipPath></defs><path class="swater" d="M233 131.3q1.5-.8 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0M240 133.4q1.5-.6 3 0t3 0t3 0M262 133.6q1.5-.6 3 0t3 0t3 0t3 0M280 133.3q1.5-.6 3 0t3 0"/><g clip-path="url(#mSeaClip)"><g class="srise" id="mSrise"><path class="sbody" d="M247.8 131C247 127 246 124 244.5 121.2L243.5 119.8C242 119.2 239.5 119.6 237.5 120.6L236.8 121.4L239.4 121.6L237.4 122.6C239.5 122.9 241.4 123 242.6 123.4C243.6 126 244.4 128.5 245 131ZM251 131C252 122.5 261 122.5 262 131L259.8 131C259 125.5 254 125.5 253.2 131ZM265.5 131C266.5 124.5 273.5 124.5 274.5 131L272.6 131C272 127 268 127 267.4 131ZM278 131C279 127 282 125 284.5 125.8C286 126.3 285.5 128 284 127.6C282.6 127.2 281 128.5 280.2 131ZM284.5 125.8L287.6 123.6L286.5 126.7L288.2 127.7L285.4 127.4Z"/><path class="screst" d="M244.4 121.6L246.6 121.4L245.4 123.2L247.3 123.4L245.9 125L247.6 125.6L246.3 127M254 124.2L255 121.9L256.2 123.7L257.4 121.8L258.4 124.1M268.4 126.1L269.4 124.2L270.4 125.8L271.6 124.3L272.4 126.2"/><path class="shatch" d="M245.6 129.6l1.2-.4M245.1 127.6l1.1-.4M244.3 125.4l1-.4M253.6 129.4l1-.8M260 129.4l-1-.8M267.8 129.6l.9-.7M272.3 129.6l-.9-.7"/><circle class="seye" cx="241.4" cy="120.7" r=".38"/></g></g><g id="mSrip"><ellipse class="srip" cx="243.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="256.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="270" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="281.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="249" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="276" cy="131.3" rx="4.2" ry=".9"/></g></g></g>
   <g id="mDarts"></g><g id="mDrops"></g>
   <g id="mead">${MUG}</g><g id="flyHorn">${FLYHORN}</g></g>
   <rect width="360" height="140" fill="none" stroke="#6e4f18" stroke-width=".7"/><rect x="-2.4" y="-2.4" width="364.8" height="144.8" fill="none" stroke="#6e4f18" stroke-width=".35"/>
@@ -497,7 +536,6 @@ function drawMap(thunk){
  const S = sun(), td = Math.tan(S.dec * S.R); let d = '';
  for (let lon = -182; lon <= 182; lon += 2) { const lat = Math.atan(-Math.cos((lon - S.sunLon) * S.R) / td) / S.R; d += (d ? 'L' : 'M') + (lon + 180).toFixed(1) + ' ' + (80 - lat).toFixed(1); }
  $('mNight').setAttribute('d', d + (S.dec < 0 ? 'L362 -12L-2 -12Z' : 'L362 152L-2 152Z'));
- $('mLore').classList.toggle('dusk', S.dark(-50, 20));
  const spots = {}; let h = '', tunedEl = null;
  all().forEach((st, i) => {
   const c = where(st); if (!c) return;
@@ -556,7 +594,7 @@ function throwHorn(){
  };
  requestAnimationFrame(step);
 }
-/* and at half past the sea serpent comes up in the southern ocean for half a minute */
+/* every half hour, at a quarter past and a quarter to, the sea dragon comes up in the southern ocean for half a minute, well clear of the mead */
 let surfaced = 0;
 function serpent(){
  if (surfaced || document.hidden || reduced() || document.body.classList.contains('eink')) return;
@@ -807,7 +845,7 @@ $('addForm').addEventListener('submit', e => {
  mine.push(s); store.set(K.mine, mine); closeDecree(); setTimeout(() => $('addForm').reset(), 700); tuneMarks(); tune(s);
 });
 /* the view menu */
-const VIEWS = [['auto', 'Auto (follows your screen)'], ['desktop', 'Desktop'], ['tablet', 'Tablet'], ['phone', 'Phone'], ['eink', 'E-ink']];
+const VIEWS = [['auto', 'Choose for me'], ['desktop', 'Desktop'], ['tablet', 'Tablet'], ['phone', 'Mobile'], ['eink', 'E-ink']];
 function drawViews(){ $('viewOpts').innerHTML = VIEWS.map(([k, t]) => `<button class="tag opt${view === k ? ' sel' : ''}" type="button" data-v="${k}">${t}</button>`).join(''); }
 $('viewBtn').addEventListener('click', () => { drawViews(); pop('viewPop'); });
 $('vClose').addEventListener('click', () => shut('viewPop'));
@@ -815,16 +853,16 @@ $('viewOpts').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('addPop').classList.contains('open')) closeDecree(); shut('viewPop'); } });
 document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => { if (e.target === p) p.id === 'addPop' ? closeDecree() : shut(p.id); }));
 
-/* ---------- the hour: mead on the hour, the serpent at half past; add #mead or #serpent to the address to see them now ---------- */
+/* ---------- the hour: mead every half hour, the sea dragon at a quarter past and a quarter to; add #mead, #horn or #dragon to the address to see them now ---------- */
 let lastMin = -1;
 setInterval(() => {
  const n = new Date(), m = n.getMinutes();
  if (m === lastMin) return; lastMin = m;
  setHand(); drawMap();
  /* the mead goes over every half hour; on the hour the empty horn follows ten seconds behind it, the other way, back down to the bar */
- if (m === 0 || m === 30) throwMead(); if (m === 0) setTimeout(throwHorn, 10000); if (m === 30) serpent();
+ if (m === 0 || m === 30) throwMead(); if (m === 0) setTimeout(throwHorn, 10000); if (m === 15 || m === 45) serpent();
 }, 1000);
-function hashEggs(){ const h = location.hash.slice(1); if (h === 'mead') setTimeout(throwMead, 600); if (h === 'horn') setTimeout(throwHorn, 600); if (h === 'serpent') setTimeout(serpent, 600); }
+function hashEggs(){ const h = location.hash.slice(1); if (h === 'mead') setTimeout(throwMead, 600); if (h === 'horn') setTimeout(throwHorn, 600); if (h === 'dragon' || h === 'serpent') setTimeout(serpent, 600); }
 addEventListener('hashchange', hashEggs);
 
 /* ---------- start ---------- */
