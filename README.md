@@ -19,7 +19,7 @@ The bar keeps its own hours. Every half hour a full tankard of mead is chucked f
 - **Power:** tap the Power horn. It tips over when the set is on, and the jewel at its hub glows.
 - **Tune:** turn the Tune horn (drag it round, or use the arrow keys). It steps from station to station.
 - **Volume:** turn the Volume horn.
-- **Station log:** the wanted poster nailed to the wall. Tap a name to tune to it; the one you are hearing is stamped *Caught*. Pin a new station with its stream link and its home (country, and state for the United States), or unpin one you added with the x.
+- **Station log:** the wanted poster nailed to the wall. Tap a name to tune to it; the one you are hearing is stamped *Caught*. Pin a new station and a proclamation unrolls for its stream link and its home (country, and state for the United States), sealed in wax with a tankard; unpin one you added with the x. The poster and the proclamation point to [radio-browser.info](https://www.radio-browser.info/) for more minstrels and the [Internet Archive](https://archive.org/) for free tales of actual play.
 - **View:** the View button on the poster picks the view. Auto follows your screen, or choose Desktop, Tablet, Phone or E-ink. E-ink is still black and white for e-paper readers, with nothing that moves. The set remembers your choice.
 
 The clock tells the hour the way the first mechanical clocks did, with a single hand. Each hour is split into quarters around the dial.

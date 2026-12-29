@@ -172,6 +172,30 @@ body.eink #bg{display:none}
 .card .opt.sel{background:#8a1a10;color:#f4ead2}
 .err{color:#8a1a10;font:italic .9em var(--fell);min-height:1.2em;margin:.4em 0 0}
 
+/* the new-station form is a proclamation: a parchment scroll between two wooden rods that unrolls downward and rolls back up */
+.procl{width:min(460px,100%);display:flex;flex-direction:column;align-items:stretch;filter:drop-shadow(0 12px 18px rgba(0,0,0,.7))}
+.rod{position:relative;height:18px;flex:none;margin:0 -14px;border-radius:9px;background:linear-gradient(#3a1d0a,#8a5a2e 40%,#5a3416 70%,#2a1406);z-index:2}
+.rod::before,.rod::after{content:"";position:absolute;top:-5px;width:22px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c9a24a,#7a5a22 60%,#3a2808)}
+.rod::before{left:-12px}.rod::after{right:-12px}
+.unroll{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.4,0,.2,1)}
+.procl.unrolled .unroll{grid-template-rows:1fr}
+.decree{min-height:0;overflow:hidden;max-height:calc(90dvh - 40px);background:linear-gradient(90deg,rgba(120,80,30,.3),transparent 7%,transparent 93%,rgba(120,80,30,.3)),linear-gradient(#f0e2ba,#e3cb93);color:var(--ink);padding:0 22px;position:relative}
+.procl.open-done .decree{overflow:auto;overscroll-behavior:contain}
+.decree>:first-child{margin-top:16px}.decree>:last-child{margin-bottom:18px}
+.decree .hear{font:italic 1em var(--fell);text-align:center;margin:0;color:#5a2a0c}
+.decree h2{font:1.6em/1.1 var(--unc);margin:.1em 0 .1em;color:#5a140a;text-align:center}
+.decree .decreeSub{font:italic .95em/1.3 var(--fell);text-align:center;margin:0 0 .4em;color:#3a1806}
+.decree label{display:block;font:.9em var(--fellsc);letter-spacing:.06em;margin:.6em 0 .15em}
+.decree input,.decree select{width:100%;font:16px var(--fell);padding:8px;border:1px solid #8a6a36;background:#f7ecd0;color:var(--ink);border-radius:3px}
+.decree .btnRow{justify-content:flex-end;align-items:center}
+.seal{flex:none;width:68px;height:68px;margin:-6px -4px -6px 6px;transform:rotate(-12deg)}
+.seal .tw{animation:dust 3.2s ease-in-out infinite}.seal .t2{animation-delay:1.1s}.seal .t3{animation-delay:2.2s}
+@keyframes dust{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.seal .tw{animation:none}}body.eink .seal .tw{animation:none}
+.findMore a{font-weight:bold}
+body.eink .procl{filter:none}body.eink .rod{background:#fff;border:2px solid #000}body.eink .rod::before,body.eink .rod::after{background:#000}
+body.eink .decree{background:#fff;border-left:2px solid #000;border-right:2px solid #000}body.eink .decree h2,body.eink .decree .hear{color:#000}
+body.eink .seal .wax{fill:#fff;stroke:#000;stroke-width:1.4}body.eink .seal .pearl{stroke:#fff}body.eink .seal .rimHi{stroke:#000;stroke-width:.6;opacity:1}body.eink .seal .rimLo{stroke:#000;stroke-width:1.4}body.eink .seal .field{fill:#fff}body.eink .seal .dust{fill:#fff}body.eink .seal .tkHi{fill:#fff;stroke:#fff}body.eink .seal .tk{stroke:#000}body.eink .seal .tkIn{stroke:#fff}body.eink .seal .tkF{fill:#fff;stroke:#000}body.eink .seal .tkGl{stroke:#fff}body.eink .decree,body.eink .decree .decreeSub{color:#000}body.eink .decree input,body.eink .decree select{background:#fff;border-color:#000}body.eink .decree a{color:#000}
 /* ---------- E-ink: paper and ink, nothing that moves ---------- */
 body.eink{background:#fff;color:#000}body.eink #app{filter:grayscale(1) contrast(1.12)}
 body.eink #light,body.eink .flash,body.eink #mead,body.eink .srip{display:none}
@@ -241,24 +265,33 @@ body.eink #signBoard rect{fill:#fff}body.eink .mark,body.eink .mark.on{stroke:#0
     <p class="order">By order of the innkeeper</p>
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button><button class="tag" id="viewBtn" type="button">View</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
-    <p class="stamp">Fifth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
+    <p class="stamp">Sixth printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
 </div>
 
 <div class="pop" id="addPop" role="dialog" aria-modal="true" aria-labelledby="addT">
- <form class="card" id="addForm" novalidate>
-  <h2 id="addT">Pin a new station</h2>
-  <label for="fName">Name</label><input id="fName" maxlength="60" autocomplete="off">
-  <label for="fUrl">Stream link (begins with https://)</label><input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://">
-  <label for="fCountry">Country</label><input id="fCountry" maxlength="60" autocomplete="off">
-  <label for="fState">State (for the United States)</label><input id="fState" maxlength="60" autocomplete="off">
-  <label for="fKind">Kind</label><select id="fKind"><option value="music">Minstrels (music)</option><option value="tale">Tales (spoken)</option></select>
-  <p class="err" id="fErr"></p>
-  <p class="small">More stations may be found in the directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. Copy the streaming audio link, not the web page address.</p>
-  <div class="btnRow"><button class="tag" type="button" id="fCancel">Cancel</button><button class="tag" type="submit">Pin it</button></div>
- </form>
+ <div class="procl" id="procl">
+  <div class="rod top"></div>
+  <div class="unroll">
+   <form class="decree" id="addForm" novalidate>
+    <p class="hear">Hear ye, hear ye</p>
+    <h2 id="addT">A Proclamation</h2>
+    <p class="decreeSub">Let it be known that a new station shall be pinned upon the wall</p>
+    <label for="fName">Name</label><input id="fName" maxlength="60" autocomplete="off">
+    <label for="fUrl">Stream link (begins with https://)</label><input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://">
+    <label for="fCountry">Country</label><input id="fCountry" maxlength="60" autocomplete="off">
+    <label for="fState">State (for the United States)</label><input id="fState" maxlength="60" autocomplete="off">
+    <label for="fKind">Kind</label><select id="fKind"><option value="music">Minstrels (music)</option><option value="tale">Tales (spoken)</option></select>
+    <p class="err" id="fErr"></p>
+    <p class="small">More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a> (try medieval, celtic or fantasy), and free tales at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a> (try actual play). Copy the streaming audio link, not the web page address.</p>
+    <div class="btnRow"><button class="tag" type="button" id="fCancel">Cancel</button><button class="tag" type="submit">Proclaim it</button><svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="sealWax" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#8592d8"/><stop offset=".22" stop-color="#3a4aa8"/><stop offset=".6" stop-color="#232f84"/><stop offset="1" stop-color="#121a52"/></radialGradient><radialGradient id="sealField" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#6b3a1e"/><stop offset=".7" stop-color="#43220f"/><stop offset="1" stop-color="#2a150a"/></radialGradient></defs><path class="wax" d="M57.8 30.0Q57.8 30.0 58.0 32.2Q58.1 34.5 57.6 36.6Q57.0 38.8 55.8 40.7Q54.6 42.5 53.0 44.0Q51.4 45.5 49.7 46.8Q48.0 48.0 46.4 49.2Q44.8 50.4 43.2 51.6Q41.6 52.9 39.9 54.0Q38.2 55.2 36.2 56.1Q34.3 56.9 32.1 57.3Q30.0 57.6 27.9 57.3Q25.7 57.0 23.7 56.3Q21.7 55.5 19.9 54.5Q18.0 53.5 16.2 52.5Q14.4 51.4 12.7 50.2Q10.9 49.1 9.3 47.6Q7.7 46.2 6.4 44.5Q5.1 42.7 4.4 40.6Q3.7 38.5 3.6 36.4Q3.5 34.2 3.9 32.1Q4.2 30.0 4.7 28.0Q5.2 26.1 5.6 24.1Q6.0 22.2 6.4 20.2Q6.8 18.2 7.4 16.1Q8.0 14.0 9.1 12.1Q10.1 10.1 11.7 8.6Q13.3 7.0 15.3 6.1Q17.3 5.1 19.5 4.7Q21.6 4.2 23.8 4.1Q25.9 4.0 27.9 4.0Q30.0 4.0 32.1 4.0Q34.1 4.1 36.2 4.3Q38.3 4.5 40.3 5.2Q42.3 5.8 44.1 6.9Q45.9 8.0 47.4 9.6Q48.8 11.2 49.9 12.9Q51.0 14.7 52.0 16.5Q52.9 18.3 53.8 20.2Q54.7 22.0 55.6 23.9Q56.5 25.8 57.2 27.9Z" fill="url(#sealWax)" stroke="#0c1340" stroke-width=".7"/><path class="pearl" d="M11 22C13 15 19 10 26 8.6M45 47C41 51 35 53.6 29 53.4" fill="none" stroke="#b4bcf0" stroke-width="1.3" stroke-linecap="round" opacity=".45"/><circle class="rimHi" cx="30" cy="30" r="20.8" fill="none" stroke="#7d8ad8" stroke-width="1.5" opacity=".6"/><circle class="rimLo" cx="30.4" cy="30.4" r="19.5" fill="none" stroke="#0a1036" stroke-width="1.3"/><circle class="field" cx="30" cy="30" r="18.7" fill="url(#sealField)"/><g class="dust" fill="#d0803f" opacity=".9"><circle cx="26.9" cy="36.3" r="0.31"/><circle cx="41.8" cy="35.8" r="0.25"/><circle cx="42.0" cy="34.6" r="0.19"/><circle cx="25.7" cy="31.9" r="0.20"/><circle cx="15.4" cy="37.5" r="0.20"/><circle cx="32.4" cy="44.1" r="0.37"/><circle cx="20.0" cy="24.7" r="0.38"/><circle cx="46.0" cy="34.8" r="0.24"/><circle cx="33.8" cy="34.9" r="0.24"/><circle cx="33.1" cy="23.0" r="0.30"/><circle cx="22.9" cy="21.6" r="0.29"/><circle cx="34.1" cy="31.7" r="0.22"/><circle cx="25.0" cy="19.3" r="0.24"/><circle cx="19.6" cy="23.8" r="0.24"/><circle cx="34.1" cy="15.5" r="0.23"/><circle cx="18.4" cy="24.1" r="0.36"/><circle cx="28.8" cy="20.4" r="0.38"/><circle cx="38.6" cy="37.9" r="0.33"/><circle cx="37.3" cy="40.3" r="0.19"/><circle cx="22.3" cy="16.3" r="0.29"/><circle cx="37.2" cy="22.9" r="0.32"/><circle cx="18.6" cy="22.3" r="0.27"/><circle cx="39.4" cy="15.2" r="0.27"/><circle cx="27.7" cy="26.2" r="0.32"/><circle cx="19.2" cy="15.7" r="0.34"/><circle cx="27.6" cy="40.9" r="0.31"/><circle cx="42.1" cy="31.7" r="0.21"/><circle cx="33.2" cy="32.9" r="0.33"/><circle cx="36.2" cy="36.5" r="0.26"/><circle cx="33.5" cy="26.3" r="0.27"/><circle cx="13.9" cy="24.8" r="0.34"/><circle cx="36.2" cy="22.8" r="0.26"/><circle cx="19.3" cy="43.1" r="0.37"/><circle cx="34.4" cy="36.1" r="0.23"/><circle cx="31.3" cy="42.5" r="0.30"/><circle cx="29.9" cy="31.1" r="0.26"/><circle cx="20.8" cy="39.9" r="0.37"/><circle cx="25.3" cy="18.0" r="0.30"/><circle cx="28.1" cy="26.3" r="0.36"/><circle cx="33.2" cy="13.5" r="0.34"/><circle cx="21.1" cy="37.1" r="0.20"/><circle cx="27.0" cy="26.6" r="0.19"/><circle cx="31.9" cy="37.0" r="0.25"/><circle cx="30.3" cy="30.1" r="0.21"/><circle cx="38.7" cy="36.5" r="0.19"/><circle cx="39.9" cy="20.0" r="0.21"/><circle cx="29.8" cy="40.6" r="0.25"/><circle cx="41.9" cy="41.6" r="0.38"/><circle cx="17.8" cy="32.7" r="0.20"/><circle cx="38.4" cy="36.3" r="0.23"/><circle cx="33.4" cy="23.6" r="0.18"/><circle cx="42.5" cy="26.0" r="0.21"/><circle cx="27.1" cy="29.2" r="0.29"/><circle cx="46.6" cy="27.7" r="0.32"/><circle cx="29.2" cy="40.9" r="0.21"/><circle cx="31.8" cy="17.0" r="0.34"/><circle cx="25.9" cy="37.5" r="0.34"/><circle cx="46.5" cy="28.4" r="0.34"/><circle cx="36.4" cy="15.9" r="0.23"/><circle cx="19.3" cy="28.8" r="0.19"/><circle cx="39.4" cy="31.7" r="0.23"/><circle cx="23.8" cy="13.5" r="0.27"/><circle cx="46.5" cy="23.1" r="0.37"/><circle cx="24.4" cy="36.4" r="0.23"/><circle cx="32.7" cy="37.7" r="0.30"/><circle cx="43.4" cy="20.3" r="0.28"/><circle cx="20.8" cy="16.8" r="0.20"/><circle cx="20.9" cy="15.5" r="0.34"/><circle cx="30.0" cy="17.6" r="0.22"/><circle cx="32.5" cy="19.9" r="0.34"/><circle class="tw" cx="24.6" cy="31.4" r=".45"/><circle class="tw t2" cx="30.2" cy="38.6" r=".4"/><circle class="tw t3" cx="27" cy="24" r=".4"/></g><g class="tank" transform="translate(-1.4 .4)" stroke-linecap="round" stroke-linejoin="round"><path class="tkHi" d="M21.4 23.4L22.4 41.6Q28.4 43.4 34.4 41.6L35.4 23.4ZM20 23.8Q20.4 20.2 27.9 19.6Q35.4 20.2 35.8 23.8Z" fill="#8d9ce6" transform="translate(-.6 -.6)" opacity=".7"/><path class="tkHi" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#8d9ce6" stroke-width="3.6" transform="translate(-.6 -.6)" opacity=".7"/><path class="tk" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#0c1340" stroke-width="3.6"/><path class="tkIn" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#3a4cb4" stroke-width="2"/><path class="tkF" d="M21.4 23.4L22.4 41.6Q28.4 43.4 34.4 41.6L35.4 23.4Z" fill="#3a4cb4" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M21.8 27.4L35 27.4M22.2 37.4L34.6 37.4" fill="none" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M21.6 41.6Q28.4 44.2 35.2 41.6" fill="none" stroke="#0c1340" stroke-width="1.1"/><path class="tkF" d="M20 23.8Q20.4 20.2 27.9 19.6Q35.4 20.2 35.8 23.8Z" fill="#4a5cc4" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M27.9 19.4L27.9 18.4" fill="none" stroke="#0c1340" stroke-width="1.8"/><path class="tkF" d="M34.8 22.4L37.4 18.6Q39.8 17.2 40 19.4Q39.6 20.6 38.2 20.4L36.6 23.2Z" fill="#3a4cb4" stroke="#0c1340" stroke-width=".9"/><path class="tkGl" d="M24.2 29.6L24.6 35.6" fill="none" stroke="#8d9ce6" stroke-width="1.1" opacity=".8"/></g></svg></div>
+   </form>
+  </div>
+  <div class="rod bottom"></div>
+ </div>
 </div>
 <div class="pop" id="viewPop" role="dialog" aria-modal="true" aria-labelledby="viewT">
  <div class="card"><h2 id="viewT">View</h2><div id="viewOpts"></div><div class="btnRow"><button class="tag" type="button" id="vClose">Close</button></div></div>
@@ -752,8 +785,13 @@ function drawAll(thunk){ drawScroll(); drawMap(thunk); setHornAngles(); readout(
 
 /* pin a new station */
 const pop = id => { $(id).classList.add('open'); }, shut = id => $(id).classList.remove('open');
-$('addBtn').addEventListener('click', () => { $('fErr').textContent = ''; pop('addPop'); setTimeout(() => $('fName').focus(), 30); });
-$('fCancel').addEventListener('click', () => shut('addPop'));
+/* the proclamation unrolls from the top rod; closing rolls it back up before it goes */
+let rollT = 0;
+function openDecree(){ clearTimeout(rollT); $('fErr').textContent = ''; pop('addPop'); const pr = $('procl'); pr.classList.remove('open-done');
+ requestAnimationFrame(() => requestAnimationFrame(() => pr.classList.add('unrolled'))); rollT = setTimeout(() => { pr.classList.add('open-done'); $('fName').focus(); }, 680); }
+function closeDecree(){ clearTimeout(rollT); const pr = $('procl'); pr.classList.remove('open-done', 'unrolled'); rollT = setTimeout(() => shut('addPop'), reduced() || document.body.classList.contains('eink') ? 0 : 660); }
+$('addBtn').addEventListener('click', openDecree);
+$('fCancel').addEventListener('click', closeDecree);
 $('addForm').addEventListener('submit', e => {
  e.preventDefault();
  const s = {name: $('fName').value.trim(), url: $('fUrl').value.trim(), country: $('fCountry').value.trim(), state: $('fState').value.trim(), kind: $('fKind').value, entered: new Date().toISOString()};
@@ -763,7 +801,7 @@ $('addForm').addEventListener('submit', e => {
  if (key(s.country).match(/^(us|usa|united states|united states of america|america)$/) && !USST[key(s.state)]) return $('fErr').textContent = 'For the United States, give the state too.';
  if (!where(s)) return $('fErr').textContent = 'That country is not on the map yet. Try its full English name.';
  if (all().some(x => norm(x.url) === norm(s.url))) return $('fErr').textContent = 'That station is already on the scroll.';
- mine.push(s); store.set(K.mine, mine); shut('addPop'); $('addForm').reset(); tuneMarks(); tune(s);
+ mine.push(s); store.set(K.mine, mine); closeDecree(); setTimeout(() => $('addForm').reset(), 700); tuneMarks(); tune(s);
 });
 /* the view menu */
 const VIEWS = [['auto', 'Auto (follows your screen)'], ['desktop', 'Desktop'], ['tablet', 'Tablet'], ['phone', 'Phone'], ['eink', 'E-ink']];
@@ -771,8 +809,8 @@ function drawViews(){ $('viewOpts').innerHTML = VIEWS.map(([k, t]) => `<button c
 $('viewBtn').addEventListener('click', () => { drawViews(); pop('viewPop'); });
 $('vClose').addEventListener('click', () => shut('viewPop'));
 $('viewOpts').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v; store.set(K.view, view); drawViews(); layout(); drawMap(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { shut('addPop'); shut('viewPop'); } });
-document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => { if (e.target === p) shut(p.id); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('addPop').classList.contains('open')) closeDecree(); shut('viewPop'); } });
+document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => { if (e.target === p) p.id === 'addPop' ? closeDecree() : shut(p.id); }));
 
 /* ---------- the hour: mead on the hour, the serpent at half past; add #mead or #serpent to the address to see them now ---------- */
 let lastMin = -1;
