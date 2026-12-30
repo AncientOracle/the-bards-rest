@@ -78,7 +78,7 @@ body.L-short #map{max-height:calc(100dvh - 24px)}
 /* the mug of mead thrown across on the hour */
 #mead,#flyHorn{visibility:hidden}#mead.fly,#flyHorn.fly{visibility:visible}
 /* the throws pass in front of the room but behind the wanted poster */
-#throws{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2;overflow:visible}#scroll{z-index:3}#throwsTop{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:4;overflow:visible}
+#dustCv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2}#throws{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2;overflow:visible}#scroll{z-index:3}#throwsTop{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:4;overflow:visible}
 .silver{fill:url(#silverG);stroke:#4a4e54;stroke-width:.8}
 .mug .foam{fill:#fbf3dc;stroke:#c9b48a}
 .ship .hull{stroke:#1a0c04;stroke-width:.7}.ship .mast{stroke:#2a1406;stroke-width:1}.ship .sail{stroke:#6a5a40;stroke-width:.45}.ship .wake{fill:none;stroke:#5a3a18;stroke-width:.7;opacity:.55}
@@ -137,8 +137,6 @@ body.L-short .horn svg{max-height:56px}
  background:radial-gradient(60% 40% at 82% 88%,rgba(120,70,20,.28),transparent 70%),radial-gradient(40% 30% at 12% 20%,rgba(120,70,20,.22),transparent 70%),radial-gradient(130% 100% at 50% 45%,transparent 55%,rgba(90,50,10,.45)),linear-gradient(#ecd9a8,#e1c68e)}
 .sheet{flex:1 1 auto;overflow:auto;color:var(--ink);padding:16px 18px 16px;scrollbar-width:thin;scrollbar-color:#a0875a transparent;overscroll-behavior:contain}
 body.L-tall .sheet{max-height:none}
-.pstain{display:none;position:absolute;right:1.5%;top:57%;width:min(23%,86px);height:auto;pointer-events:none;mix-blend-mode:multiply;transform:rotate(14deg)}body.L-wide.D-desk .pstain{display:block}
-.pthrown{display:none;position:absolute;left:0;right:0;bottom:0;height:0;pointer-events:none;overflow:visible;z-index:3}body.L-wide.D-desk .pthrown{display:block}.pthrown svg{position:absolute;bottom:0;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.5))}
 .pseal{display:none;flex:none;width:62px;height:62px;margin:-8px 4px -10px 0;transform:rotate(9deg)}body.L-wide.D-desk .pseal{display:block}
 .pnail{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a8580,#2a2622 60%,#0e0c0a);box-shadow:1px 2px 2px rgba(0,0,0,.6);z-index:2}
 .pnail.a{top:5px;left:16px}.pnail.b{top:4px;right:20px}.pnail.c{bottom:5px;left:18px}.pnail.d{bottom:6px;right:16px}
@@ -264,9 +262,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
  <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><defs><clipPath id="hornClip"><rect id="hornClipR" x="-5000" y="-5000" width="20000" height="10000"/></clipPath></defs><g clip-path="url(#hornClip)"><g id="flyHorn"></g></g><g id="coins"></g></svg>
 
  <section id="scroll" aria-label="Station log, a wanted poster">
-  <div class="pthrown" aria-hidden="true"><svg style="left:14%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(-38) scale(1.0)"><path d="M0 0L2.2 9" stroke="#3a3a3a" stroke-width="1.4"/><path d="M2.2 9L5.6 23" stroke="#b08a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M3.4 14L4.8 19.6" stroke="#f0d48a" stroke-width=".8" opacity=".7"/><path d="M5.6 23L7.8 32" stroke="#2a2420" stroke-width="1.6"/><path d="M6.6 27L1 38L8.8 35Z" fill="#a01a10" stroke="#1a0c08" stroke-width=".6"/><path d="M6.6 27L14 36L8.8 35Z" fill="#e8e0c8" stroke="#1a0c08" stroke-width=".6"/></g></svg><svg style="left:31%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(-24) scale(1.0)"><path d="M0 0L-2.6 10L-1.4 30H2.4L3.4 10Z" fill="#cfd3d6" stroke="#4a4e54" stroke-width=".8"/><path d="M.3 3V28" stroke="#fff" stroke-width=".7" opacity=".6"/><path d="M-7 30Q.5 27.6 8 30L8 33Q.5 31 -7 33Z" fill="#3a2a1a" stroke="#120804" stroke-width=".7"/><path d="M-2.2 33H3.2L3.6 50H-2.6Z" fill="#5a3216" stroke="#1e0f06" stroke-width=".7"/><path d="M-2.2 37L3.4 39M-2.4 42L3.4 44M-2.4 47L3.4 49" stroke="#2a1608" stroke-width=".9"/><circle cx=".5" cy="52.4" r="3" fill="#6a625a" stroke="#1a1410" stroke-width=".7"/></g></svg><svg style="left:52%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(18) scale(1.0)"><path d="M-4 0V9M0 -.6V9M4 0V9" stroke="#8a8e92" stroke-width="1.4" stroke-linecap="round"/><path d="M-4.6 8Q0 13.6 4.6 8L1.4 16H-1.4Z" fill="#8a8e92" stroke="#3a3e42" stroke-width=".6"/><path d="M-1.2 16H1.2L2 22H-2Z" fill="#8a8e92"/><path d="M-2.6 22H2.6L3.4 44Q0 46.4 -3.4 44Z" fill="#6a4020" stroke="#2a1406" stroke-width=".7"/><circle cx="0" cy="28" r=".9" fill="#c9a24a"/><circle cx="0" cy="38" r=".9" fill="#c9a24a"/></g></svg><svg style="left:69%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(6) scale(1.0)"><path d="M0 0L2.2 9" stroke="#3a3a3a" stroke-width="1.4"/><path d="M2.2 9L5.6 23" stroke="#b08a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M3.4 14L4.8 19.6" stroke="#f0d48a" stroke-width=".8" opacity=".7"/><path d="M5.6 23L7.8 32" stroke="#2a2420" stroke-width="1.6"/><path d="M6.6 27L1 38L8.8 35Z" fill="#1e5a3a" stroke="#1a0c08" stroke-width=".6"/><path d="M6.6 27L14 36L8.8 35Z" fill="#e8e0c8" stroke="#1a0c08" stroke-width=".6"/></g></svg><svg style="left:84%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(30) scale(0.9)"><path d="M0 0L-2.6 10L-1.4 30H2.4L3.4 10Z" fill="#cfd3d6" stroke="#4a4e54" stroke-width=".8"/><path d="M.3 3V28" stroke="#fff" stroke-width=".7" opacity=".6"/><path d="M-7 30Q.5 27.6 8 30L8 33Q.5 31 -7 33Z" fill="#3a2a1a" stroke="#120804" stroke-width=".7"/><path d="M-2.2 33H3.2L3.6 50H-2.6Z" fill="#5a3216" stroke="#1e0f06" stroke-width=".7"/><path d="M-2.2 37L3.4 39M-2.4 42L3.4 44M-2.4 47L3.4 49" stroke="#2a1608" stroke-width=".9"/><circle cx=".5" cy="52.4" r="3" fill="#6a625a" stroke="#1a1410" stroke-width=".7"/></g></svg></div>
   <div class="poster">
-   <svg class="pstain" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14C70 13 87 29 86 50C86 71 69 87 49 86C29 86 13 70 14 49C15 30 31 14 50 14Z" fill="none" stroke="#7a4610" stroke-width="5" opacity=".28"/><path d="M50 17C68 17 83 31 83 50C83 69 67 83 49 83" fill="none" stroke="#5a300a" stroke-width="1.6" opacity=".35"/><path d="M22 30C30 20 42 16 52 17" fill="none" stroke="#5a300a" stroke-width="1.2" opacity=".3"/><path d="M60 2C76 4 92 18 95 36" fill="none" stroke="#7a4610" stroke-width="3" opacity=".16"/><ellipse cx="50" cy="50" rx="30" ry="29" fill="#8a5418" opacity=".07"/><path d="M84 62Q90 70 88 79Q86 84 84 79Q83 71 84 62Z" fill="#7a4610" opacity=".26"/><circle cx="93" cy="88" r="2.4" fill="#7a4610" opacity=".24"/><circle cx="12" cy="80" r="1.6" fill="#7a4610" opacity=".22"/><circle cx="6" cy="72" r="1" fill="#7a4610" opacity=".2"/></svg>
    <span class="pnail a"></span><span class="pnail b"></span><span class="pnail c"></span><span class="pnail d"></span>
    <div class="sheet">
     <h2 class="wanted" aria-label="Wanted"><span aria-hidden="true">WAN<svg class="tdag" viewBox="0 0 40 92"><defs><linearGradient id="tdSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d848c"/><stop offset=".45" stop-color="#eef1f3"/><stop offset="1" stop-color="#5e646c"/></linearGradient><linearGradient id="tdIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a625a"/><stop offset="1" stop-color="#1e1a16"/></linearGradient></defs><circle cx="20" cy="6.5" r="5" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".8"/><circle cx="18.4" cy="5" r="1.4" fill="#fff" opacity=".4"/><path d="M16.4 11H23.6L23 27H17Z" fill="#5a3216" stroke="#1e0f06" stroke-width=".8"/><path d="M16.6 14L23.4 16M16.6 18L23.4 20M16.6 22L23.4 24" stroke="#2a1608" stroke-width="1.1"/><path d="M.6 26.6Q20 23.4 39.4 26.6L39.8 34Q20 31.2 .2 34Z" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".8"/><circle cx="1.6" cy="30.2" r="2.6" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".6"/><circle cx="38.4" cy="30.2" r="2.6" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".6"/><ellipse cx="20" cy="83" rx="13" ry="5" fill="#6b4418" opacity=".22"/><path d="M8.6 82.6L4.6 86.6M31.4 82.2L35.6 85.8M14 85.4L12 90.4M26.4 85.2L28.8 90M20 86.4V91.4" stroke="#6b3e14" stroke-width=".9" opacity=".8" stroke-linecap="round"/><path d="M16 32.6H24L23.4 82H16.6Z" fill="url(#tdSteel)" stroke="#2e3238" stroke-width=".8"/><path d="M20 35V80.6" stroke="#fff" stroke-width=".9" opacity=".55"/><path d="M9.4 82.4Q20 87.4 30.6 82Q20 84.6 9.4 82.4Z" fill="#160802"/><path d="M9 81.6Q14 79.4 17 80.6L16.6 82.2Q13 81.4 9 81.6ZM31 81.2Q26 79.2 23 80.6L23.4 82.2Q27 81.2 31 81.2Z" fill="#f3e2b6" stroke="#8a5a20" stroke-width=".5"/><path d="M10 84.6Q20 89.2 30 84.2" fill="none" stroke="#4a2a0c" stroke-width="1" opacity=".75"/></svg>ED</span></h2>
@@ -280,7 +276,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button><svg class="pseal" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="sealWaxP" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#8592d8"/><stop offset=".22" stop-color="#3a4aa8"/><stop offset=".6" stop-color="#232f84"/><stop offset="1" stop-color="#121a52"/></radialGradient><radialGradient id="sealFieldP" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#6b3a1e"/><stop offset=".7" stop-color="#43220f"/><stop offset="1" stop-color="#2a150a"/></radialGradient></defs><path class="wax" d="M57.8 30.0Q57.8 30.0 58.0 32.2Q58.1 34.5 57.6 36.6Q57.0 38.8 55.8 40.7Q54.6 42.5 53.0 44.0Q51.4 45.5 49.7 46.8Q48.0 48.0 46.4 49.2Q44.8 50.4 43.2 51.6Q41.6 52.9 39.9 54.0Q38.2 55.2 36.2 56.1Q34.3 56.9 32.1 57.3Q30.0 57.6 27.9 57.3Q25.7 57.0 23.7 56.3Q21.7 55.5 19.9 54.5Q18.0 53.5 16.2 52.5Q14.4 51.4 12.7 50.2Q10.9 49.1 9.3 47.6Q7.7 46.2 6.4 44.5Q5.1 42.7 4.4 40.6Q3.7 38.5 3.6 36.4Q3.5 34.2 3.9 32.1Q4.2 30.0 4.7 28.0Q5.2 26.1 5.6 24.1Q6.0 22.2 6.4 20.2Q6.8 18.2 7.4 16.1Q8.0 14.0 9.1 12.1Q10.1 10.1 11.7 8.6Q13.3 7.0 15.3 6.1Q17.3 5.1 19.5 4.7Q21.6 4.2 23.8 4.1Q25.9 4.0 27.9 4.0Q30.0 4.0 32.1 4.0Q34.1 4.1 36.2 4.3Q38.3 4.5 40.3 5.2Q42.3 5.8 44.1 6.9Q45.9 8.0 47.4 9.6Q48.8 11.2 49.9 12.9Q51.0 14.7 52.0 16.5Q52.9 18.3 53.8 20.2Q54.7 22.0 55.6 23.9Q56.5 25.8 57.2 27.9Z" fill="url(#sealWaxP)" stroke="#0c1340" stroke-width=".7"/><path class="pearl" d="M11 22C13 15 19 10 26 8.6M45 47C41 51 35 53.6 29 53.4" fill="none" stroke="#b4bcf0" stroke-width="1.3" stroke-linecap="round" opacity=".45"/><circle class="rimHi" cx="30" cy="30" r="20.8" fill="none" stroke="#7d8ad8" stroke-width="1.5" opacity=".6"/><circle class="rimLo" cx="30.4" cy="30.4" r="19.5" fill="none" stroke="#0a1036" stroke-width="1.3"/><circle class="field" cx="30" cy="30" r="18.7" fill="url(#sealFieldP)"/><g class="dust" fill="#d0803f" opacity=".9"><circle cx="26.9" cy="36.3" r="0.31"/><circle cx="41.8" cy="35.8" r="0.25"/><circle cx="42.0" cy="34.6" r="0.19"/><circle cx="25.7" cy="31.9" r="0.20"/><circle cx="15.4" cy="37.5" r="0.20"/><circle cx="32.4" cy="44.1" r="0.37"/><circle cx="20.0" cy="24.7" r="0.38"/><circle cx="46.0" cy="34.8" r="0.24"/><circle cx="33.8" cy="34.9" r="0.24"/><circle cx="33.1" cy="23.0" r="0.30"/><circle cx="22.9" cy="21.6" r="0.29"/><circle cx="34.1" cy="31.7" r="0.22"/><circle cx="25.0" cy="19.3" r="0.24"/><circle cx="19.6" cy="23.8" r="0.24"/><circle cx="34.1" cy="15.5" r="0.23"/><circle cx="18.4" cy="24.1" r="0.36"/><circle cx="28.8" cy="20.4" r="0.38"/><circle cx="38.6" cy="37.9" r="0.33"/><circle cx="37.3" cy="40.3" r="0.19"/><circle cx="22.3" cy="16.3" r="0.29"/><circle cx="37.2" cy="22.9" r="0.32"/><circle cx="18.6" cy="22.3" r="0.27"/><circle cx="39.4" cy="15.2" r="0.27"/><circle cx="27.7" cy="26.2" r="0.32"/><circle cx="19.2" cy="15.7" r="0.34"/><circle cx="27.6" cy="40.9" r="0.31"/><circle cx="42.1" cy="31.7" r="0.21"/><circle cx="33.2" cy="32.9" r="0.33"/><circle cx="36.2" cy="36.5" r="0.26"/><circle cx="33.5" cy="26.3" r="0.27"/><circle cx="13.9" cy="24.8" r="0.34"/><circle cx="36.2" cy="22.8" r="0.26"/><circle cx="19.3" cy="43.1" r="0.37"/><circle cx="34.4" cy="36.1" r="0.23"/><circle cx="31.3" cy="42.5" r="0.30"/><circle cx="29.9" cy="31.1" r="0.26"/><circle cx="20.8" cy="39.9" r="0.37"/><circle cx="25.3" cy="18.0" r="0.30"/><circle cx="28.1" cy="26.3" r="0.36"/><circle cx="33.2" cy="13.5" r="0.34"/><circle cx="21.1" cy="37.1" r="0.20"/><circle cx="27.0" cy="26.6" r="0.19"/><circle cx="31.9" cy="37.0" r="0.25"/><circle cx="30.3" cy="30.1" r="0.21"/><circle cx="38.7" cy="36.5" r="0.19"/><circle cx="39.9" cy="20.0" r="0.21"/><circle cx="29.8" cy="40.6" r="0.25"/><circle cx="41.9" cy="41.6" r="0.38"/><circle cx="17.8" cy="32.7" r="0.20"/><circle cx="38.4" cy="36.3" r="0.23"/><circle cx="33.4" cy="23.6" r="0.18"/><circle cx="42.5" cy="26.0" r="0.21"/><circle cx="27.1" cy="29.2" r="0.29"/><circle cx="46.6" cy="27.7" r="0.32"/><circle cx="29.2" cy="40.9" r="0.21"/><circle cx="31.8" cy="17.0" r="0.34"/><circle cx="25.9" cy="37.5" r="0.34"/><circle cx="46.5" cy="28.4" r="0.34"/><circle cx="36.4" cy="15.9" r="0.23"/><circle cx="19.3" cy="28.8" r="0.19"/><circle cx="39.4" cy="31.7" r="0.23"/><circle cx="23.8" cy="13.5" r="0.27"/><circle cx="46.5" cy="23.1" r="0.37"/><circle cx="24.4" cy="36.4" r="0.23"/><circle cx="32.7" cy="37.7" r="0.30"/><circle cx="43.4" cy="20.3" r="0.28"/><circle cx="20.8" cy="16.8" r="0.20"/><circle cx="20.9" cy="15.5" r="0.34"/><circle cx="30.0" cy="17.6" r="0.22"/><circle cx="32.5" cy="19.9" r="0.34"/></g><g class="tank" transform="translate(-1.4 .4)" stroke-linecap="round" stroke-linejoin="round"><path class="tkHi" d="M21.4 23.4L22.4 41.6Q28.4 43.4 34.4 41.6L35.4 23.4ZM20 23.8Q20.4 20.2 27.9 19.6Q35.4 20.2 35.8 23.8Z" fill="#8d9ce6" transform="translate(-.6 -.6)" opacity=".7"/><path class="tkHi" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#8d9ce6" stroke-width="3.6" transform="translate(-.6 -.6)" opacity=".7"/><path class="tk" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#0c1340" stroke-width="3.6"/><path class="tkIn" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#3a4cb4" stroke-width="2"/><path class="tkF" d="M21.4 23.4L22.4 41.6Q28.4 43.4 34.4 41.6L35.4 23.4Z" fill="#3a4cb4" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M21.8 27.4L35 27.4M22.2 37.4L34.6 37.4" fill="none" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M21.6 41.6Q28.4 44.2 35.2 41.6" fill="none" stroke="#0c1340" stroke-width="1.1"/><path class="tkF" d="M20 23.8Q20.4 20.2 27.9 19.6Q35.4 20.2 35.8 23.8Z" fill="#4a5cc4" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M27.9 19.4L27.9 18.4" fill="none" stroke="#0c1340" stroke-width="1.8"/><path class="tkF" d="M34.8 22.4L37.4 18.6Q39.8 17.2 40 19.4Q39.6 20.6 38.2 20.4L36.6 23.2Z" fill="#3a4cb4" stroke="#0c1340" stroke-width=".9"/><path class="tkGl" d="M24.2 29.6L24.6 35.6" fill="none" stroke="#8d9ce6" stroke-width="1.1" opacity=".8"/></g></svg></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Nineteenth printing · 30 December 2026 · Cosmopolite</p>
+    <p class="stamp">Twentieth printing · 30 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -372,6 +368,10 @@ function hearthArt(x, top, w, bot, r){
  for (let y = b0, i = 0; y < b1 - 3 * u; y += bh, i++) for (let xx = x - (i % 2 ? bw / 2 : 0); xx < x + w; xx += bw) {
   const x0 = Math.max(x, xx), x1 = Math.min(x + w, xx + bw - 2 * u), y1 = Math.min(b1, y + bh - 2 * u); if (x1 - x0 < 4 * u || y1 - y < 3 * u) continue;
   h += `<rect class="stone ${['', 'b', 'c'][Math.floor(r() * 3)]}" x="${F(x0)}" y="${F(y)}" width="${F(x1 - x0)}" height="${F(y1 - y)}" rx="${F(2.5 * u)}" stroke-width="${F(2 * u)}"/>`; }
+ /* soot: years of smoke have blackened the brick over the arch, in streaks that fade upward, and the underside of the mantel */
+ h += `<rect x="${F(x)}" y="${F(b0)}" width="${F(w)}" height="${F(bh * 1.9)}" fill="url(#sootM)"/>`
+  + `<ellipse cx="${F(fcx)}" cy="${F(archTop + fw * .05)}" rx="${F(fw * .7)}" ry="${F(archTop - b0 + fw * .22)}" fill="url(#sootG)"/><ellipse cx="${F(fcx)}" cy="${F(archTop)}" rx="${F(fw * .42)}" ry="${F((archTop - b0) * .7)}" fill="url(#sootG)"/>`
+  + [-.3, -.14, .02, .17, .31].map((k, i) => { const sx = fcx + k * fw, sh = (archTop - b0) * (.75 + r() * .5), sw = fw * (.05 + r() * .04); return `<path d="M${F(sx - sw)} ${F(archTop + 6 * u)}Q${F(sx - sw * .4)} ${F(archTop - sh * .55)} ${F(sx + (r() - .5) * sw)} ${F(archTop - sh)}Q${F(sx + sw * .5)} ${F(archTop - sh * .5)} ${F(sx + sw)} ${F(archTop + 6 * u)}Z" fill="#0a0604" opacity="${(.24 + r() * .12).toFixed(2)}"/>`; }).join('');
  const arch = `M${F(fx0)} ${F(ledge)}V${F(spring)}Q${F(fx0)} ${F(archTop)} ${F(fcx)} ${F(archTop)}Q${F(fx1)} ${F(archTop)} ${F(fx1)} ${F(spring)}V${F(ledge)}`;
  h += `<path class="archRing" d="${arch}" stroke-width="${F(9 * u)}"/><path class="firebox" d="${arch}Z"/>`;
  [[-.2, .85, ''], [.12, 1, 'f2'], [0, 1.15, 'f3'], [-.06, .7, 'f2'], [.24, .65, '']].forEach(([dx, kk, c]) => {
@@ -431,6 +431,8 @@ const TAVERN_DEFS = `<defs>
   <radialGradient id="barrelEnd" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#a06a34"/><stop offset="1" stop-color="#5a3416"/></radialGradient>
   <linearGradient id="brassG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc94"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>
   <linearGradient id="counterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a12"/><stop offset="1" stop-color="#1e0f06"/></linearGradient>
+  <radialGradient id="sootG" cx=".5" cy=".62" r=".5"><stop offset="0" stop-color="#0a0604" stop-opacity=".85"/><stop offset=".45" stop-color="#120c08" stop-opacity=".55"/><stop offset="1" stop-color="#1a120c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sootM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0604" stop-opacity=".7"/><stop offset=".5" stop-color="#120c08" stop-opacity=".3"/><stop offset="1" stop-color="#140e0a" stop-opacity="0"/></linearGradient>
   <radialGradient id="fireGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset=".5" stop-color="#ff7a1a" stop-opacity=".18"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
   <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff2b0"/><stop offset=".35" stop-color="#ffb347"/><stop offset=".75" stop-color="#e8541a"/><stop offset="1" stop-color="#a0200a" stop-opacity="0"/></linearGradient>
   <radialGradient id="grateG" cx=".5" cy=".8" r=".9"><stop offset="0" stop-color="#ffe49a"/><stop offset=".35" stop-color="#ff9a34"/><stop offset=".75" stop-color="#d8501a"/><stop offset="1" stop-color="#7a2208"/></radialGradient>
@@ -742,6 +744,60 @@ function throwHorn(){
  };
  requestAnimationFrame(step);
 }
+/* ---------- dust shaken loose when the cuckoo comes down: very fine motes drift out of the clock and down toward the hearth, where the heat burns them away in small soft curls of smoke ---------- */
+const DUST = [], SMOKE = [];
+function dustCanvas(){
+ let c = $('dustCv'); if (!c) { c = document.createElement('canvas'); c.id = 'dustCv'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); }
+ const r = devicePixelRatio || 1, w = innerWidth, h = innerHeight; if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+ return c;
+}
+/* where the fire is on the screen now, from the hearth drawing in the wall or the strip */
+function fireBox(){
+ const spot = document.querySelector(document.body.classList.contains('L-wide') ? '#bg .roastSpot' : '#strip .roastSpot'); if (!spot) return null;
+ const sv = spot.ownerSVGElement, m = sv && sv.getScreenCTM(); if (!m) return null;
+ const [fx0, fx1, archTop, ledge] = spot.dataset.f.split(' ').map(Number), P = (x, y) => { const p = sv.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(m); };
+ const a = P(fx0, archTop), b = P(fx1, ledge); return {l: a.x, r: b.x, top: a.y, bot: b.y};
+}
+function clockDust(n){
+ if (reduced() || document.hidden) return;
+ const sv = $('clock'), m = sv.getScreenCTM(); if (!m) return;
+ const P = (x, y) => { const p = sv.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(m); };
+ const k = Math.hypot(m.a, m.b), sx = scrollX, sy = scrollY, now = performance.now();
+ for (let i = 0; i < n; i++) { const o = P(56 + Math.random() * 48, 104 + Math.random() * 22);
+  DUST.push({x: o.x + sx, y: o.y + sy, vx: (Math.random() - .5) * 6 * k, vy: (18 + Math.random() * 18) * k, r: (.35 + Math.random() * .45) * Math.max(1, k * .9), a: .45 + Math.random() * .45, ph: Math.random() * 6.3, born: now + Math.random() * 1400, k}); }
+ if (!clockDust.on) { clockDust.on = 1; clockDust.last = now; requestAnimationFrame(dustStep); }
+}
+function dustStep(now){
+ const c = dustCanvas(), x = c.getContext('2d'), r = devicePixelRatio || 1, dt = Math.min(.05, (now - clockDust.last) / 1000); clockDust.last = now;
+ x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, innerWidth, innerHeight);
+ const sx = scrollX, sy = scrollY, fb = fireBox(), cb = $('clock').getBoundingClientRect();
+ /* the fire takes the dust only where it stands under the clock; elsewhere the motes simply settle and fade */
+ const under = fb && fb.r > cb.left && fb.l < cb.right && fb.top > cb.top && fb.top - cb.bottom < cb.height * 1.6, burnY = fb ? fb.top + (fb.bot - fb.top) * .3 : 0, fcx = fb ? (fb.l + fb.r) / 2 : 0;
+ for (let i = DUST.length - 1; i >= 0; i--) { const d = DUST[i]; if (now < d.born) continue;
+  const age = (now - d.born) / 1000; d.vy = Math.min(d.vy + 14 * d.k * dt, 70 * d.k);
+  if (under) d.vx += ((fcx + sx) - d.x) * .12 * dt;
+  d.x += (d.vx + Math.sin(age * 2.2 + d.ph) * 5 * d.k) * dt; d.y += d.vy * dt;
+  const scrY = d.y - sy, scrX = d.x - sx;
+  let fade = Math.min(1, age * 3);
+  if (under && scrY > burnY && scrX > fb.l && scrX < fb.r) { if (Math.random() < .55) SMOKE.push({x: d.x, y: d.y, vx: (Math.random() - .5) * 4 * d.k, vy: -(8 + Math.random() * 8) * d.k, s: d.k, born: now, life: 1600 + Math.random() * 900, ph: Math.random() * 6.3}); DUST.splice(i, 1); continue; }
+  if (!under && age > 3.2) fade *= Math.max(0, 1 - (age - 3.2) / 1.2);
+  if (age > 9 || fade <= 0) { DUST.splice(i, 1); continue; }
+  const tw = .7 + .3 * Math.sin(age * 9 + d.ph);
+  x.fillStyle = `rgba(236,222,190,${(d.a * fade * tw).toFixed(3)})`; x.beginPath(); x.arc(scrX, scrY, d.r, 0, 6.283); x.fill();
+ }
+ /* the smoke: tiny soft curls, a warm grey, rising and swaying and gone */
+ for (let i = SMOKE.length - 1; i >= 0; i--) { const s = SMOKE[i], a = (now - s.born) / s.life; if (a >= 1) { SMOKE.splice(i, 1); continue; }
+  const t = (now - s.born) / 1000; s.x += (s.vx + Math.sin(t * 3 + s.ph) * 4 * s.s) * dt; s.y += s.vy * dt;
+  const rr = (1 + a * 3.2) * s.s, al = (a < .15 ? a / .15 : 1 - (a - .15) / .85) * .3, X = s.x - sx, Y = s.y - sy;
+  if (a < .12) { x.fillStyle = `rgba(255,190,110,${(.6 * (1 - a / .12)).toFixed(3)})`; x.beginPath(); x.arc(X, Y, .9 * s.s, 0, 6.283); x.fill(); }
+  const gr = x.createRadialGradient(X, Y, 0, X, Y, rr); gr.addColorStop(0, `rgba(236,228,218,${al.toFixed(3)})`); gr.addColorStop(1, 'rgba(236,228,218,0)');
+  x.fillStyle = gr; x.beginPath(); x.arc(X, Y, rr, 0, 6.283); x.fill();
+  /* a little curl beside each puff */
+  x.strokeStyle = `rgba(236,228,218,${(al * .55).toFixed(3)})`; x.lineWidth = .4 * s.s; x.beginPath(); x.arc(X + rr * .5, Y - rr * .3, rr * .45, Math.PI * .9, Math.PI * 2.1); x.stroke();
+ }
+ if (DUST.length || SMOKE.length) requestAnimationFrame(dustStep); else { x.clearRect(0, 0, innerWidth, innerHeight); clockDust.on = 0; }
+}
+
 /* ---------- the cuckoo in the clock: every 27 minutes while a station plays, the whole dial opens like an iris round the hand and a silent cuckoo on its perch peers down at the roast foods turning on a little dish below; then it shuts, and the face is just a face again. Add #cuckoo to the address to see it now ---------- */
 const CK_FOODS = ['marshmallow', 'fish', 'bread', 'carrot', 'apple'], CK_MID = {marshmallow: 6.5, fish: 13, bread: 8.5, carrot: 12, apple: 8};
 const ckFood = kind => FOODS[kind].s.replace(/data-c="(\d)"( data-k="stroke")?/g, (m, i, s) => `${s ? 'stroke' : 'fill'}="${FOODS[kind].c[+i][0]}"`);
@@ -754,19 +810,20 @@ function cuckoo(){
  const ring = $('ckRing'), bird = $('ckBird'), head = $('ckHead'), blades = [...g.querySelectorAll('.ckBlade')], rim = $('ckRim'), diam = $('cDiam'), face = $('cFace');
  ring.innerHTML = CK_FOODS.map(k => `<g class="ckItem"><g transform="translate(${-CK_MID[k]} 0)">${ckFood(k)}</g></g>`).join('');
  const items = [...ring.children];
- g.style.display = '';
+ g.style.display = ''; diam.style.opacity = '0'; face.style.opacity = '0';
  const OPEN = 1400, POP = 700, HOLD = 16000, CLOSE = 1400, T = OPEN + POP + HOLD + POP + CLOSE, t0 = performance.now();
  const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
  const step = now => {
   const t = now - t0;
-  if (t >= T) { g.style.display = 'none'; diam.style.opacity = ''; face.style.opacity = ''; cuckooing = false; return; }
+  if (t >= T) { g.style.display = 'none'; diam.style.opacity = ''; face.style.opacity = ''; g.dust1 = g.dust2 = 0; cuckooing = false; return; }
   /* the iris: each blade swings out about its pin on the rim */
   const open = t < OPEN ? ease(t / OPEN) : t < T - CLOSE ? 1 : ease((T - t) / CLOSE);
-  blades.forEach(b => { const [px, py] = b.dataset.p.split(' '), m = +b.dataset.m, d = open * 62; b.setAttribute('transform', `translate(${(Math.cos(m) * d).toFixed(2)} ${(Math.sin(m) * d).toFixed(2)}) rotate(${(open * 38).toFixed(1)} ${px} ${py})`); b.setAttribute('stroke-opacity', (Math.min(1, open * 5) * .6).toFixed(2)); });
-  const fade = (1 - Math.min(1, open * 5)).toFixed(2); rim.setAttribute('opacity', (open * .9).toFixed(2)); diam.style.opacity = fade; face.style.opacity = fade;
+  blades.forEach(b => { const [px, py] = b.dataset.p.split(' '), m = +b.dataset.m, d = open * 62; b.setAttribute('transform', `translate(${(Math.cos(m) * d).toFixed(2)} ${(Math.sin(m) * d).toFixed(2)}) rotate(${(open * 38).toFixed(1)} ${px} ${py})`); b.lastChild.setAttribute('stroke-opacity', (Math.min(1, open * 5) * .6).toFixed(2)); });
+  rim.setAttribute('opacity', (open * .9).toFixed(2));
   /* the cuckoo drops onto its perch once the face is open, and ducks away before it shuts */
   const up = t < OPEN ? 0 : t < OPEN + POP ? ease((t - OPEN) / POP) : t < T - CLOSE - POP ? 1 : t < T - CLOSE ? 1 - ease((t - (T - CLOSE - POP)) / POP) : 0;
   bird.setAttribute('transform', `translate(0 ${(-50 * (1 - up)).toFixed(1)})`);
+  if (!g.dust1 && t > OPEN) { g.dust1 = 1; clockDust(70); } if (!g.dust2 && t > T - CLOSE - POP) { g.dust2 = 1; clockDust(40); }
   /* the foods turn on the dish, the nearest one largest and in front */
   const th = t / 1000 * 1.1, pos = items.map((el, i) => { const a = th + i * Math.PI * 2 / 5; return {el, x: 80 + 24 * Math.sin(a), y: 170 + 5 * Math.cos(a), z: Math.cos(a), a}; });
   pos.sort((p, q) => p.z - q.z).forEach(p => { const s = .5 + .1 * p.z; p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${(p.y - 5.5).toFixed(2)}) rotate(${(Math.sin(p.a * 2) * 12).toFixed(1)}) scale(${s.toFixed(3)})`); p.el.setAttribute('opacity', (.72 + .28 * (p.z + 1) / 2).toFixed(2)); ring.appendChild(p.el); });
@@ -949,7 +1006,7 @@ function sailShips(){
     const [x0, y0] = shipAt(sh); sh.d += sh.speed * dt; const [x1, y1] = shipAt(sh);
     if (nearSerpent(x1, y1) && !nearSerpent(x0, y0)) sh.d -= sh.speed * dt;
     /* no ship ever sails into or through another: closing inside the gap, it comes about and sails off the other way. A pirate and a British ship keep a wider berth, out of any real range */
-    else if (FLEET.some((o, j) => { if (j === i) return false; const [ox, oy] = shipAt(o), gap = sh.kind !== 'viking' && o.kind !== 'viking' ? 30 : 15; return Math.hypot(x1 - ox, y1 - oy) < gap && Math.hypot(x1 - ox, y1 - oy) < Math.hypot(x0 - ox, y0 - oy); })) { sh.d -= sh.speed * dt; setLeg(sh, sh.b, sh.a, Math.max(0, sh.len - sh.d)); }
+    else if (FLEET.some((o, j) => { if (j === i) return false; const [ox, oy] = shipAt(o), gap = 14; return Math.hypot(x1 - ox, y1 - oy) < gap && Math.hypot(x1 - ox, y1 - oy) < Math.hypot(x0 - ox, y0 - oy); })) { sh.d -= sh.speed * dt; setLeg(sh, sh.b, sh.a, Math.max(0, sh.len - sh.d)); }
     if (sh.d >= sh.len) { const from = sh.a, at = sh.b; setLeg(sh, at, nextPort(sh, at, from), sh.d - sh.len); }
    }
    const [x, y, dx] = shipAt(sh), bob = still ? 0 : Math.sin(now / 900 + i * 2) * 3;
@@ -961,13 +1018,23 @@ function sailShips(){
 }
 /* the pirate and the British ship, once in sight of each other, trade broadsides from long range: a flash and a puff at the gun, a dashed line for the shot, and a splash where it falls short or wide. Nobody ever hits anything. The Viking keeps out of it */
 let lastShot = 0;
+const FIGHT = 34;
+/* for #battle: bring the pirate (or, failing that, the Viking) onto open water a short way from the British ship, then let them fight */
+function closeIn(){
+ const b = FLEET.find(s => s.kind === 'brit'); if (!b) return; const [bx, by] = shipAt(b);
+ for (const kind of ['pirate', 'viking']) { const o = FLEET.find(s => s.kind === kind); if (!o) continue;
+  const spots = []; LEGS.filter(l => o.ok.includes(l[0]) && o.ok.includes(l[1])).forEach(([a, c]) => { const A = SEA[a], C = SEA[c], L = Math.hypot(C[0] - A[0], C[1] - A[1]); for (let s = 0; s <= L; s += 1) { const x = A[0] + (C[0] - A[0]) * s / L, y = A[1] + (C[1] - A[1]) * s / L, dd = Math.hypot(x - bx, y - by); if (dd > 18 && dd < 28) spots.push([a, c, s]); } });
+  if (spots.length) { const [a, c, s] = spots[Math.floor(Math.random() * spots.length)]; setLeg(o, a, c, s); return; } }
+}
 function seaFight(now, force){
- const b = FLEET.find(s => s.kind === 'brit'), p = FLEET.find(s => s.kind === 'pirate'), box = $('mBattle'); if (!b || !p || !box) return;
- const [bx, by] = shipAt(b), [px, py] = shipAt(p), d = Math.hypot(px - bx, py - by);
- if (!force && (d > 62 || now - lastShot < 1400 + Math.random() * 1800)) return; lastShot = now;
- const [sx, sy, tx, ty] = Math.random() < .5 ? [bx, by, px, py] : [px, py, bx, by], ux = (tx - sx) / d, uy = (ty - sy) / d;
+ const b = FLEET.find(s => s.kind === 'brit'), p = FLEET.find(s => s.kind === 'pirate'), v = FLEET.find(s => s.kind === 'viking'), box = $('mBattle'); if (!b || !box) return;
+ /* only ships close enough to see each other fight: the pirate and the British trade fire, and the British will also fire on the Viking, who never starts it */
+ const [bx, by] = shipAt(b), foe = [p, v].filter(Boolean).map(o => { const [ox, oy] = shipAt(o); return {o, ox, oy, d: Math.hypot(ox - bx, oy - by)}; }).filter(f => f.d <= FIGHT).sort((a, c) => a.d - c.d)[0];
+ if (!foe || (!force && now - lastShot < 1400 + Math.random() * 1800)) return; lastShot = now;
+ const d = foe.d, px = foe.ox, py = foe.oy, britFires = foe.o.kind === 'viking' || Math.random() < .5;
+ const [sx, sy, tx, ty] = britFires ? [bx, by, px, py] : [px, py, bx, by], ux = (tx - sx) / d, uy = (ty - sy) / d;
  /* the gun on the side facing the enemy; the ball falls well short, or flies wide of the stern or bow */
- const gx = sx + ux * 3.2, gy = sy - 1.1, short = Math.random() < .55, reach = Math.min(d, 46), f = (short ? .35 + Math.random() * .3 : .75 + Math.random() * .25) * reach / d, side = (Math.random() < .5 ? -1 : 1) * (short ? Math.random() * 3 : 7 + Math.random() * 5);
+ const gx = sx + ux * 3.2, gy = sy - 1.1, short = Math.random() < .55, reach = d, f = short ? .35 + Math.random() * .3 : .75 + Math.random() * .25, side = (Math.random() < .5 ? -1 : 1) * (short ? Math.random() * 2.5 : 6 + Math.random() * 4);
  const ex = sx + (tx - sx) * f - uy * side, ey = sy + (ty - sy) * f + ux * side + .6, mx = (gx + ex) / 2, my = Math.min(gy, ey) - 4 - reach * .06;
  const g = document.createElementNS(NS, 'g');
  g.innerHTML = `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="1.5" fill="#ffd24a"/><circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r=".7" fill="#fff6d0"/><circle cx="${(gx + ux).toFixed(1)}" cy="${(gy - .4).toFixed(1)}" r="1.4" fill="#d8d0c0" opacity=".7"/>`
@@ -1014,6 +1081,8 @@ function buildClock(){
  /* each hour is split into quarters, which is how a one-hand clock is read */
  const q = Array.from({length: 48}, (_, i) => { const a = (i / 48) * Math.PI * 2 - Math.PI / 2, big = i % 4 === 0, r0 = big ? 47.5 : 48.6, r1 = 51;
   return big ? `<path class="qtr" d="M${(cx + r0 * Math.cos(a - .025)).toFixed(2)} ${(cy + r0 * Math.sin(a - .025)).toFixed(2)}L${(cx + r1 * Math.cos(a)).toFixed(2)} ${(cy + r1 * Math.sin(a)).toFixed(2)}L${(cx + r0 * Math.cos(a + .025)).toFixed(2)} ${(cy + r0 * Math.sin(a + .025)).toFixed(2)}Z"/>` : `<circle class="qtr" cx="${(cx + 49.6 * Math.cos(a)).toFixed(2)}" cy="${(cy + 49.6 * Math.sin(a)).toFixed(2)}" r=".75"/>`; }).join('');
+ /* the face's markings, painted again on every iris blade so the face moves with the blades as they open and close */
+ const faceArt = `<circle class="chap" cx="${cx}" cy="${cy}" r="46.4"/><circle class="chap" cx="${cx}" cy="${cy}" r="31"/>${q}${nums}<path d="M${cx} ${cy - 18}l3 5l-3 5l-3 -5z M${cx + 18} ${cy}l-5 3l-5 -3l5 -3z M${cx} ${cy + 18}l3 -5l-3 -5l-3 5z M${cx - 18} ${cy}l5 3l5 -3l-5 -3z" fill="#8a5a20" opacity=".55"/>`;
  $('clock').innerHTML = `<defs>
   <linearGradient id="oak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4a24"/><stop offset=".5" stop-color="#5a3216"/><stop offset="1" stop-color="#341a08"/></linearGradient>
   <radialGradient id="dialG" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3e4bd"/><stop offset="1" stop-color="#cdb07a"/></radialGradient>
@@ -1063,7 +1132,8 @@ function buildClock(){
    </g>
   </g>
   <g id="ckIris" clip-path="url(#ckClip)">${Array.from({length: 10}, (_, i) => { const a0 = i * Math.PI / 5, a1 = a0 + Math.PI / 5 + .22, m = (a0 + a1) / 2, px = (80 + 52 * Math.cos(a0)).toFixed(2), py = (140 + 52 * Math.sin(a0)).toFixed(2);
-   return `<path class="ckBlade" data-p="${px} ${py}" data-m="${m.toFixed(3)}" d="M${(80 + 2 * Math.cos(a1 + 1.6)).toFixed(2)} ${(140 + 2 * Math.sin(a1 + 1.6)).toFixed(2)}L${(80 + 58 * Math.cos(a0)).toFixed(2)} ${(140 + 58 * Math.sin(a0)).toFixed(2)}A58 58 0 0 1 ${(80 + 58 * Math.cos(a1)).toFixed(2)} ${(140 + 58 * Math.sin(a1)).toFixed(2)}Z" fill="url(#dialGU)" stroke="#4a2a10" stroke-width=".6" stroke-opacity="0"/>`; }).join('')}</g>
+   const d = `M${(80 + 2 * Math.cos(a1 + 1.6)).toFixed(2)} ${(140 + 2 * Math.sin(a1 + 1.6)).toFixed(2)}L${(80 + 58 * Math.cos(a0)).toFixed(2)} ${(140 + 58 * Math.sin(a0)).toFixed(2)}A58 58 0 0 1 ${(80 + 58 * Math.cos(a1)).toFixed(2)} ${(140 + 58 * Math.sin(a1)).toFixed(2)}Z`;
+   return `<g class="ckBlade" data-p="${px} ${py}" data-m="${m.toFixed(3)}"><clipPath id="ckB${i}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#dialGU)"/><g clip-path="url(#ckB${i})">${faceArt}</g><path class="ckEdge" d="${d}" fill="none" stroke="#4a2a10" stroke-width=".6" stroke-opacity="0"/></g>`; }).join('')}</g>
   <circle id="ckRim" cx="80" cy="140" r="51.4" fill="none" stroke="#3a2210" stroke-width="1.6" opacity="0"/>
  </g>
  <path id="cDiam" d="M${cx} ${cy - 18}l3 5l-3 5l-3 -5z M${cx + 18} ${cy}l-5 3l-5 -3l5 -3z M${cx} ${cy + 18}l3 -5l-3 -5l-3 5z M${cx - 18} ${cy}l5 3l5 -3l-5 -3z" fill="#8a5a20" opacity=".55"/>
@@ -1393,7 +1463,7 @@ setInterval(() => {
  /* the cuckoo comes every 27 minutes, at 35 seconds past, clear of the mead, the horn and the dragon */
  if ((n.getHours() * 60 + m) % 27 === 0 && on) setTimeout(cuckoo, 35000);
 }, 1000);
-function hashEggs(){ const h = location.hash.slice(1); if (h === 'mead') setTimeout(throwMead, 600); if (h === 'horn') setTimeout(throwHorn, 600); if (h === 'dragon' || h === 'serpent') setTimeout(serpent, 600); if (h === 'roast' || h === 'marshmallow') setTimeout(() => roast(h === 'marshmallow' ? {food: 'marshmallow'} : {}), 600); if (h === 'burn') setTimeout(() => roast({burn: true}), 600); if (h === 'cuckoo') setTimeout(cuckoo, 600); if (h === 'coins') setTimeout(tossCoins, 600); if (h === 'battle') [600, 2400, 4200, 6000].forEach(d => setTimeout(() => seaFight(performance.now(), true), d)); }
+function hashEggs(){ const h = location.hash.slice(1); if (h === 'mead') setTimeout(throwMead, 600); if (h === 'horn') setTimeout(throwHorn, 600); if (h === 'dragon' || h === 'serpent') setTimeout(serpent, 600); if (h === 'roast' || h === 'marshmallow') setTimeout(() => roast(h === 'marshmallow' ? {food: 'marshmallow'} : {}), 600); if (h === 'burn') setTimeout(() => roast({burn: true}), 600); if (h === 'cuckoo') setTimeout(cuckoo, 600); if (h === 'coins') setTimeout(tossCoins, 600); if (h === 'battle') { setTimeout(closeIn, 400); [900, 2700, 4500, 6300].forEach(d => setTimeout(() => seaFight(performance.now(), true), d)); } }
 addEventListener('hashchange', hashEggs);
 
 /* ---------- start ---------- */
