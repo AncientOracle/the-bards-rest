@@ -258,7 +258,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
  <section id="horns" aria-label="Controls"></section>
  <div id="hearthSpot" aria-hidden="true"></div><div id="cellar" aria-hidden="true"></div>
  <section id="tavern" aria-hidden="true"><svg id="strip" viewBox="0 0 1000 460"></svg></section>
- <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><g id="flyHorn"></g></svg>
+ <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><defs><clipPath id="hornClip"><rect id="hornClipR" x="-5000" y="-5000" width="20000" height="10000"/></clipPath></defs><g clip-path="url(#hornClip)"><g id="flyHorn"></g></g></svg>
 
  <section id="scroll" aria-label="Station log, a wanted poster">
   <div class="poster">
@@ -275,7 +275,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Fifteenth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Sixteenth printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -683,17 +683,21 @@ function throwMead(){
  };
  requestAnimationFrame(step);
 }
-/* on the hour a big empty drinking horn is tossed back from off to the left, tumbling across to the right and off the screen, in front of the wanted poster pinned to the wall */
+/* on the hour a big empty drinking horn is tossed back from off to the left, tumbling across to the right in front of the wanted poster pinned to the wall, and drops out of sight behind the bar */
 let hornFlying = false;
 function throwHorn(){
  if (hornFlying || document.hidden || reduced()) return;
  hornFlying = true;
- const g = $('flyHorn'), k = tankPx() * 2.4 / 160, T = 4600, t0 = performance.now(), W = innerWidth, H = innerHeight;
+ const g = $('flyHorn'), cr = $('hornClipR'), k = tankPx() * 2.4 / 160, t0 = performance.now(), W = innerWidth, H = innerHeight;
+ /* it comes down at the near edge of the wanted poster, or toward the far end of the bar where the poster is not beside it, and drops out of sight behind the counter */
+ const sc = $('scroll').getBoundingClientRect(), beside = sc.width > 0 && sc.top < barTop() && sc.left > W * .4;
+ const xEnd = beside ? sc.left - 10 * k : W * .78, T = Math.max(2400, 4600 * (xEnd + 120 * k) / (W + 240 * k));
  g.innerHTML = FLYHORN; g.classList.add('fly');
  const step = now => {
   const p = (now - t0) / T;
-  if (p >= 1) { g.classList.remove('fly'); hornFlying = false; return; }
-  const x = -120 * k + (W + 240 * k) * p, y = H * .55 * (1 - p) + barTop() * p - Math.sin(Math.PI * p) * H * .32, rot = p * 540;
+  if (p >= 1) { g.classList.remove('fly'); cr.setAttribute('height', '10000'); hornFlying = false; return; }
+  const bt = barTop(); cr.setAttribute('height', (bt + 5000).toFixed(1));
+  const x = -120 * k + (xEnd + 120 * k) * p, y = H * .55 * (1 - p) + (bt + 130 * k) * p - Math.sin(Math.PI * p) * H * .32, rot = p * 540;
   g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${k.toFixed(3)})`);
   requestAnimationFrame(step);
  };
