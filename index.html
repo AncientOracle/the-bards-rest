@@ -165,7 +165,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
 .stamp{font:.72em var(--fellsc);text-align:center;opacity:.65;margin-top:10px;letter-spacing:.08em}
 
 /* ---------- the tavern behind it all: plank wall, hearth fire, shelf of pewter, barrels, the bar counter ---------- */
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+#bg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
 .plank{stroke:#1a0c04;stroke-width:3}.grain{fill:none;stroke:#2a1608;stroke-width:1.2;opacity:.45}.knot{fill:#2a1406;opacity:.7}.nail{fill:#14100c}
 .stone{fill:#5a5048;stroke:#221c18;stroke-width:2}.stone.b{fill:#4a423c}.stone.c{fill:#6a5e54}
 .firebox{fill:#120804}.logw{fill:#4a2a12;stroke:#1a0c04;stroke-width:2}
@@ -275,7 +275,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Sixteenth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Seventeenth printing · 29 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -343,7 +343,14 @@ function layout(){
  b.classList.add(L, D);
  alignTops(); drawBg(); drawStrip(); sizeReadout();
 }
-let rz = 0; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(layout); });
+/* on a phone or tablet, scrolling slides the browser's address bar in and out, which changes only the height; that is not a new layout, so leave the scene as it is */
+let rz = 0, lastW = innerWidth, lastH = innerHeight;
+addEventListener('resize', () => {
+ const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+ if (touch && innerWidth === lastW && Math.abs(innerHeight - lastH) < 200) return;
+ lastW = innerWidth; lastH = innerHeight;
+ cancelAnimationFrame(rz); rz = requestAnimationFrame(layout);
+});
 
 /* ---------- the tavern: on a big screen it is drawn on the wall behind, fitted round the map, clock, ball, controls and poster; upright, and on a phone on its side, it is a strip of its own in the page ---------- */
 const F = n => n.toFixed(1);
@@ -422,8 +429,10 @@ const TAVERN_DEFS = `<defs>
   <radialGradient id="spillG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35a" stop-opacity=".2"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
  </defs>`;
 function drawBg(){
- const H = 1000, W = Math.round(H * innerWidth / Math.max(1, innerHeight)), s = Math.max(.42, Math.min(1, W / 1500)), r = rnd(11), b = document.body;
- const wide = b.classList.contains('L-wide'), desk = b.classList.contains('D-desk'), k = H / Math.max(1, innerHeight);
+ /* the wall is sized by its own box, which keeps the tallest height a phone's browser gives, so it does not grow and shrink as the address bar slides in and out */
+ const bq = $('bg').getBoundingClientRect(), vw = bq.width || innerWidth, vh = bq.height || innerHeight;
+ const H = 1000, W = Math.round(H * vw / Math.max(1, vh)), s = Math.max(.42, Math.min(1, W / 1500)), r = rnd(11), b = document.body;
+ const wide = b.classList.contains('L-wide'), desk = b.classList.contains('D-desk'), k = H / Math.max(1, vh);
  let h = TAVERN_DEFS;
  /* the plank wall */
  const pw = 96 * Math.max(.7, s);
