@@ -137,6 +137,9 @@ body.L-short .horn svg{max-height:56px}
  background:radial-gradient(60% 40% at 82% 88%,rgba(120,70,20,.28),transparent 70%),radial-gradient(40% 30% at 12% 20%,rgba(120,70,20,.22),transparent 70%),radial-gradient(130% 100% at 50% 45%,transparent 55%,rgba(90,50,10,.45)),linear-gradient(#ecd9a8,#e1c68e)}
 .sheet{flex:1 1 auto;overflow:auto;color:var(--ink);padding:16px 18px 16px;scrollbar-width:thin;scrollbar-color:#a0875a transparent;overscroll-behavior:contain}
 body.L-tall .sheet{max-height:none}
+.pstain{display:none;position:absolute;right:1.5%;top:57%;width:min(23%,86px);height:auto;pointer-events:none;mix-blend-mode:multiply;transform:rotate(14deg)}body.L-wide.D-desk .pstain{display:block}
+.pthrown{display:none;position:absolute;left:0;right:0;bottom:0;height:0;pointer-events:none;overflow:visible;z-index:3}body.L-wide.D-desk .pthrown{display:block}.pthrown svg{position:absolute;bottom:0;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.5))}
+.pseal{display:none;flex:none;width:62px;height:62px;margin:-8px 4px -10px 0;transform:rotate(9deg)}body.L-wide.D-desk .pseal{display:block}
 .pnail{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a8580,#2a2622 60%,#0e0c0a);box-shadow:1px 2px 2px rgba(0,0,0,.6);z-index:2}
 .pnail.a{top:5px;left:16px}.pnail.b{top:4px;right:20px}.pnail.c{bottom:5px;left:18px}.pnail.d{bottom:6px;right:16px}
 .tdag{display:inline-block;height:1.6em;width:.7em;vertical-align:-.36em;margin:0 .02em 0 .04em;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.45))}
@@ -176,7 +179,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
 @keyframes rise{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(14px,-150px)}}
 .hglow{animation:flick 2.6s ease-in-out infinite}
 .pewter{fill:url(#pewterG);stroke:#2a2a2c;stroke-width:1.6}.pewterHi{fill:none;stroke:#e6e8ea;stroke-width:2;opacity:.5}
-.bend{fill:url(#barrelEnd);stroke:#1e0f06;stroke-width:2}.bhoop{fill:none;stroke:#26221e;stroke-width:6}.bstave{stroke:#2a1406;stroke-width:1.4;opacity:.6}.tap{fill:url(#brassG2);stroke:#4a300c;stroke-width:1.2}
+.bend{fill:url(#barrelEnd);stroke:#1e0f06;stroke-width:2}.bhoop{fill:none;stroke:#26221e;stroke-width:6}.bstave{stroke:#2a1406;stroke-width:1.4;opacity:.6}.tap{fill:url(#brassG2);stroke:#4a300c;stroke-width:1.2}.pour{stroke:#d8962c;stroke-linecap:round;opacity:0}.pourHi{stroke:#ffe2a0;stroke-linecap:round;stroke-dasharray:4 7;opacity:0;animation:pour .3s linear infinite}.spig.on .pour{opacity:.95}.spig.on .pourHi{opacity:.8}.puddle{fill:#c88a2a;opacity:.8}@keyframes pour{to{stroke-dashoffset:-11}}
 .counter{fill:url(#counterG)}.counterTop{fill:#5a3216;stroke:#1a0c04;stroke-width:2}.panel{fill:none;stroke:#1a0c04;stroke-width:3;opacity:.7}
 .footRail{fill:url(#brassG2);stroke:#4a300c}.barEnd{fill:#3a2010;stroke:#1a0c04}.shelf{fill:#5a3216;stroke:#1a0c04}.mantel{fill:#3a2414;stroke:#1a0c04}
 .hearthStone{fill:#3e3630;stroke:#1a1410}.archRing{fill:none;stroke:#2e2620;stroke-linejoin:round}.flags{fill:#2a2018}.flagLine{stroke:#14100c;opacity:.8}
@@ -258,10 +261,12 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
  <section id="horns" aria-label="Controls"></section>
  <div id="hearthSpot" aria-hidden="true"></div><div id="cellar" aria-hidden="true"></div>
  <section id="tavern" aria-hidden="true"><svg id="strip" viewBox="0 0 1000 460"></svg></section>
- <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><defs><clipPath id="hornClip"><rect id="hornClipR" x="-5000" y="-5000" width="20000" height="10000"/></clipPath></defs><g clip-path="url(#hornClip)"><g id="flyHorn"></g></g></svg>
+ <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><defs><clipPath id="hornClip"><rect id="hornClipR" x="-5000" y="-5000" width="20000" height="10000"/></clipPath></defs><g clip-path="url(#hornClip)"><g id="flyHorn"></g></g><g id="coins"></g></svg>
 
  <section id="scroll" aria-label="Station log, a wanted poster">
+  <div class="pthrown" aria-hidden="true"><svg style="left:14%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(-38) scale(1.0)"><path d="M0 0L2.2 9" stroke="#3a3a3a" stroke-width="1.4"/><path d="M2.2 9L5.6 23" stroke="#b08a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M3.4 14L4.8 19.6" stroke="#f0d48a" stroke-width=".8" opacity=".7"/><path d="M5.6 23L7.8 32" stroke="#2a2420" stroke-width="1.6"/><path d="M6.6 27L1 38L8.8 35Z" fill="#a01a10" stroke="#1a0c08" stroke-width=".6"/><path d="M6.6 27L14 36L8.8 35Z" fill="#e8e0c8" stroke="#1a0c08" stroke-width=".6"/></g></svg><svg style="left:31%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(-24) scale(1.0)"><path d="M0 0L-2.6 10L-1.4 30H2.4L3.4 10Z" fill="#cfd3d6" stroke="#4a4e54" stroke-width=".8"/><path d="M.3 3V28" stroke="#fff" stroke-width=".7" opacity=".6"/><path d="M-7 30Q.5 27.6 8 30L8 33Q.5 31 -7 33Z" fill="#3a2a1a" stroke="#120804" stroke-width=".7"/><path d="M-2.2 33H3.2L3.6 50H-2.6Z" fill="#5a3216" stroke="#1e0f06" stroke-width=".7"/><path d="M-2.2 37L3.4 39M-2.4 42L3.4 44M-2.4 47L3.4 49" stroke="#2a1608" stroke-width=".9"/><circle cx=".5" cy="52.4" r="3" fill="#6a625a" stroke="#1a1410" stroke-width=".7"/></g></svg><svg style="left:52%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(18) scale(1.0)"><path d="M-4 0V9M0 -.6V9M4 0V9" stroke="#8a8e92" stroke-width="1.4" stroke-linecap="round"/><path d="M-4.6 8Q0 13.6 4.6 8L1.4 16H-1.4Z" fill="#8a8e92" stroke="#3a3e42" stroke-width=".6"/><path d="M-1.2 16H1.2L2 22H-2Z" fill="#8a8e92"/><path d="M-2.6 22H2.6L3.4 44Q0 46.4 -3.4 44Z" fill="#6a4020" stroke="#2a1406" stroke-width=".7"/><circle cx="0" cy="28" r=".9" fill="#c9a24a"/><circle cx="0" cy="38" r=".9" fill="#c9a24a"/></g></svg><svg style="left:69%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(6) scale(1.0)"><path d="M0 0L2.2 9" stroke="#3a3a3a" stroke-width="1.4"/><path d="M2.2 9L5.6 23" stroke="#b08a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M3.4 14L4.8 19.6" stroke="#f0d48a" stroke-width=".8" opacity=".7"/><path d="M5.6 23L7.8 32" stroke="#2a2420" stroke-width="1.6"/><path d="M6.6 27L1 38L8.8 35Z" fill="#1e5a3a" stroke="#1a0c08" stroke-width=".6"/><path d="M6.6 27L14 36L8.8 35Z" fill="#e8e0c8" stroke="#1a0c08" stroke-width=".6"/></g></svg><svg style="left:84%;top:-44px" width="56" height="101" viewBox="-20 -6 40 72"><g transform="rotate(30) scale(0.9)"><path d="M0 0L-2.6 10L-1.4 30H2.4L3.4 10Z" fill="#cfd3d6" stroke="#4a4e54" stroke-width=".8"/><path d="M.3 3V28" stroke="#fff" stroke-width=".7" opacity=".6"/><path d="M-7 30Q.5 27.6 8 30L8 33Q.5 31 -7 33Z" fill="#3a2a1a" stroke="#120804" stroke-width=".7"/><path d="M-2.2 33H3.2L3.6 50H-2.6Z" fill="#5a3216" stroke="#1e0f06" stroke-width=".7"/><path d="M-2.2 37L3.4 39M-2.4 42L3.4 44M-2.4 47L3.4 49" stroke="#2a1608" stroke-width=".9"/><circle cx=".5" cy="52.4" r="3" fill="#6a625a" stroke="#1a1410" stroke-width=".7"/></g></svg></div>
   <div class="poster">
+   <svg class="pstain" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14C70 13 87 29 86 50C86 71 69 87 49 86C29 86 13 70 14 49C15 30 31 14 50 14Z" fill="none" stroke="#7a4610" stroke-width="5" opacity=".28"/><path d="M50 17C68 17 83 31 83 50C83 69 67 83 49 83" fill="none" stroke="#5a300a" stroke-width="1.6" opacity=".35"/><path d="M22 30C30 20 42 16 52 17" fill="none" stroke="#5a300a" stroke-width="1.2" opacity=".3"/><path d="M60 2C76 4 92 18 95 36" fill="none" stroke="#7a4610" stroke-width="3" opacity=".16"/><ellipse cx="50" cy="50" rx="30" ry="29" fill="#8a5418" opacity=".07"/><path d="M84 62Q90 70 88 79Q86 84 84 79Q83 71 84 62Z" fill="#7a4610" opacity=".26"/><circle cx="93" cy="88" r="2.4" fill="#7a4610" opacity=".24"/><circle cx="12" cy="80" r="1.6" fill="#7a4610" opacity=".22"/><circle cx="6" cy="72" r="1" fill="#7a4610" opacity=".2"/></svg>
    <span class="pnail a"></span><span class="pnail b"></span><span class="pnail c"></span><span class="pnail d"></span>
    <div class="sheet">
     <h2 class="wanted" aria-label="Wanted"><span aria-hidden="true">WAN<svg class="tdag" viewBox="0 0 40 92"><defs><linearGradient id="tdSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d848c"/><stop offset=".45" stop-color="#eef1f3"/><stop offset="1" stop-color="#5e646c"/></linearGradient><linearGradient id="tdIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a625a"/><stop offset="1" stop-color="#1e1a16"/></linearGradient></defs><circle cx="20" cy="6.5" r="5" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".8"/><circle cx="18.4" cy="5" r="1.4" fill="#fff" opacity=".4"/><path d="M16.4 11H23.6L23 27H17Z" fill="#5a3216" stroke="#1e0f06" stroke-width=".8"/><path d="M16.6 14L23.4 16M16.6 18L23.4 20M16.6 22L23.4 24" stroke="#2a1608" stroke-width="1.1"/><path d="M.6 26.6Q20 23.4 39.4 26.6L39.8 34Q20 31.2 .2 34Z" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".8"/><circle cx="1.6" cy="30.2" r="2.6" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".6"/><circle cx="38.4" cy="30.2" r="2.6" fill="url(#tdIron)" stroke="#0e0c0a" stroke-width=".6"/><ellipse cx="20" cy="83" rx="13" ry="5" fill="#6b4418" opacity=".22"/><path d="M8.6 82.6L4.6 86.6M31.4 82.2L35.6 85.8M14 85.4L12 90.4M26.4 85.2L28.8 90M20 86.4V91.4" stroke="#6b3e14" stroke-width=".9" opacity=".8" stroke-linecap="round"/><path d="M16 32.6H24L23.4 82H16.6Z" fill="url(#tdSteel)" stroke="#2e3238" stroke-width=".8"/><path d="M20 35V80.6" stroke="#fff" stroke-width=".9" opacity=".55"/><path d="M9.4 82.4Q20 87.4 30.6 82Q20 84.6 9.4 82.4Z" fill="#160802"/><path d="M9 81.6Q14 79.4 17 80.6L16.6 82.2Q13 81.4 9 81.6ZM31 81.2Q26 79.2 23 80.6L23.4 82.2Q27 81.2 31 81.2Z" fill="#f3e2b6" stroke="#8a5a20" stroke-width=".5"/><path d="M10 84.6Q20 89.2 30 84.2" fill="none" stroke="#4a2a0c" stroke-width="1" opacity=".75"/></svg>ED</span></h2>
@@ -272,10 +277,10 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
     <p class="reward">REWARD</p>
     <p class="rewardSub">One tankard of mead, paid at the bar</p>
     <p class="order">By order of the innkeeper</p>
-    <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button></div>
+    <div class="btnRow"><button class="tag" id="addBtn" type="button">Pin a new station</button><svg class="pseal" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="sealWaxP" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#8592d8"/><stop offset=".22" stop-color="#3a4aa8"/><stop offset=".6" stop-color="#232f84"/><stop offset="1" stop-color="#121a52"/></radialGradient><radialGradient id="sealFieldP" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#6b3a1e"/><stop offset=".7" stop-color="#43220f"/><stop offset="1" stop-color="#2a150a"/></radialGradient></defs><path class="wax" d="M57.8 30.0Q57.8 30.0 58.0 32.2Q58.1 34.5 57.6 36.6Q57.0 38.8 55.8 40.7Q54.6 42.5 53.0 44.0Q51.4 45.5 49.7 46.8Q48.0 48.0 46.4 49.2Q44.8 50.4 43.2 51.6Q41.6 52.9 39.9 54.0Q38.2 55.2 36.2 56.1Q34.3 56.9 32.1 57.3Q30.0 57.6 27.9 57.3Q25.7 57.0 23.7 56.3Q21.7 55.5 19.9 54.5Q18.0 53.5 16.2 52.5Q14.4 51.4 12.7 50.2Q10.9 49.1 9.3 47.6Q7.7 46.2 6.4 44.5Q5.1 42.7 4.4 40.6Q3.7 38.5 3.6 36.4Q3.5 34.2 3.9 32.1Q4.2 30.0 4.7 28.0Q5.2 26.1 5.6 24.1Q6.0 22.2 6.4 20.2Q6.8 18.2 7.4 16.1Q8.0 14.0 9.1 12.1Q10.1 10.1 11.7 8.6Q13.3 7.0 15.3 6.1Q17.3 5.1 19.5 4.7Q21.6 4.2 23.8 4.1Q25.9 4.0 27.9 4.0Q30.0 4.0 32.1 4.0Q34.1 4.1 36.2 4.3Q38.3 4.5 40.3 5.2Q42.3 5.8 44.1 6.9Q45.9 8.0 47.4 9.6Q48.8 11.2 49.9 12.9Q51.0 14.7 52.0 16.5Q52.9 18.3 53.8 20.2Q54.7 22.0 55.6 23.9Q56.5 25.8 57.2 27.9Z" fill="url(#sealWaxP)" stroke="#0c1340" stroke-width=".7"/><path class="pearl" d="M11 22C13 15 19 10 26 8.6M45 47C41 51 35 53.6 29 53.4" fill="none" stroke="#b4bcf0" stroke-width="1.3" stroke-linecap="round" opacity=".45"/><circle class="rimHi" cx="30" cy="30" r="20.8" fill="none" stroke="#7d8ad8" stroke-width="1.5" opacity=".6"/><circle class="rimLo" cx="30.4" cy="30.4" r="19.5" fill="none" stroke="#0a1036" stroke-width="1.3"/><circle class="field" cx="30" cy="30" r="18.7" fill="url(#sealFieldP)"/><g class="dust" fill="#d0803f" opacity=".9"><circle cx="26.9" cy="36.3" r="0.31"/><circle cx="41.8" cy="35.8" r="0.25"/><circle cx="42.0" cy="34.6" r="0.19"/><circle cx="25.7" cy="31.9" r="0.20"/><circle cx="15.4" cy="37.5" r="0.20"/><circle cx="32.4" cy="44.1" r="0.37"/><circle cx="20.0" cy="24.7" r="0.38"/><circle cx="46.0" cy="34.8" r="0.24"/><circle cx="33.8" cy="34.9" r="0.24"/><circle cx="33.1" cy="23.0" r="0.30"/><circle cx="22.9" cy="21.6" r="0.29"/><circle cx="34.1" cy="31.7" r="0.22"/><circle cx="25.0" cy="19.3" r="0.24"/><circle cx="19.6" cy="23.8" r="0.24"/><circle cx="34.1" cy="15.5" r="0.23"/><circle cx="18.4" cy="24.1" r="0.36"/><circle cx="28.8" cy="20.4" r="0.38"/><circle cx="38.6" cy="37.9" r="0.33"/><circle cx="37.3" cy="40.3" r="0.19"/><circle cx="22.3" cy="16.3" r="0.29"/><circle cx="37.2" cy="22.9" r="0.32"/><circle cx="18.6" cy="22.3" r="0.27"/><circle cx="39.4" cy="15.2" r="0.27"/><circle cx="27.7" cy="26.2" r="0.32"/><circle cx="19.2" cy="15.7" r="0.34"/><circle cx="27.6" cy="40.9" r="0.31"/><circle cx="42.1" cy="31.7" r="0.21"/><circle cx="33.2" cy="32.9" r="0.33"/><circle cx="36.2" cy="36.5" r="0.26"/><circle cx="33.5" cy="26.3" r="0.27"/><circle cx="13.9" cy="24.8" r="0.34"/><circle cx="36.2" cy="22.8" r="0.26"/><circle cx="19.3" cy="43.1" r="0.37"/><circle cx="34.4" cy="36.1" r="0.23"/><circle cx="31.3" cy="42.5" r="0.30"/><circle cx="29.9" cy="31.1" r="0.26"/><circle cx="20.8" cy="39.9" r="0.37"/><circle cx="25.3" cy="18.0" r="0.30"/><circle cx="28.1" cy="26.3" r="0.36"/><circle cx="33.2" cy="13.5" r="0.34"/><circle cx="21.1" cy="37.1" r="0.20"/><circle cx="27.0" cy="26.6" r="0.19"/><circle cx="31.9" cy="37.0" r="0.25"/><circle cx="30.3" cy="30.1" r="0.21"/><circle cx="38.7" cy="36.5" r="0.19"/><circle cx="39.9" cy="20.0" r="0.21"/><circle cx="29.8" cy="40.6" r="0.25"/><circle cx="41.9" cy="41.6" r="0.38"/><circle cx="17.8" cy="32.7" r="0.20"/><circle cx="38.4" cy="36.3" r="0.23"/><circle cx="33.4" cy="23.6" r="0.18"/><circle cx="42.5" cy="26.0" r="0.21"/><circle cx="27.1" cy="29.2" r="0.29"/><circle cx="46.6" cy="27.7" r="0.32"/><circle cx="29.2" cy="40.9" r="0.21"/><circle cx="31.8" cy="17.0" r="0.34"/><circle cx="25.9" cy="37.5" r="0.34"/><circle cx="46.5" cy="28.4" r="0.34"/><circle cx="36.4" cy="15.9" r="0.23"/><circle cx="19.3" cy="28.8" r="0.19"/><circle cx="39.4" cy="31.7" r="0.23"/><circle cx="23.8" cy="13.5" r="0.27"/><circle cx="46.5" cy="23.1" r="0.37"/><circle cx="24.4" cy="36.4" r="0.23"/><circle cx="32.7" cy="37.7" r="0.30"/><circle cx="43.4" cy="20.3" r="0.28"/><circle cx="20.8" cy="16.8" r="0.20"/><circle cx="20.9" cy="15.5" r="0.34"/><circle cx="30.0" cy="17.6" r="0.22"/><circle cx="32.5" cy="19.9" r="0.34"/></g><g class="tank" transform="translate(-1.4 .4)" stroke-linecap="round" stroke-linejoin="round"><path class="tkHi" d="M21.4 23.4L22.4 41.6Q28.4 43.4 34.4 41.6L35.4 23.4ZM20 23.8Q20.4 20.2 27.9 19.6Q35.4 20.2 35.8 23.8Z" fill="#8d9ce6" transform="translate(-.6 -.6)" opacity=".7"/><path class="tkHi" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#8d9ce6" stroke-width="3.6" transform="translate(-.6 -.6)" opacity=".7"/><path class="tk" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#0c1340" stroke-width="3.6"/><path class="tkIn" d="M35.2 25.4C40.6 24.8 42.6 27.6 42.2 31.6C41.8 35.6 39.4 38.4 34.8 38.4" fill="none" stroke="#3a4cb4" stroke-width="2"/><path class="tkF" d="M21.4 23.4L22.4 41.6Q28.4 43.4 34.4 41.6L35.4 23.4Z" fill="#3a4cb4" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M21.8 27.4L35 27.4M22.2 37.4L34.6 37.4" fill="none" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M21.6 41.6Q28.4 44.2 35.2 41.6" fill="none" stroke="#0c1340" stroke-width="1.1"/><path class="tkF" d="M20 23.8Q20.4 20.2 27.9 19.6Q35.4 20.2 35.8 23.8Z" fill="#4a5cc4" stroke="#0c1340" stroke-width="1"/><path class="tk" d="M27.9 19.4L27.9 18.4" fill="none" stroke="#0c1340" stroke-width="1.8"/><path class="tkF" d="M34.8 22.4L37.4 18.6Q39.8 17.2 40 19.4Q39.6 20.6 38.2 20.4L36.6 23.2Z" fill="#3a4cb4" stroke="#0c1340" stroke-width=".9"/><path class="tkGl" d="M24.2 29.6L24.6 35.6" fill="none" stroke="#8d9ce6" stroke-width="1.1" opacity=".8"/></g></svg></div>
     <p class="small">Tap a name to tune, or turn the Tune horn. The one you're hearing is stamped Caught. Tales play from the start and keep your place.</p>
     <p class="small findMore"><span aria-hidden="true">&#9876;</span> More minstrels may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>; try searching medieval, celtic or fantasy. Free tales of dungeons and dragons wait at the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>; search actual play. Copy the streaming audio link, not the web page address. It must begin with https://.</p>
-    <p class="stamp">Eighteenth printing · 29 December 2026 · Cosmopolite</p>
+    <p class="stamp">Nineteenth printing · 30 December 2026 · Cosmopolite</p>
    </div>
   </div>
  </section>
@@ -341,7 +346,7 @@ function layout(){
  const D = view === 'phone' ? 'D-phone' : view === 'tablet' ? 'D-tablet' : view === 'desktop' ? 'D-desk' : Math.min(w, h) < 520 ? 'D-phone' : (coarse || Math.max(w, h) <= 1366) ? 'D-tablet' : 'D-desk';
  b.classList.remove('L-wide', 'L-tall', 'L-short', 'D-phone', 'D-tablet', 'D-desk');
  b.classList.add(L, D);
- alignTops(); drawBg(); drawStrip(); sizeReadout();
+ alignTops(); drawBg(); drawStrip(); applyTaps(); sizeReadout();
 }
 /* on a phone or tablet, scrolling slides the browser's address bar in and out, which changes only the height; that is not a new layout, so leave the scene as it is */
 let rz = 0, lastW = innerWidth, lastH = innerHeight;
@@ -399,7 +404,10 @@ function barrelsArt(x0, bot, br){
   h += `<circle class="bend" cx="${F(cx)}" cy="${F(cy)}" r="${F(br)}" stroke-width="${F(2 * q)}"/>`
    + [-.5, -.17, .17, .5].map(kk => `<path class="bstave" d="M${F(cx + kk * br * 1.6)} ${F(cy - Math.sqrt(1 - (kk * .8) ** 2) * br * .98)}V${F(cy + Math.sqrt(1 - (kk * .8) ** 2) * br * .98)}" stroke-width="${F(1.4 * q)}"/>`).join('')
    + `<circle class="bhoop" cx="${F(cx)}" cy="${F(cy)}" r="${F(br * .9)}" stroke-width="${F(6 * q)}"/><circle class="bhoop" cx="${F(cx)}" cy="${F(cy)}" r="${F(br * .62)}" stroke-width="${F(3 * q)}"/>`
-   + `<rect class="tap" x="${F(cx - 5 * q)}" y="${F(cy + br * .2)}" width="${F(10 * q)}" height="${F(34 * q)}" rx="${F(3 * q)}"/><rect class="tap" x="${F(cx - 12 * q)}" y="${F(cy + br * .2 + 4 * q)}" width="${F(24 * q)}" height="${F(7 * q)}" rx="${F(3 * q)}"/>`; });
+   + `<g class="spig" data-f="${[cx, cy + br * .2 + 34 * q, j ? bot - br * .98 : bot, q, bot].map(F).join(' ')}"><path class="pour" d="M${F(cx)} ${F(cy + br * .2 + 33 * q)}V${F(j ? bot - br * .98 : bot)}" stroke-width="${F(9 * q)}"/><path class="pourHi" d="M${F(cx - 1.5 * q)} ${F(cy + br * .2 + 33 * q)}V${F(j ? bot - br * .98 : bot)}" stroke-width="${F(2.4 * q)}"/><ellipse class="puddle" cx="${F(cx)}" cy="${F(j ? bot - br * .98 : bot)}" rx="0" ry="0"/>`
+   + `<rect class="tap" x="${F(cx - 5 * q)}" y="${F(cy + br * .2)}" width="${F(10 * q)}" height="${F(34 * q)}" rx="${F(3 * q)}"/><rect class="tap spH" x="${F(cx - 12 * q)}" y="${F(cy + br * .2 + 4 * q)}" width="${F(24 * q)}" height="${F(7 * q)}" rx="${F(3 * q)}"/></g>`; });
+ /* the unseen drunk's sword comes up from behind the bar to knock a spigot shut; it never shows below the bar top */
+ h += `<clipPath id="spClip"><rect x="-9999" y="-9999" width="29999" height="${F(bot + 9999)}"/></clipPath><g class="spSword" clip-path="url(#spClip)"></g>`;
  return h;
 }
 /* the bar: a thick top, panelled front, a brass foot rail, and a squared end so it plainly stops before the hearth; it runs on past the right-hand edge */
@@ -606,7 +614,7 @@ function buildMap(){
  <g transform="translate(${MX} ${MY})"><g clip-path="url(#mClip)"><rect class="mSea" x="-18" width="396" height="152"/>${graticule}${land}
   <g id="tortuga" transform="translate(107 61)"><path class="mLand isle" d="M-3.4 .4Q-3 -1.3 -.6 -1.2Q1.6 -1.8 3.2 -.6Q3.8 .7 2 1.2Q-.4 1.8 -2.4 1.4Q-3.8 1.2 -3.4 .4Z"/>
    <g transform="translate(0 -4.2) scale(.42)"><path d="M-5 -5L5 5M5 -5L-5 5" stroke="#1a1410" stroke-width="2.2" stroke-linecap="round"/><circle cx="-5" cy="-5" r="1.4" fill="#1a1410"/><circle cx="5" cy="5" r="1.4" fill="#1a1410"/><circle cx="5" cy="-5" r="1.4" fill="#1a1410"/><circle cx="-5" cy="5" r="1.4" fill="#1a1410"/><path d="M-3.6 -.8Q-3.8 -5 0 -5.2Q3.8 -5 3.6 -.8Q3.4 1 2 1.4V2.8H-2V1.4Q-3.4 1 -3.6 -.8Z" fill="#f2ead6" stroke="#1a1410" stroke-width=".8"/><circle cx="-1.4" cy="-1.6" r="1" fill="#1a1410"/><circle cx="1.4" cy="-1.6" r="1" fill="#1a1410"/></g></g>
-  <g id="mShips" aria-hidden="true"></g>
+  <g id="mShips" aria-hidden="true"></g><g id="mBattle" aria-hidden="true"></g>
   <path id="mNight" class="mNight" filter="url(#mNightBlur)"/>${ROSE}
   <g id="mLore"><text class="dragons" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text><g clip-path="url(#mNightClip)" aria-hidden="true"><text class="dragons glow" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text></g><g class="serpent"><defs><clipPath id="mSeaClip"><rect x="228" y="100" width="72" height="31.5"/></clipPath></defs><path class="swater" d="M233 131.3q1.5-.8 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0M240 133.4q1.5-.6 3 0t3 0t3 0M262 133.6q1.5-.6 3 0t3 0t3 0t3 0M280 133.3q1.5-.6 3 0t3 0"/><g clip-path="url(#mSeaClip)"><g class="srise" id="mSrise"><path class="sbody" d="M247.8 131C247 127 246 124 244.5 121.2L243.5 119.8C242 119.2 239.5 119.6 237.5 120.6L236.8 121.4L239.4 121.6L237.4 122.6C239.5 122.9 241.4 123 242.6 123.4C243.6 126 244.4 128.5 245 131ZM251 131C252 122.5 261 122.5 262 131L259.8 131C259 125.5 254 125.5 253.2 131ZM265.5 131C266.5 124.5 273.5 124.5 274.5 131L272.6 131C272 127 268 127 267.4 131ZM278 131C279 127 282 125 284.5 125.8C286 126.3 285.5 128 284 127.6C282.6 127.2 281 128.5 280.2 131ZM284.5 125.8L287.6 123.6L286.5 126.7L288.2 127.7L285.4 127.4Z"/><path class="screst" d="M244.4 121.6L246.6 121.4L245.4 123.2L247.3 123.4L245.9 125L247.6 125.6L246.3 127M254 124.2L255 121.9L256.2 123.7L257.4 121.8L258.4 124.1M268.4 126.1L269.4 124.2L270.4 125.8L271.6 124.3L272.4 126.2"/><path class="shatch" d="M245.6 129.6l1.2-.4M245.1 127.6l1.1-.4M244.3 125.4l1-.4M253.6 129.4l1-.8M260 129.4l-1-.8M267.8 129.6l.9-.7M272.3 129.6l-.9-.7"/><circle class="seye" cx="241.4" cy="120.7" r=".38"/></g></g><g id="mSrip"><ellipse class="srip" cx="243.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="256.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="270" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="281.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="249" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="276" cy="131.3" rx="4.2" ry=".9"/></g></g></g>
   <g id="mDarts"></g></g>
@@ -648,6 +656,7 @@ function throwDart(g){
 }
 /* every half hour a full tankard of mead comes sliding along the bar from off to the right, behind the wanted poster, rides up the little lip at the end of the bar and takes off, up and away across the front of the fireplace and off the screen, spilling a little; it is the size the shelf tankards show on screen */
 let meadFlying = false;
+const isDesk = () => document.body.classList.contains('L-wide') && document.body.classList.contains('D-desk');
 const tankPx = () => { const q = [...document.querySelectorAll('.shelfTank')].map(e => e.getBoundingClientRect()).find(q => q.height > 0); return q ? q.height : 60; };
 /* where the top of the bar is on the screen right now: level with the top of the controls on a big screen, in the strip otherwise */
 function barTop(){
@@ -663,7 +672,7 @@ function throwMead(){
  /* the lip: where the flat ends, the top of the curl, and its far edge */
  const lr = lq && lq.width ? lq.right - lq.width * .35 : -60 * k, ll = lq && lq.width ? lq.left + lq.width * .12 : -80 * k, lt = lq && lq.width ? lq.top : 0;
  const TS = 2700, TL = 260, TF = 1500;
- /* off the lip it keeps its full size and flies up and to the left, in front of the fireplace, clean off the top or left edge of the screen */
+ /* off the lip it keeps its full size and flies up and to the left, only wobbling, never tipped far enough to pour out, in front of the fireplace, clean off the top or left edge of the screen */
  const ey = -170 * k, ex = Math.min(ll - (lt - ey) * .75, -170 * k);
  g.innerHTML = MUG; g.classList.add('fly'); sp.innerHTML = '';
  const drops = []; let lastDrop = 0;
@@ -675,7 +684,7 @@ function throwMead(){
   const bt = barTop();
   if (t < TS) { phase = 0; const p = t / TS, q = 1 - Math.pow(1 - p, 1.15); x = x0 + (lr - x0) * q; y = bt; rot = Math.sin(p * 26) * 2 * (1 - p * .6); }
   else if (t < TS + TL) { phase = 1; const p = (t - TS) / TL, cx = ll + (lr - ll) * .25; x = (1 - p) * (1 - p) * lr + 2 * p * (1 - p) * cx + p * p * ll; y = (1 - p) * (1 - p) * bt + 2 * p * (1 - p) * bt + p * p * lt; rot = 24 * p; }
-  else if (t < TS + TL + TF) { phase = 2; const p = (t - TS - TL) / TF, q = 1 - Math.pow(1 - p, 1.3); x = ll + (ex - ll) * q; y = lt + (ey - lt) * q; rot = 24 + 230 * p; }
+  else if (t < TS + TL + TF) { phase = 2; const p = (t - TS - TL) / TF, q = 1 - Math.pow(1 - p, 1.3); x = ll + (ex - ll) * q; y = lt + (ey - lt) * q; rot = 24 + 26 * p + 14 * Math.sin(p * 8); }
   else { g.classList.remove('fly'); g.removeAttribute('opacity'); meadFlying = false; drops.forEach(d => d.c.remove()); return; }
   g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${(k * f).toFixed(3)}) translate(0 -48)`);
   g.setAttribute('opacity', op.toFixed(2));
@@ -692,6 +701,26 @@ function throwMead(){
  };
  requestAnimationFrame(step);
 }
+/* moments after the empty horn passes the middle of the bar, a couple of gold coins come flying in from the left past the fireplace and drop into the gap between the Power and Tune horns: pay me. They fade where they land, so none pile up */
+function tossCoins(){
+ const box = $('coins'), a = $('hPower'), b = $('hTune'); if (!box || !a || !b || reduced() || !isDesk()) return;
+ const qa = a.getBoundingClientRect(), qb = b.getBoundingClientRect(); if (!qa.width || !qb.width) return;
+ const r = Math.max(4, tankPx() * .11), H = innerHeight, gx = (qa.right + qb.left) / 2, gy = Math.min(qa.bottom, qb.bottom) - Math.min(qa.height, qb.height) * .28, n = 2 + (Math.random() < .5 ? 1 : 0);
+ box.innerHTML = '';
+ for (let i = 0; i < n; i++) {
+  const c = document.createElementNS(NS, 'g'); c.innerHTML = `<g><ellipse rx="${F(r)}" ry="${F(r)}" fill="#d8a838" stroke="#7a5414" stroke-width="${F(r * .16)}"/><ellipse rx="${F(r * .62)}" ry="${F(r * .62)}" fill="none" stroke="#f4d77a" stroke-width="${F(r * .12)}"/></g>`; box.appendChild(c);
+  const t0 = performance.now() + i * 230, T = 1300 + Math.random() * 200, x0 = -40 - r * 3, y0 = H * (.42 + Math.random() * .12), x1 = gx + (i - (n - 1) / 2) * r * 1.1, y1 = gy + Math.random() * r, peak = Math.min(y0, y1) - H * (.18 + Math.random() * .08);
+  const step = now => {
+   const p = (now - t0) / T; if (p < 0) { c.setAttribute('opacity', '0'); requestAnimationFrame(step); return; }
+   if (p >= 2.2) { c.remove(); return; }
+   const q = Math.min(1, p), x = x0 + (x1 - x0) * q, y = (1 - q) * (1 - q) * y0 + 2 * q * (1 - q) * peak + q * q * y1, spin = q < 1 ? Math.cos(now / 70 + i) : .8;
+   c.setAttribute('opacity', p < 1.4 ? '1' : (1 - (p - 1.4) / .8).toFixed(2));
+   c.setAttribute('transform', `translate(${F(x)} ${F(y)})`); c.firstChild.setAttribute('transform', `scale(${Math.max(.12, Math.abs(spin)).toFixed(2)} 1)`);
+   requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+ }
+}
 /* on the hour a big empty drinking horn is tossed back from off to the left, tumbling across to the right in front of the wanted poster pinned to the wall, and drops out of sight behind the bar */
 let hornFlying = false;
 function throwHorn(){
@@ -701,9 +730,10 @@ function throwHorn(){
  /* it comes down at the near edge of the wanted poster, or toward the far end of the bar where the poster is not beside it, and drops out of sight behind the counter */
  const sc = $('scroll').getBoundingClientRect(), beside = sc.width > 0 && sc.top < barTop() && sc.left > W * .4;
  const xEnd = beside ? sc.left - 10 * k : W * .78, T = Math.max(2400, 4600 * (xEnd + 120 * k) / (W + 240 * k));
- g.innerHTML = FLYHORN; g.classList.add('fly');
+ g.innerHTML = FLYHORN; g.classList.add('fly'); let paid = !isDesk();
  const step = now => {
   const p = (now - t0) / T;
+  if (p >= .5 && !paid) { paid = true; setTimeout(tossCoins, 350); }
   if (p >= 1) { g.classList.remove('fly'); cr.setAttribute('height', '10000'); hornFlying = false; return; }
   const bt = barTop(); cr.setAttribute('height', (bt + 5000).toFixed(1));
   const x = -120 * k + (xEnd + 120 * k) * p, y = H * .55 * (1 - p) + (bt + 130 * k) * p - Math.sin(Math.PI * p) * H * .32, rot = p * 540;
@@ -711,6 +741,42 @@ function throwHorn(){
   requestAnimationFrame(step);
  };
  requestAnimationFrame(step);
+}
+/* ---------- the cuckoo in the clock: every 27 minutes while a station plays, the whole dial opens like an iris round the hand and a silent cuckoo on its perch peers down at the roast foods turning on a little dish below; then it shuts, and the face is just a face again. Add #cuckoo to the address to see it now ---------- */
+const CK_FOODS = ['marshmallow', 'fish', 'bread', 'carrot', 'apple'], CK_MID = {marshmallow: 6.5, fish: 13, bread: 8.5, carrot: 12, apple: 8};
+const ckFood = kind => FOODS[kind].s.replace(/data-c="(\d)"( data-k="stroke")?/g, (m, i, s) => `${s ? 'stroke' : 'fill'}="${FOODS[kind].c[+i][0]}"`);
+let cuckooing = false;
+function cuckoo(){
+ if (cuckooing || document.hidden || reduced()) return false;
+ if (roasting || meadFlying || hornFlying || surfaced) { clearTimeout(cuckoo.wait); cuckoo.wait = setTimeout(cuckoo, 2000); return false; }
+ const g = $('cuckoo'); if (!g) return false;
+ cuckooing = true;
+ const ring = $('ckRing'), bird = $('ckBird'), head = $('ckHead'), blades = [...g.querySelectorAll('.ckBlade')], rim = $('ckRim'), diam = $('cDiam'), face = $('cFace');
+ ring.innerHTML = CK_FOODS.map(k => `<g class="ckItem"><g transform="translate(${-CK_MID[k]} 0)">${ckFood(k)}</g></g>`).join('');
+ const items = [...ring.children];
+ g.style.display = '';
+ const OPEN = 1400, POP = 700, HOLD = 16000, CLOSE = 1400, T = OPEN + POP + HOLD + POP + CLOSE, t0 = performance.now();
+ const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+ const step = now => {
+  const t = now - t0;
+  if (t >= T) { g.style.display = 'none'; diam.style.opacity = ''; face.style.opacity = ''; cuckooing = false; return; }
+  /* the iris: each blade swings out about its pin on the rim */
+  const open = t < OPEN ? ease(t / OPEN) : t < T - CLOSE ? 1 : ease((T - t) / CLOSE);
+  blades.forEach(b => { const [px, py] = b.dataset.p.split(' '), m = +b.dataset.m, d = open * 62; b.setAttribute('transform', `translate(${(Math.cos(m) * d).toFixed(2)} ${(Math.sin(m) * d).toFixed(2)}) rotate(${(open * 38).toFixed(1)} ${px} ${py})`); b.setAttribute('stroke-opacity', (Math.min(1, open * 5) * .6).toFixed(2)); });
+  const fade = (1 - Math.min(1, open * 5)).toFixed(2); rim.setAttribute('opacity', (open * .9).toFixed(2)); diam.style.opacity = fade; face.style.opacity = fade;
+  /* the cuckoo drops onto its perch once the face is open, and ducks away before it shuts */
+  const up = t < OPEN ? 0 : t < OPEN + POP ? ease((t - OPEN) / POP) : t < T - CLOSE - POP ? 1 : t < T - CLOSE ? 1 - ease((t - (T - CLOSE - POP)) / POP) : 0;
+  bird.setAttribute('transform', `translate(0 ${(-50 * (1 - up)).toFixed(1)})`);
+  /* the foods turn on the dish, the nearest one largest and in front */
+  const th = t / 1000 * 1.1, pos = items.map((el, i) => { const a = th + i * Math.PI * 2 / 5; return {el, x: 80 + 24 * Math.sin(a), y: 170 + 5 * Math.cos(a), z: Math.cos(a), a}; });
+  pos.sort((p, q) => p.z - q.z).forEach(p => { const s = .5 + .1 * p.z; p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${(p.y - 5.5).toFixed(2)}) rotate(${(Math.sin(p.a * 2) * 12).toFixed(1)}) scale(${s.toFixed(3)})`); p.el.setAttribute('opacity', (.72 + .28 * (p.z + 1) / 2).toFixed(2)); ring.appendChild(p.el); });
+  /* it peers down at whichever food is in front, head cocked */
+  const front = pos[pos.length - 1], look = Math.max(-25, Math.min(38, (83 - front.x) * -.9 + 20 + Math.sin(t / 700) * 5));
+  head.setAttribute('transform', `rotate(${look.toFixed(1)} -4 -2.5)`);
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+ return true;
 }
 /* ---------- the unseen guest by the fire: now and then a sword blade reaches in from a chair off to the left with something skewered on its point, a marshmallow, a fish, a slice of bread, a carrot or an apple, and roasts it over the flames or down in them; most come out done and the blade draws back, but some catch and char, are held up for a disgusted look, taken back out of sight, and flung across the room to land behind the bar ---------- */
 const FOODS = {
@@ -793,11 +859,54 @@ function roast(opt){
 }
 /* now and then, while a station plays, and never near the half hour when the mead and the horn fly */
 setInterval(() => {
- if (!on || roasting) return;
+ if (!on || roasting || cuckooing) return;
  const n = new Date(), m = n.getMinutes() % 30, s = n.getSeconds();
  if ((m === 29 && s >= 40) || (m === 0 && s < 20)) return;
  if (Math.random() < .05) roast();
 }, 15000);
+/* ---------- the barrel spigots: tap one to pour mead, tap again to stop; one left running for ten seconds gets a couple of clumsy smacks from a sword tip rising behind the bar, and stops ---------- */
+const TAPS = {};
+function spigEls(){ if (!isDesk()) return []; return [...document.querySelectorAll('#bg .spig')].filter(e => e.getBoundingClientRect().width > 0); }
+/* after a redraw the taps come back as they were: handle turned and mead pouring while open */
+function applyTaps(){ spigEls().forEach((e, i) => { const s = TAPS[i]; e.classList.toggle('on', !!(s && s.on)); turnTap(e, s && s.on ? 1 : 0); const pd = e.querySelector('.puddle'), [cx, , py, q] = e.dataset.f.split(' ').map(Number), r = s ? Math.min(1, s.pud || 0) : 0; pd.setAttribute('rx', F((r ? 8 : 0) + r * 34 * q)); pd.setAttribute('ry', F((r ? 2 : 0) + r * 5 * q)); pd.setAttribute('cx', F(cx)); pd.setAttribute('cy', F(py)); }); }
+function turnTap(e, a){ const h = e.querySelector('.spH'), [cx, , , q] = e.dataset.f.split(' ').map(Number), y = +h.getAttribute('y') + 3.5 * q; h.setAttribute('transform', a ? `rotate(${(80 * a).toFixed(1)} ${F(cx)} ${F(y)})` : ''); }
+function setTap(i, on){
+ const s = TAPS[i] = TAPS[i] || {on: false, pud: 0}; if (s.smack) return; s.on = on; clearTimeout(s.t); clearInterval(s.g);
+ if (on) { s.t = setTimeout(() => smackTap(i), 10000); s.g = setInterval(() => { s.pud = Math.min(1, s.pud + .05); applyTaps(); }, 250); }
+ else s.g = setInterval(() => { s.pud = Math.max(0, s.pud - .02); applyTaps(); if (!s.pud) clearInterval(s.g); }, 250);
+ applyTaps();
+}
+function smackTap(i){
+ const s = TAPS[i]; if (!s || !s.on) return; const e = spigEls()[i]; if (!e) { setTap(i, false); return; }
+ const sw = e.ownerSVGElement.querySelector('.spSword'); if (!sw || reduced()) { setTap(i, false); return; }
+ s.smack = true;
+ const [cx, ty, , q, bot] = e.dataset.f.split(' ').map(Number), hy = +e.querySelector('.spH').getAttribute('y') + 3.5 * q;
+ /* up from behind the bar to the left of the spigot, under it or to its right, the tip finding the handle */
+ const side = [-1, 0, 1][Math.floor(Math.random() * 3)], bx = cx + side * 60 * q;
+ const w = document.createElementNS(NS, 'g'); sw.appendChild(w);
+ w.innerHTML = `<g><path d="M-6.5 0L-6.5 -384L0 -400L6.5 -384L6.5 0Z" fill="#d6d9dc" stroke="#55595e" stroke-width="1.2"/><path d="M0 0V-394" stroke="#8a8e94" stroke-width="1.2"/><path d="M-2.5 -380L-1 -360" stroke="#fff" stroke-width="1.2" opacity=".7"/></g>`;
+ const g = w.firstChild, t0 = performance.now(), T = 2600;
+ const step = now => {
+  const p = (now - t0) / T; if (p >= 1) { w.remove(); s.smack = false; return; }
+  /* rise (0-.3), two smacks (.3-.7), sink (.7-1) */
+  let reach, wob = 0;
+  if (p < .3) reach = p / .3; else if (p < .7) { const k = (p - .3) / .4; reach = 1 - .18 * Math.abs(Math.sin(k * Math.PI * 2)); wob = Math.sin(k * Math.PI * 2) * 6; } else reach = 1 - (p - .7) / .3;
+  if (p >= .5 && s.on) { s.on = false; clearTimeout(s.t); clearInterval(s.g); s.g = setInterval(() => { s.pud = Math.max(0, s.pud - .02); applyTaps(); if (!s.pud) clearInterval(s.g); }, 250); applyTaps(); }
+  /* the tip runs from below the bar to the handle */
+  const tx = cx - side * 8 * q, tyy = hy + 2 * q, a = Math.atan2(tx - bx, bot + 40 * q - tyy);
+  const baseX = bx, baseY = bot + 40 * q, ex = baseX + (tx - baseX) * reach, ey = baseY + (tyy - baseY) * reach;
+  g.setAttribute('transform', `translate(${F(ex)} ${F(ey)}) rotate(${(a * 180 / Math.PI + wob).toFixed(1)}) translate(0 ${F(400 * q)}) scale(${q.toFixed(4)})`);
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+}
+/* a tap or click over a spigot turns it, whatever sits in front of the wall there, unless it lands on a control */
+function spigAt(x, y){ const l = spigEls(); for (let i = 0; i < l.length; i++) { const q = l[i].querySelector('.spH').getBoundingClientRect(), m = Math.max(10, q.width * .4); if (x > q.left - m && x < q.right + m && y > q.top - m && y < q.bottom + m * 2.2) return i; } return -1; }
+const busyEl = el => el.closest('button,a,input,select,textarea,label,[role="button"],[tabindex],.pop,#map,#ball,#clock,#horns,#scroll');
+document.addEventListener('click', ev => { if (busyEl(ev.target)) return; const i = spigAt(ev.clientX, ev.clientY); if (i < 0) return; const s = TAPS[i]; setTap(i, !(s && s.on)); });
+document.addEventListener('mousemove', ev => { if (mousemove.t) return; mousemove.t = 1; requestAnimationFrame(() => { mousemove.t = 0; document.body.style.cursor = !busyEl(ev.target) && spigAt(ev.clientX, ev.clientY) >= 0 ? 'pointer' : ''; }); });
+function mousemove(){}
+
 /* ---------- three ships at sea, a British tall ship, a pirate ship and a Viking longship: always out, roaming their own open waters, heaving to while the mead slides or the horn flies ---------- */
 const VIKING = `<g class="ship viking"><path class="wake" d="M-24 3q-4 -1.2 -8 0M-22 6.5q-5 -1.2 -10 0"/>
  <path class="mast" d="M0 -2V-21"/><path class="sail" d="M-9 -20H9V-7Q0 -5 -9 -7Z"/><path d="M-4.5 -20V-5.9M4.5 -20V-5.9" stroke="#b8261c" stroke-width="3"/>
@@ -839,13 +948,45 @@ function sailShips(){
    if (!hold && !still) {
     const [x0, y0] = shipAt(sh); sh.d += sh.speed * dt; const [x1, y1] = shipAt(sh);
     if (nearSerpent(x1, y1) && !nearSerpent(x0, y0)) sh.d -= sh.speed * dt;
+    /* no ship ever sails into or through another: closing inside the gap, it comes about and sails off the other way. A pirate and a British ship keep a wider berth, out of any real range */
+    else if (FLEET.some((o, j) => { if (j === i) return false; const [ox, oy] = shipAt(o), gap = sh.kind !== 'viking' && o.kind !== 'viking' ? 30 : 15; return Math.hypot(x1 - ox, y1 - oy) < gap && Math.hypot(x1 - ox, y1 - oy) < Math.hypot(x0 - ox, y0 - oy); })) { sh.d -= sh.speed * dt; setLeg(sh, sh.b, sh.a, Math.max(0, sh.len - sh.d)); }
     if (sh.d >= sh.len) { const from = sh.a, at = sh.b; setLeg(sh, at, nextPort(sh, at, from), sh.d - sh.len); }
    }
    const [x, y, dx] = shipAt(sh), bob = still ? 0 : Math.sin(now / 900 + i * 2) * 3;
    if (dx) sh.face = dx < 0 ? -1 : 1;
    g.setAttribute('transform', `translate(${x.toFixed(2)} ${(y + (still ? 0 : Math.sin(now / 1300 + i) * .25)).toFixed(2)}) scale(${(sh.face || 1) * sh.k} ${sh.k}) rotate(${bob.toFixed(2)})`);
   });
+  if (!still && !hold) seaFight(now);
  }, 100);
+}
+/* the pirate and the British ship, once in sight of each other, trade broadsides from long range: a flash and a puff at the gun, a dashed line for the shot, and a splash where it falls short or wide. Nobody ever hits anything. The Viking keeps out of it */
+let lastShot = 0;
+function seaFight(now, force){
+ const b = FLEET.find(s => s.kind === 'brit'), p = FLEET.find(s => s.kind === 'pirate'), box = $('mBattle'); if (!b || !p || !box) return;
+ const [bx, by] = shipAt(b), [px, py] = shipAt(p), d = Math.hypot(px - bx, py - by);
+ if (!force && (d > 62 || now - lastShot < 1400 + Math.random() * 1800)) return; lastShot = now;
+ const [sx, sy, tx, ty] = Math.random() < .5 ? [bx, by, px, py] : [px, py, bx, by], ux = (tx - sx) / d, uy = (ty - sy) / d;
+ /* the gun on the side facing the enemy; the ball falls well short, or flies wide of the stern or bow */
+ const gx = sx + ux * 3.2, gy = sy - 1.1, short = Math.random() < .55, reach = Math.min(d, 46), f = (short ? .35 + Math.random() * .3 : .75 + Math.random() * .25) * reach / d, side = (Math.random() < .5 ? -1 : 1) * (short ? Math.random() * 3 : 7 + Math.random() * 5);
+ const ex = sx + (tx - sx) * f - uy * side, ey = sy + (ty - sy) * f + ux * side + .6, mx = (gx + ex) / 2, my = Math.min(gy, ey) - 4 - reach * .06;
+ const g = document.createElementNS(NS, 'g');
+ g.innerHTML = `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="1.5" fill="#ffd24a"/><circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r=".7" fill="#fff6d0"/><circle cx="${(gx + ux).toFixed(1)}" cy="${(gy - .4).toFixed(1)}" r="1.4" fill="#d8d0c0" opacity=".7"/>`
+  + `<path d="M${gx.toFixed(1)} ${gy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#2a1a0c" stroke-width=".45" stroke-dasharray="1.6 1.5" stroke-linecap="round"/>`
+  + `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r=".6" fill="none" stroke="#f4f0e6" stroke-width=".55"/><path d="M${(ex - .9).toFixed(1)} ${ey.toFixed(1)}l.4 -1.6M${ex.toFixed(1)} ${(ey - .2).toFixed(1)}v-2M${(ex + .9).toFixed(1)} ${ey.toFixed(1)}l-.4 -1.6" stroke="#f4f0e6" stroke-width=".4" stroke-linecap="round"/>`;
+ box.appendChild(g);
+ const [fl, core, puff, line, ring, spr] = g.children, len = Math.hypot(ex - gx, ey - gy) * 1.15, t0 = performance.now();
+ const step = n => {
+  const a = (n - t0) / 1600; if (a >= 1 || document.hidden) { g.remove(); return; }
+  fl.setAttribute('opacity', Math.max(0, 1 - a * 6).toFixed(2)); core.setAttribute('opacity', Math.max(0, 1 - a * 8).toFixed(2));
+  puff.setAttribute('r', (1.4 + a * 3).toFixed(2)); puff.setAttribute('opacity', (.7 * (1 - a)).toFixed(2));
+  /* the dashed track draws out from the gun, then fades */
+  /* the dashed track draws out from the gun along the shot's arc, then fades */
+  const k = Math.min(1, a / .45), ax = gx + (mx - gx) * k, ay = gy + (my - gy) * k, bx2 = (1 - k) * (1 - k) * gx + 2 * k * (1 - k) * mx + k * k * ex, by2 = (1 - k) * (1 - k) * gy + 2 * k * (1 - k) * my + k * k * ey;
+  line.setAttribute('d', `M${gx.toFixed(2)} ${gy.toFixed(2)}Q${ax.toFixed(2)} ${ay.toFixed(2)} ${bx2.toFixed(2)} ${by2.toFixed(2)}`); line.setAttribute('opacity', a < .45 ? '1' : (1 - (a - .45) / .55).toFixed(2));
+  const s = a < .45 ? 0 : (a - .45) / .55; ring.setAttribute('r', (.4 + s * 2.4).toFixed(2)); ring.setAttribute('opacity', a < .45 ? '0' : (1 - s).toFixed(2)); spr.setAttribute('opacity', a < .45 ? '0' : (1 - s).toFixed(2));
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
 }
 /* every half hour, at a quarter past and a quarter to, the sea dragon comes up in the southern ocean for half a minute, well clear of the mead */
 let surfaced = 0;
@@ -879,6 +1020,9 @@ function buildClock(){
   <radialGradient id="gearWood" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#b4834a"/><stop offset="1" stop-color="#6e4520"/></radialGradient>
   <linearGradient id="hornG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f2e6c8"/><stop offset=".35" stop-color="#e0c48e"/><stop offset=".7" stop-color="#a8743a"/><stop offset="1" stop-color="#3a2210"/></linearGradient>
   <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc94"/><stop offset=".45" stop-color="#c9a24a"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>
+  <radialGradient id="dialGU" gradientUnits="userSpaceOnUse" cx="74.8" cy="129.6" r="72.8"><stop offset="0" stop-color="#f3e4bd"/><stop offset="1" stop-color="#cdb07a"/></radialGradient>
+  <radialGradient id="ckCav" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#4a2c14"/><stop offset="1" stop-color="#120804"/></radialGradient>
+  <clipPath id="ckClip"><circle cx="80" cy="140" r="51.4"/></clipPath>
  </defs>
  <path d="M18 204V56L80 10L142 56V204Z" fill="#000" opacity=".45" transform="translate(4 5)" filter="url(#soft)"/>
  <path class="case" d="M18 204V56L80 10L142 56V204Z"/><path class="caseHi" d="M24 198V59L80 18L136 59V198Z"/><path class="caseEdge" d="M18 204V56L80 10L142 56V204Z"/>
@@ -893,9 +1037,36 @@ function buildClock(){
  <!-- the foliot, the medieval balance: a bar with two iron weights, rocking on its verge -->
  <g id="foliot"><path d="M80 31V44" stroke="#2a2420" stroke-width="1.6"/><path class="foliot" d="M50 36H110"/><circle class="fw" cx="54" cy="36" r="3.3"/><circle class="fw" cx="106" cy="36" r="3.3"/></g>
  <path d="M34 82H126" stroke="#2a1406" stroke-width="2"/>
- <circle class="dial" cx="${cx}" cy="${cy}" r="${rD}"/><circle class="chap" cx="${cx}" cy="${cy}" r="46.4"/><circle class="chap" cx="${cx}" cy="${cy}" r="31"/>
- ${q}${nums}
- <path d="M${cx} ${cy - 18}l3 5l-3 5l-3 -5z M${cx + 18} ${cy}l-5 3l-5 -3l5 -3z M${cx} ${cy + 18}l3 -5l-3 -5l-3 5z M${cx - 18} ${cy}l5 3l5 -3l-5 -3z" fill="#8a5a20" opacity=".55"/>
+ <circle class="dial" cx="${cx}" cy="${cy}" r="${rD}"/><g id="cFace"><circle class="chap" cx="${cx}" cy="${cy}" r="46.4"/><circle class="chap" cx="${cx}" cy="${cy}" r="31"/>
+ ${q}${nums}</g>
+ <!-- the cuckoo, hidden in the face: the whole dial opens like an iris round the hand, and a silent cuckoo on its perch peers down at the roast foods turning below -->
+ <g id="cuckoo" style="display:none">
+  <g clip-path="url(#ckClip)">
+   <circle cx="80" cy="140" r="52" fill="url(#ckCav)"/>
+   <path d="M44 100V180M58 92V188M72 89V191M88 89V191M102 92V188M116 100V180" stroke="#2a160a" stroke-width=".8" opacity=".55"/>
+   <ellipse cx="80" cy="172" rx="30" ry="6.5" fill="#2a1808" stroke="#120804" stroke-width=".8"/><ellipse cx="80" cy="171" rx="30" ry="6.2" fill="#5a3a1c"/><ellipse cx="80" cy="171" rx="22" ry="4.4" fill="none" stroke="#7a5228" stroke-width=".6" opacity=".7"/>
+   <path d="M80 177V191" stroke="#3a2410" stroke-width="3"/>
+   <g id="ckRing"></g>
+   <g id="ckBird" transform="translate(0 -50)">
+    <path d="M60 116H100" stroke="#6a4420" stroke-width="3" stroke-linecap="round"/><path d="M98 116V132" stroke="#4a2c12" stroke-width="2.2"/><path d="M62 116V122" stroke="#4a2c12" stroke-width="2"/>
+    <g transform="translate(83 108.5) scale(1.55)">
+     <path d="M5 1L12 -2L11 1.5L5 3Z" fill="#5a4030"/>
+     <ellipse cx="0" cy="0" rx="6.2" ry="4.4" fill="#8a6a4a" stroke="#3a2818" stroke-width=".5"/>
+     <path d="M-3 -1Q2 -4 6 -.5Q2 2 -2 2Z" fill="#6a4e34"/>
+     <path d="M-2 4.2L-2.6 5.2M1 4.4L.6 5.2" stroke="#c89a4a" stroke-width=".8"/>
+     <g id="ckHead" transform="rotate(0 -4 -2.5)">
+      <circle cx="-5.2" cy="-4.4" r="3.3" fill="#8a6a4a" stroke="#3a2818" stroke-width=".5"/>
+      <path d="M-8.2 -4.8L-11.4 -3.6L-8.2 -3.2Z" fill="#e0a23a" stroke="#7a5418" stroke-width=".3"/>
+      <circle cx="-6.4" cy="-5.2" r="1.05" fill="#fff"/><circle cx="-6.7" cy="-4.9" r=".6" fill="#111"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g id="ckIris" clip-path="url(#ckClip)">${Array.from({length: 10}, (_, i) => { const a0 = i * Math.PI / 5, a1 = a0 + Math.PI / 5 + .22, m = (a0 + a1) / 2, px = (80 + 52 * Math.cos(a0)).toFixed(2), py = (140 + 52 * Math.sin(a0)).toFixed(2);
+   return `<path class="ckBlade" data-p="${px} ${py}" data-m="${m.toFixed(3)}" d="M${(80 + 2 * Math.cos(a1 + 1.6)).toFixed(2)} ${(140 + 2 * Math.sin(a1 + 1.6)).toFixed(2)}L${(80 + 58 * Math.cos(a0)).toFixed(2)} ${(140 + 58 * Math.sin(a0)).toFixed(2)}A58 58 0 0 1 ${(80 + 58 * Math.cos(a1)).toFixed(2)} ${(140 + 58 * Math.sin(a1)).toFixed(2)}Z" fill="url(#dialGU)" stroke="#4a2a10" stroke-width=".6" stroke-opacity="0"/>`; }).join('')}</g>
+  <circle id="ckRim" cx="80" cy="140" r="51.4" fill="none" stroke="#3a2210" stroke-width="1.6" opacity="0"/>
+ </g>
+ <path id="cDiam" d="M${cx} ${cy - 18}l3 5l-3 5l-3 -5z M${cx + 18} ${cy}l-5 3l-5 -3l5 -3z M${cx} ${cy + 18}l3 -5l-3 -5l-3 5z M${cx - 18} ${cy}l5 3l5 -3l-5 -3z" fill="#8a5a20" opacity=".55"/>
  <g id="chand"><path class="hand" d="M${cx - 2.4} ${cy + 14}L${cx - 1.2} ${cy - 19}L${cx - 4.2} ${cy - 22}L${cx} ${cy - 31.5}L${cx + 4.2} ${cy - 22}L${cx + 1.2} ${cy - 19}L${cx + 2.4} ${cy + 14}Q${cx} ${cy + 20} ${cx - 2.4} ${cy + 14}Z"/>
   <circle cx="${cx}" cy="${cy - 22}" r="2" fill="none" stroke="#1e1a16" stroke-width="1"/><circle cx="${cx}" cy="${cy + 13}" r="3" class="hand"/></g>
  <circle class="boss" cx="${cx}" cy="${cy}" r="3.4"/>`;
@@ -924,12 +1095,12 @@ function buildBall(){
   <radialGradient id="ballG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".18" stop-color="#c9b6ff" stop-opacity=".35"/><stop offset=".65" stop-color="#3a2470" stop-opacity=".55"/><stop offset="1" stop-color="#140a30" stop-opacity=".92"/></radialGradient>
   <linearGradient id="pewterBall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c6066"/><stop offset=".35" stop-color="#b8bcc0"/><stop offset=".6" stop-color="#868a90"/><stop offset="1" stop-color="#3e4246"/></linearGradient>
   <radialGradient id="fogG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2ecff" stop-opacity=".75"/><stop offset=".55" stop-color="#c8b8ec" stop-opacity=".42"/><stop offset="1" stop-color="#8a70c8" stop-opacity="0"/></radialGradient>
-  <radialGradient id="flashG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0" stop-opacity="1"/><stop offset=".45" stop-color="#ffd24a" stop-opacity=".85"/><stop offset=".8" stop-color="#e8a020" stop-opacity=".35"/><stop offset="1" stop-color="#c88010" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowG" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ffc870" stop-opacity=".75"/><stop offset=".5" stop-color="#e08a50" stop-opacity=".35"/><stop offset="1" stop-color="#8a3aa0" stop-opacity="0"/></radialGradient><radialGradient id="flashG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0" stop-opacity="1"/><stop offset=".45" stop-color="#ffd24a" stop-opacity=".85"/><stop offset=".8" stop-color="#e8a020" stop-opacity=".35"/><stop offset="1" stop-color="#c88010" stop-opacity="0"/></radialGradient>
  </defs>
  <ellipse cx="100" cy="205" rx="54" ry="4" fill="#000" opacity=".5" filter="url(#soft)"/>
  <circle class="ballGlass" cx="100" cy="88" r="80"/>
  <foreignObject id="fogFO" x="21" y="9" width="158" height="158"><canvas xmlns="http://www.w3.org/1999/xhtml" id="fogCv" width="96" height="96" style="width:100%;height:100%;border-radius:50%;display:block;filter:blur(2.5px)"></canvas></foreignObject>
- <g id="mistG2"><ellipse class="mist" cx="88" cy="100" rx="62" ry="40"/><ellipse class="mist" cx="114" cy="78" rx="50" ry="32"/><ellipse class="mist" cx="96" cy="66" rx="34" ry="20"/></g><circle id="ballFlash" class="flash" cx="100" cy="88" r="78"/>
+ <g id="mistG2"><ellipse class="mist" cx="88" cy="100" rx="62" ry="40"/><ellipse class="mist" cx="114" cy="78" rx="50" ry="32"/><ellipse class="mist" cx="96" cy="66" rx="34" ry="20"/></g><circle id="fogGlow" cx="100" cy="88" r="77" fill="url(#glowG)" opacity="0" style="mix-blend-mode:screen"/><circle id="ballFlash" class="flash" cx="100" cy="88" r="78"/>
  <clipPath id="glassClip"><circle cx="100" cy="88" r="77"/></clipPath><g id="runeLayer" clip-path="url(#glassClip)"></g>
  <circle class="ballRim" cx="100" cy="88" r="79.5"/>
  <ellipse cx="72" cy="52" rx="22" ry="12" fill="#fff" opacity=".28" transform="rotate(-30 72 52)"/><circle cx="62" cy="48" r="4" fill="#fff" opacity=".6"/>
@@ -989,8 +1160,8 @@ function fog(now){
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
    const u = x / N * 2 - 1, v = y / N * 2 - 1, rr = Math.sqrt(u * u + v * v), o = (y * N + x) * 4;
    if (rr > 1.02) { d[o + 3] = 0; continue; }
-   /* a slow swirl round the middle, faster near the centre, then the noise warped by itself so it curls into wisps */
-   const a = t * .05 + (1 - rr) * 1.1 + Math.sin(t * .07) * .4, ca = Math.cos(a), sa = Math.sin(a);
+   /* a slow, steady swirl round the middle (it never rocks back, so it never seems to stop and start again), then the noise warped by itself so it curls into wisps */
+   const a = t * .05 + (1 - rr) * 1.1, ca = Math.cos(a), sa = Math.sin(a);
    const px = (u * ca - v * sa) * 1.05, py = (u * sa + v * ca) * 1.05;
    const wx = SNX(px * .7, py * .7, t * .05), wy = SNX(px * .7 + 5.2, py * .7 - 3.1, t * .05 + 7.7);
    const qx = px + .75 * wx, qy = py + .75 * wy;
@@ -999,7 +1170,10 @@ function fog(now){
    d[o] = 196 + 50 * dens; d[o + 1] = 180 + 56 * dens; d[o + 2] = 232 + 23 * dens; d[o + 3] = Math.round(255 * (.16 + .7 * Math.pow(dens, 1.4)) * edge);
   }
   cx.putImageData(fogImg, 0, 0);
+
  }
+ /* on every view, now and then a warm, strange glow wells up inside the fog and sinks away again */
+ const gp = (now / 1000 % 70) / 70, gl = gp > .9 && !reduced() ? Math.sin((gp - .9) / .1 * Math.PI) : 0, fg = $('fogGlow'); if (fg) fg.setAttribute('opacity', (on ? 0 : gl * .85).toFixed(2));
  requestAnimationFrame(fog);
 }
 let mistT = 0;
@@ -1208,7 +1382,7 @@ $('viewOpts').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('addPop').classList.contains('open')) closeDecree(); shut('viewPop'); } });
 document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => { if (e.target === p) p.id === 'addPop' ? closeDecree() : shut(p.id); }));
 
-/* ---------- the hour: mead every half hour, the sea dragon at a quarter past and a quarter to; add #mead, #horn, #dragon, #roast or #burn to the address to see them now ---------- */
+/* ---------- the hour: mead every half hour, the sea dragon at a quarter past and a quarter to; add #mead, #horn, #dragon, #roast, #burn, #cuckoo, #coins or #battle to the address to see them now ---------- */
 let lastMin = -1;
 setInterval(() => {
  const n = new Date(), m = n.getMinutes();
@@ -1216,8 +1390,10 @@ setInterval(() => {
  setHand(); drawMap();
  /* the mead goes over every half hour; on the hour the empty horn follows ten seconds behind it, the other way, back down to the bar */
  if (m === 0 || m === 30) throwMead(); if (m === 0) setTimeout(throwHorn, 10000); if (m === 15 || m === 45) serpent();
+ /* the cuckoo comes every 27 minutes, at 35 seconds past, clear of the mead, the horn and the dragon */
+ if ((n.getHours() * 60 + m) % 27 === 0 && on) setTimeout(cuckoo, 35000);
 }, 1000);
-function hashEggs(){ const h = location.hash.slice(1); if (h === 'mead') setTimeout(throwMead, 600); if (h === 'horn') setTimeout(throwHorn, 600); if (h === 'dragon' || h === 'serpent') setTimeout(serpent, 600); if (h === 'roast' || h === 'marshmallow') setTimeout(() => roast(h === 'marshmallow' ? {food: 'marshmallow'} : {}), 600); if (h === 'burn') setTimeout(() => roast({burn: true}), 600); }
+function hashEggs(){ const h = location.hash.slice(1); if (h === 'mead') setTimeout(throwMead, 600); if (h === 'horn') setTimeout(throwHorn, 600); if (h === 'dragon' || h === 'serpent') setTimeout(serpent, 600); if (h === 'roast' || h === 'marshmallow') setTimeout(() => roast(h === 'marshmallow' ? {food: 'marshmallow'} : {}), 600); if (h === 'burn') setTimeout(() => roast({burn: true}), 600); if (h === 'cuckoo') setTimeout(cuckoo, 600); if (h === 'coins') setTimeout(tossCoins, 600); if (h === 'battle') [600, 2400, 4200, 6000].forEach(d => setTimeout(() => seaFight(performance.now(), true), d)); }
 addEventListener('hashchange', hashEggs);
 
 /* ---------- start ---------- */
@@ -1225,7 +1401,7 @@ buildMap(); buildClock(); buildBall(); buildHorns(); layout(); sailShips();
 current = all().find(s => norm(s.url) === norm(store.get(K.last, ''))) || null;
 drawAll(); setHand(); requestAnimationFrame(works); requestAnimationFrame(mist); requestAnimationFrame(fog); hashEggs();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-window.__barTop = barTop; window.__bard = {tune: i => tune(all()[i]), power, throwMead, throwHorn, serpent, layout, fleet: FLEET, futhark: FUTHARK, nextRune, roast};
+window.__barTop = barTop; window.__bard = {tune: i => tune(all()[i]), power, throwMead, throwHorn, serpent, layout, fleet: FLEET, futhark: FUTHARK, nextRune, roast, cuckoo, tossCoins, setTap, smackTap};
 }
 </script>
 </body>
