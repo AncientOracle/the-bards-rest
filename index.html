@@ -126,7 +126,7 @@ body.L-short .horn svg{max-height:56px}
 .glassTube{fill:url(#brassG);stroke:#4a300c;stroke-width:.6}.glassLeather{fill:#5a2e14;stroke:#2a1406;stroke-width:.7}
 .hBody{fill:url(#hornG);stroke:#3a2410;stroke-width:.6}.hRim{fill:url(#brassG);stroke:#4a300c;stroke-width:.5}.hTip{fill:url(#brassG);stroke:#4a300c;stroke-width:.4}
 .hBand{fill:none;stroke:#6b4a20;stroke-width:.6;opacity:.55}.rosette{fill:url(#ironG);stroke:#0a0806;stroke-width:.6}.rivet{fill:#c9a24a}
-.mark{stroke:#d8bf86;stroke-width:1.2;stroke-linecap:round;opacity:.75}.mark.on{stroke:#ffd88a;opacity:1}
+.vnum{fill:#d8bf86;font:5.4px var(--fellsc);text-anchor:middle;opacity:.85;pointer-events:none}.mark{stroke:#d8bf86;stroke-width:1.2;stroke-linecap:round;opacity:.75}.mark.on{stroke:#ffd88a;opacity:1}
 .jewel{fill:#3a0a08;stroke:#1a0604;stroke-width:.5;transition:fill .6s}body.on .jewel{fill:#ffb347;filter:drop-shadow(0 0 3px #ff9a20)}
 
 /* ---------- the scroll log ---------- */
@@ -259,7 +259,7 @@ body.L-wide.D-desk .entries button.tune{min-height:40px;padding:5px 2px}
  <section id="horns" aria-label="Controls"></section>
  <div id="hearthSpot" aria-hidden="true"></div><div id="cellar" aria-hidden="true"></div>
  <section id="tavern" aria-hidden="true"><svg id="strip" viewBox="0 0 1000 460"></svg></section>
- <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><defs><clipPath id="hornClip"><rect id="hornClipR" x="-5000" y="-5000" width="20000" height="10000"/></clipPath></defs><g clip-path="url(#hornClip)"><g id="flyHorn"></g></g><g id="coins"></g></svg>
+ <svg id="throws" aria-hidden="true"><defs><linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a8adb3"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs><g id="spill"></g><g id="mead"></g></svg><svg id="throwsTop" aria-hidden="true"><defs><clipPath id="hornClip"><rect id="hornClipR" x="-5000" y="-5000" width="20000" height="10000"/></clipPath></defs><g clip-path="url(#hornClip)"><g id="flyHorn"></g></g><defs><clipPath id="coinClip"><rect id="coinClipR" x="-5000" y="-5000" width="20000" height="10000"/></clipPath></defs><g clip-path="url(#coinClip)"><g id="coins"></g></g><g id="crook" style="display:none"></g></svg>
 
  <section id="scroll" aria-label="Station log, a wanted poster">
   <div class="poster">
@@ -329,7 +329,9 @@ const BUILT = [
 const norm = u => String(u || '').trim().replace(/\/+$/, '').toLowerCase();
 let mine = store.get(K.mine, []).filter(s => s && s.url && s.name);
 const all = () => BUILT.map(s => ({...s, built: true})).concat(mine);
-let current = null, on = false, vol = Math.min(1, Math.max(0, +store.get(K.vol, .6)));
+/* the Volume horn always starts low, at the position in the owner's photo, and the listener turns it up */
+const VOL0 = (-116 + 120) / 240;
+let current = null, on = false, vol = VOL0;
 const au = $('au'); au.volume = vol;
 
 /* ---------- optics: layout follows the window's shape; the Optics menu can pick Mobile, Tablet or Desktop ---------- */
@@ -404,7 +406,7 @@ function barrelsArt(x0, bot, br){
   h += `<circle class="bend" cx="${F(cx)}" cy="${F(cy)}" r="${F(br)}" stroke-width="${F(2 * q)}"/>`
    + [-.5, -.17, .17, .5].map(kk => `<path class="bstave" d="M${F(cx + kk * br * 1.6)} ${F(cy - Math.sqrt(1 - (kk * .8) ** 2) * br * .98)}V${F(cy + Math.sqrt(1 - (kk * .8) ** 2) * br * .98)}" stroke-width="${F(1.4 * q)}"/>`).join('')
    + `<circle class="bhoop" cx="${F(cx)}" cy="${F(cy)}" r="${F(br * .9)}" stroke-width="${F(6 * q)}"/><circle class="bhoop" cx="${F(cx)}" cy="${F(cy)}" r="${F(br * .62)}" stroke-width="${F(3 * q)}"/>`
-   + `<g class="spig" data-f="${[cx, cy + br * .2 + 34 * q, j ? bot - br * .98 : bot, q, bot].map(F).join(' ')}"><path class="pour" d="M${F(cx)} ${F(cy + br * .2 + 33 * q)}V${F(j ? bot - br * .98 : bot)}" stroke-width="${F(9 * q)}"/><path class="pourHi" d="M${F(cx - 1.5 * q)} ${F(cy + br * .2 + 33 * q)}V${F(j ? bot - br * .98 : bot)}" stroke-width="${F(2.4 * q)}"/><ellipse class="puddle" cx="${F(cx)}" cy="${F(j ? bot - br * .98 : bot)}" rx="0" ry="0"/>`
+   + `<g class="spig" data-f="${[cx, cy + br * .2 + 34 * q, bot, q, bot].map(F).join(' ')}"><path class="pour" d="M${F(cx)} ${F(cy + br * .2 + 33 * q)}V${F(bot)}" stroke-width="${F(9 * q)}"/><path class="pourHi" d="M${F(cx - 1.5 * q)} ${F(cy + br * .2 + 33 * q)}V${F(bot)}" stroke-width="${F(2.4 * q)}"/><ellipse class="puddle" cx="${F(cx)}" cy="${F(bot)}" rx="0" ry="0"/>`
    + `<rect class="tap" x="${F(cx - 5 * q)}" y="${F(cy + br * .2)}" width="${F(10 * q)}" height="${F(34 * q)}" rx="${F(3 * q)}"/><rect class="tap spH" x="${F(cx - 12 * q)}" y="${F(cy + br * .2 + 4 * q)}" width="${F(24 * q)}" height="${F(7 * q)}" rx="${F(3 * q)}"/></g>`; });
  /* the unseen drunk's sword comes up from behind the bar to knock a spigot shut; it never shows below the bar top */
  h += `<clipPath id="spClip"><rect x="-9999" y="-9999" width="29999" height="${F(bot + 9999)}"/></clipPath><g class="spSword" clip-path="url(#spClip)"></g>`;
@@ -703,20 +705,22 @@ function throwMead(){
  };
  requestAnimationFrame(step);
 }
-/* moments after the empty horn passes the middle of the bar, a couple of gold coins come flying in from the left past the fireplace and drop into the gap between the Power and Tune horns: pay me. They fade where they land, so none pile up */
+/* moments after the empty horn passes the middle of the bar, a couple of gold coins come flying in from the left past the fireplace and drop behind the bar over the gap between the Power and Tune horns: pay me */
 function tossCoins(){
  const box = $('coins'), a = $('hPower'), b = $('hTune'); if (!box || !a || !b || reduced() || !isDesk()) return;
  const qa = a.getBoundingClientRect(), qb = b.getBoundingClientRect(); if (!qa.width || !qb.width) return;
- const r = Math.max(4, tankPx() * .11), H = innerHeight, gx = (qa.right + qb.left) / 2, gy = Math.min(qa.bottom, qb.bottom) - Math.min(qa.height, qb.height) * .28, n = 2 + (Math.random() < .5 ? 1 : 0);
+ const r = Math.max(4, tankPx() * .11), H = innerHeight, gx = (qa.right + qb.left) / 2, bt0 = barTop(), gy = bt0 + r * 6, n = 2 + (Math.random() < .5 ? 1 : 0);
+ const cr = $('coinClipR'); cr.setAttribute('height', (bt0 + 5000).toFixed(1));
  box.innerHTML = '';
  for (let i = 0; i < n; i++) {
   const c = document.createElementNS(NS, 'g'); c.innerHTML = `<g><ellipse rx="${F(r)}" ry="${F(r)}" fill="#d8a838" stroke="#7a5414" stroke-width="${F(r * .16)}"/><ellipse rx="${F(r * .62)}" ry="${F(r * .62)}" fill="none" stroke="#f4d77a" stroke-width="${F(r * .12)}"/></g>`; box.appendChild(c);
-  const t0 = performance.now() + i * 230, T = 1300 + Math.random() * 200, x0 = -40 - r * 3, y0 = H * (.42 + Math.random() * .12), x1 = gx + (i - (n - 1) / 2) * r * 1.1, y1 = gy + Math.random() * r, peak = Math.min(y0, y1) - H * (.18 + Math.random() * .08);
+  const t0 = performance.now() + i * 230, T = 1300 + Math.random() * 200, x0 = -40 - r * 3, y0 = H * (.42 + Math.random() * .12), x1 = gx + (i - (n - 1) / 2) * r * 1.6, y1 = gy + Math.random() * r * 2, peak = Math.min(y0, bt0) - H * (.18 + Math.random() * .08);
   const step = now => {
    const p = (now - t0) / T; if (p < 0) { c.setAttribute('opacity', '0'); requestAnimationFrame(step); return; }
-   if (p >= 2.2) { c.remove(); return; }
-   const q = Math.min(1, p), x = x0 + (x1 - x0) * q, y = (1 - q) * (1 - q) * y0 + 2 * q * (1 - q) * peak + q * q * y1, spin = q < 1 ? Math.cos(now / 70 + i) : .8;
-   c.setAttribute('opacity', p < 1.4 ? '1' : (1 - (p - 1.4) / .8).toFixed(2));
+   if (p >= 1) { c.remove(); if (!box.children.length) cr.setAttribute('height', '10000'); return; }
+   cr.setAttribute('height', (barTop() + 5000).toFixed(1));
+   const q = p, x = x0 + (x1 - x0) * q, y = (1 - q) * (1 - q) * y0 + 2 * q * (1 - q) * peak + q * q * y1, spin = Math.cos(now / 70 + i);
+   c.setAttribute('opacity', '1');
    c.setAttribute('transform', `translate(${F(x)} ${F(y)})`); c.firstChild.setAttribute('transform', `scale(${Math.max(.12, Math.abs(spin)).toFixed(2)} 1)`);
    requestAnimationFrame(step);
   };
@@ -744,12 +748,20 @@ function throwHorn(){
  };
  requestAnimationFrame(step);
 }
-/* ---------- dust shaken loose when the cuckoo comes down: very fine motes drift out of the clock and down toward the hearth, where the heat burns them away in small soft curls of smoke ---------- */
+/* ---------- dust shaken loose when the cuckoo comes down and goes back up: very fine motes drift out of the clock and down toward the hearth, where the heat burns them away in small soft curls of smoke; what is still inside when the face shuts waits in the bottom of the clock for next time ---------- */
 const DUST = [], SMOKE = [];
 function dustCanvas(){
  let c = $('dustCv'); if (!c) { c = document.createElement('canvas'); c.id = 'dustCv'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); }
  const r = devicePixelRatio || 1, w = innerWidth, h = innerHeight; if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
  return c;
+}
+/* when the face shuts, whatever dust is still inside it is caught in the bottom of the clock, and spills out first the next time it opens */
+let dustHeld = 0;
+function catchDust(){
+ const sv = $('clock'), m = sv.getScreenCTM(); if (!m) return; const inv = m.inverse(), sx = scrollX, sy = scrollY, now = performance.now();
+ for (let i = DUST.length - 1; i >= 0; i--) { const d = DUST[i], p = sv.createSVGPoint(); p.x = d.x - sx; p.y = d.y - sy; const q = p.matrixTransform(inv);
+  if (now < d.born || Math.hypot(q.x - 80, q.y - 140) < 51.4) { DUST.splice(i, 1); dustHeld++; } }
+ dustHeld = Math.min(dustHeld, 90);
 }
 /* where the fire is on the screen now, from the hearth drawing in the wall or the strip */
 function fireBox(){
@@ -758,13 +770,13 @@ function fireBox(){
  const [fx0, fx1, archTop, ledge] = spot.dataset.f.split(' ').map(Number), P = (x, y) => { const p = sv.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(m); };
  const a = P(fx0, archTop), b = P(fx1, ledge); return {l: a.x, r: b.x, top: a.y, bot: b.y};
 }
-function clockDust(n){
+function clockDust(n, spill, soon){
  if (reduced() || document.hidden) return;
  const sv = $('clock'), m = sv.getScreenCTM(); if (!m) return;
  const P = (x, y) => { const p = sv.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(m); };
  const k = Math.hypot(m.a, m.b), sx = scrollX, sy = scrollY, now = performance.now();
- for (let i = 0; i < n; i++) { const o = P(56 + Math.random() * 48, 104 + Math.random() * 22);
-  DUST.push({x: o.x + sx, y: o.y + sy, vx: (Math.random() - .5) * 6 * k, vy: (18 + Math.random() * 18) * k, r: (.35 + Math.random() * .45) * Math.max(1, k * .9), a: .45 + Math.random() * .45, ph: Math.random() * 6.3, born: now + Math.random() * 1400, k}); }
+ for (let i = 0; i < n; i++) { const o = spill ? P(60 + Math.random() * 40, 178 + Math.random() * 8) : P(56 + Math.random() * 48, 104 + Math.random() * 22);
+  DUST.push({x: o.x + sx, y: o.y + sy, vx: (Math.random() - .5) * 6 * k, vy: (18 + Math.random() * 18) * k, r: (.35 + Math.random() * .45) * Math.max(1, k * .9), a: .45 + Math.random() * .45, ph: Math.random() * 6.3, born: now + Math.random() * (soon ? 500 : 1400), k}); }
  if (!clockDust.on) { clockDust.on = 1; clockDust.last = now; requestAnimationFrame(dustStep); }
 }
 function dustStep(now){
@@ -815,7 +827,7 @@ function cuckoo(){
  const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
  const step = now => {
   const t = now - t0;
-  if (t >= T) { g.style.display = 'none'; diam.style.opacity = ''; face.style.opacity = ''; g.dust1 = g.dust2 = 0; cuckooing = false; return; }
+  if (t >= T) { g.style.display = 'none'; diam.style.opacity = ''; face.style.opacity = ''; g.dust0 = g.dust1 = g.dust2 = g.dust3 = 0; cuckooing = false; return; }
   /* the iris: each blade swings out about its pin on the rim */
   const open = t < OPEN ? ease(t / OPEN) : t < T - CLOSE ? 1 : ease((T - t) / CLOSE);
   blades.forEach(b => { const [px, py] = b.dataset.p.split(' '), m = +b.dataset.m, d = open * 62; b.setAttribute('transform', `translate(${(Math.cos(m) * d).toFixed(2)} ${(Math.sin(m) * d).toFixed(2)}) rotate(${(open * 38).toFixed(1)} ${px} ${py})`); b.lastChild.setAttribute('stroke-opacity', (Math.min(1, open * 5) * .6).toFixed(2)); });
@@ -823,7 +835,9 @@ function cuckoo(){
   /* the cuckoo drops onto its perch once the face is open, and ducks away before it shuts */
   const up = t < OPEN ? 0 : t < OPEN + POP ? ease((t - OPEN) / POP) : t < T - CLOSE - POP ? 1 : t < T - CLOSE ? 1 - ease((t - (T - CLOSE - POP)) / POP) : 0;
   bird.setAttribute('transform', `translate(0 ${(-50 * (1 - up)).toFixed(1)})`);
-  if (!g.dust1 && t > OPEN) { g.dust1 = 1; clockDust(70); } if (!g.dust2 && t > T - CLOSE - POP) { g.dust2 = 1; clockDust(40); }
+  if (!g.dust0 && t > OPEN * .6) { g.dust0 = 1; if (dustHeld) { clockDust(dustHeld, true, true); dustHeld = 0; } }
+  if (!g.dust1 && t > OPEN) { g.dust1 = 1; clockDust(70); } if (!g.dust2 && t > T - CLOSE - POP) { g.dust2 = 1; clockDust(40, false, true); }
+  if (!g.dust3 && t > T - CLOSE * .5) { g.dust3 = 1; catchDust(); }
   /* the foods turn on the dish, the nearest one largest and in front */
   const th = t / 1000 * 1.1, pos = items.map((el, i) => { const a = th + i * Math.PI * 2 / 5; return {el, x: 80 + 24 * Math.sin(a), y: 170 + 5 * Math.cos(a), z: Math.cos(a), a}; });
   pos.sort((p, q) => p.z - q.z).forEach(p => { const s = .5 + .1 * p.z; p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${(p.y - 5.5).toFixed(2)}) rotate(${(Math.sin(p.a * 2) * 12).toFixed(1)}) scale(${s.toFixed(3)})`); p.el.setAttribute('opacity', (.72 + .28 * (p.z + 1) / 2).toFixed(2)); ring.appendChild(p.el); });
@@ -925,12 +939,12 @@ setInterval(() => {
 const TAPS = {};
 function spigEls(){ if (!isDesk()) return []; return [...document.querySelectorAll('#bg .spig')].filter(e => e.getBoundingClientRect().width > 0); }
 /* after a redraw the taps come back as they were: handle turned and mead pouring while open */
-function applyTaps(){ spigEls().forEach((e, i) => { const s = TAPS[i]; e.classList.toggle('on', !!(s && s.on)); turnTap(e, s && s.on ? 1 : 0); const pd = e.querySelector('.puddle'), [cx, , py, q] = e.dataset.f.split(' ').map(Number), r = s ? Math.min(1, s.pud || 0) : 0; pd.setAttribute('rx', F((r ? 8 : 0) + r * 34 * q)); pd.setAttribute('ry', F((r ? 2 : 0) + r * 5 * q)); pd.setAttribute('cx', F(cx)); pd.setAttribute('cy', F(py)); }); }
+function applyTaps(){ spigEls().forEach((e, i) => { const s = TAPS[i]; e.classList.toggle('on', !!(s && s.on)); turnTap(e, s && s.on ? 1 : 0); const pd = e.querySelector('.puddle'), [cx, , py, q] = e.dataset.f.split(' ').map(Number), r = s ? Math.min(1, s.pud || 0) : 0; pd.setAttribute('rx', F(r * (8 / q + 34) * q)); pd.setAttribute('ry', F(r * (2 / q + 5) * q)); pd.setAttribute('cx', F(cx)); pd.setAttribute('cy', F(py)); }); }
 function turnTap(e, a){ const h = e.querySelector('.spH'), [cx, , , q] = e.dataset.f.split(' ').map(Number), y = +h.getAttribute('y') + 3.5 * q; h.setAttribute('transform', a ? `rotate(${(80 * a).toFixed(1)} ${F(cx)} ${F(y)})` : ''); }
 function setTap(i, on){
  const s = TAPS[i] = TAPS[i] || {on: false, pud: 0}; if (s.smack) return; s.on = on; clearTimeout(s.t); clearInterval(s.g);
  if (on) { s.t = setTimeout(() => smackTap(i), 10000); s.g = setInterval(() => { s.pud = Math.min(1, s.pud + .05); applyTaps(); }, 250); }
- else s.g = setInterval(() => { s.pud = Math.max(0, s.pud - .02); applyTaps(); if (!s.pud) clearInterval(s.g); }, 250);
+ else scheduleWipe();
  applyTaps();
 }
 function smackTap(i){
@@ -948,11 +962,40 @@ function smackTap(i){
   /* rise (0-.3), two smacks (.3-.7), sink (.7-1) */
   let reach, wob = 0;
   if (p < .3) reach = p / .3; else if (p < .7) { const k = (p - .3) / .4; reach = 1 - .18 * Math.abs(Math.sin(k * Math.PI * 2)); wob = Math.sin(k * Math.PI * 2) * 6; } else reach = 1 - (p - .7) / .3;
-  if (p >= .5 && s.on) { s.on = false; clearTimeout(s.t); clearInterval(s.g); s.g = setInterval(() => { s.pud = Math.max(0, s.pud - .02); applyTaps(); if (!s.pud) clearInterval(s.g); }, 250); applyTaps(); }
+  if (p >= .5 && s.on) { s.on = false; clearTimeout(s.t); clearInterval(s.g); scheduleWipe(); applyTaps(); }
   /* the tip runs from below the bar to the handle */
   const tx = cx - side * 8 * q, tyy = hy + 2 * q, a = Math.atan2(tx - bx, bot + 40 * q - tyy);
   const baseX = bx, baseY = bot + 40 * q, ex = baseX + (tx - baseX) * reach, ey = baseY + (tyy - baseY) * reach;
   g.setAttribute('transform', `translate(${F(ex)} ${F(ey)}) rotate(${(a * 180 / Math.PI + wob).toFixed(1)}) translate(0 ${F(400 * q)}) scale(${q.toFixed(4)})`);
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+}
+/* the spilt mead does not just vanish: a little after a spigot is shut, someone off to the right reaches a long shepherd's crook across, a bundled bar towel on its hook, wipes the counter dry and draws it back */
+let wiping = false;
+function scheduleWipe(){ clearTimeout(scheduleWipe.t); scheduleWipe.t = setTimeout(wipeBar, 1600); }
+const CROOK = `<g class="crookPole"><path d="M7 -13L1800 -330" stroke="#3a2210" stroke-width="5.4" stroke-linecap="round"/><path d="M7 -13L1800 -330" stroke="#7a4e28" stroke-width="3.6" stroke-linecap="round"/><path d="M9 -15L1800 -332" stroke="#a87444" stroke-width="1" opacity=".7"/>
+ <path d="M7 -13C8 -27 -9 -31 -11 -18" fill="none" stroke="#3a2210" stroke-width="5.4" stroke-linecap="round"/><path d="M7 -13C8 -27 -9 -31 -11 -18" fill="none" stroke="#7a4e28" stroke-width="3.6" stroke-linecap="round"/></g>
+ <g class="crookTowel"><path d="M-19 0Q-21 -9 -13 -14Q-9 -21 -1 -18Q7 -22 13 -15Q21 -10 19 0Z" fill="#ece2c8" stroke="#7a6a4a" stroke-width=".9"/><path d="M-15 -4Q-6 -9 1 -5Q8 -10 15 -4" fill="none" stroke="#9a3020" stroke-width="2" opacity=".75"/><path d="M-10 -12Q-6 -8 -8 -2M4 -16Q2 -10 5 -3M12 -12Q10 -7 12 -2" fill="none" stroke="#b8a888" stroke-width=".8"/><path d="M-19 0Q0 3 19 0" fill="none" stroke="#c88a2a" stroke-width="1.4" opacity=".5"/></g>`;
+function wipeBar(){
+ if (wiping) { scheduleWipe(); return; }
+ const els = spigEls(), wet = els.map((e, i) => ({i, s: TAPS[i], q: e.querySelector('.puddle').getBoundingClientRect()})).filter(w => w.s && !w.s.on && w.s.pud > 0 && w.q.width > 0);
+ if (!wet.length) return;
+ const g = $('crook'); if (!g || reduced()) { wet.forEach(w => { w.s.pud = 0; }); applyTaps(); return; }
+ wiping = true;
+ const k = tankPx() / 96 * 1.7, W = innerWidth, xs = wet.map(w => [w.q.left + w.q.width / 2, w.q.width / 2]), y = wet[0].q.top + wet[0].q.height / 2;
+ const xR = Math.max(...xs.map(a => a[0] + a[1])) + 18 * k, xL = Math.min(...xs.map(a => a[0] - a[1])) - 10 * k, x0 = W + 60 * k;
+ g.innerHTML = CROOK; g.style.display = '';
+ const IN = 1500, RUB = 2600, OUT = 1300, T = IN + RUB + OUT, t0 = performance.now();
+ const step = now => {
+  const t = now - t0; if (t >= T) { g.style.display = 'none'; g.innerHTML = ''; wiping = false; wet.forEach(w => { w.s.pud = 0; }); applyTaps(); return; }
+  let x, wob = 0;
+  if (t < IN) { const p = t / IN; x = x0 + (xR - x0) * (1 - Math.pow(1 - p, 2)); }
+  else if (t < IN + RUB) { const p = (t - IN) / RUB; x = xR + (xL - xR) * (p < .6 ? p / .6 : 1 - (p - .6) / .4 * .35) + Math.sin(p * 26) * 6 * k; wob = Math.sin(p * 26) * 3; }
+  else { const p = (t - IN - RUB) / OUT, xm = xR + (xL - xR) * .65; x = xm + (x0 - xm) * p * p; }
+  /* the towel soaks up any puddle it passes over */
+  if (t >= IN && t < IN + RUB) { let ch = false; wet.forEach((w, j) => { const [cx, hw] = xs[j]; if (Math.abs(x - cx) < hw + 14 * k && w.s.pud > 0) { w.s.pud = Math.max(0, w.s.pud - .05); ch = true; } }); if (ch) applyTaps(); }
+  g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)}) rotate(${wob.toFixed(1)})`);
   requestAnimationFrame(step);
  };
  requestAnimationFrame(step);
@@ -1019,17 +1062,22 @@ function sailShips(){
 /* the pirate and the British ship, once in sight of each other, trade broadsides from long range: a flash and a puff at the gun, a dashed line for the shot, and a splash where it falls short or wide. Nobody ever hits anything. The Viking keeps out of it */
 let lastShot = 0;
 const FIGHT = 34;
+/* each square of the map's grid is a place: ships fight only while both are in the same one */
+const square = (x, y) => Math.floor(x / 30) + ',' + Math.floor((y - 20) / 30);
 /* for #battle: bring the pirate (or, failing that, the Viking) onto open water a short way from the British ship, then let them fight */
 function closeIn(){
- const b = FLEET.find(s => s.kind === 'brit'); if (!b) return; const [bx, by] = shipAt(b);
+ const b = FLEET.find(s => s.kind === 'brit'); if (!b) return;
+ const spotsFor = (sh, cx, cy) => { const out = []; LEGS.filter(l => sh.ok.includes(l[0]) && sh.ok.includes(l[1])).forEach(([a, c]) => { const A = SEA[a], C = SEA[c], L = Math.hypot(C[0] - A[0], C[1] - A[1]); for (let s = 0; s <= L; s += 1) { const x = A[0] + (C[0] - A[0]) * s / L, y = A[1] + (C[1] - A[1]) * s / L, dd = Math.hypot(x - cx, y - cy); if (dd > 15 && dd < 28 && square(x, y) === square(cx, cy)) out.push([a, c, s]); } }); return out; };
  for (const kind of ['pirate', 'viking']) { const o = FLEET.find(s => s.kind === kind); if (!o) continue;
-  const spots = []; LEGS.filter(l => o.ok.includes(l[0]) && o.ok.includes(l[1])).forEach(([a, c]) => { const A = SEA[a], C = SEA[c], L = Math.hypot(C[0] - A[0], C[1] - A[1]); for (let s = 0; s <= L; s += 1) { const x = A[0] + (C[0] - A[0]) * s / L, y = A[1] + (C[1] - A[1]) * s / L, dd = Math.hypot(x - bx, y - by); if (dd > 18 && dd < 28) spots.push([a, c, s]); } });
-  if (spots.length) { const [a, c, s] = spots[Math.floor(Math.random() * spots.length)]; setLeg(o, a, c, s); return; } }
+  const [bx, by] = shipAt(b); let sp = spotsFor(o, bx, by);
+  if (sp.length) { const [a, c, s] = sp[Math.floor(Math.random() * sp.length)]; setLeg(o, a, c, s); return; }
+  const [ox, oy] = shipAt(o); sp = spotsFor(b, ox, oy);
+  if (sp.length) { const [a, c, s] = sp[Math.floor(Math.random() * sp.length)]; setLeg(b, a, c, s); return; } }
 }
 function seaFight(now, force){
  const b = FLEET.find(s => s.kind === 'brit'), p = FLEET.find(s => s.kind === 'pirate'), v = FLEET.find(s => s.kind === 'viking'), box = $('mBattle'); if (!b || !box) return;
  /* only ships close enough to see each other fight: the pirate and the British trade fire, and the British will also fire on the Viking, who never starts it */
- const [bx, by] = shipAt(b), foe = [p, v].filter(Boolean).map(o => { const [ox, oy] = shipAt(o); return {o, ox, oy, d: Math.hypot(ox - bx, oy - by)}; }).filter(f => f.d <= FIGHT).sort((a, c) => a.d - c.d)[0];
+ const [bx, by] = shipAt(b), foe = [p, v].filter(Boolean).map(o => { const [ox, oy] = shipAt(o); return {o, ox, oy, d: Math.hypot(ox - bx, oy - by)}; }).filter(f => f.d <= FIGHT && square(f.ox, f.oy) === square(bx, by)).sort((a, c) => a.d - c.d)[0];
  if (!foe || (!force && now - lastShot < 1400 + Math.random() * 1800)) return; lastShot = now;
  const d = foe.d, px = foe.ox, py = foe.oy, britFires = foe.o.kind === 'viking' || Math.random() < .5;
  const [sx, sy, tx, ty] = britFires ? [bx, by, px, py] : [px, py, bx, by], ux = (tx - sx) / d, uy = (ty - sy) / d;
@@ -1290,6 +1338,8 @@ function buildHorns(){
  /* engraved marks round each rosette: the angles the horn can sweep through */
  const marks = (id, angs) => { $(id).querySelector('.marks').innerHTML = angs.map(a => { const r = a * Math.PI / 180; return `<path class="mark" data-a="${a}" d="M${(45 * Math.sin(r)).toFixed(1)} ${(-45 * Math.cos(r)).toFixed(1)}L${(50 * Math.sin(r)).toFixed(1)} ${(-50 * Math.cos(r)).toFixed(1)}"/>`; }).join(''); };
  marks('hPower', [-50, 50]); marks('hVol', [-120, -80, -40, 0, 40, 80, 120]); tuneMarks();
+ /* the volume numbers, 1 to 11, just inside the marks: this one goes to eleven */
+ $('hVol').querySelector('.marks').insertAdjacentHTML('beforeend', Array.from({length: 11}, (_, i) => { const a = (-120 + i * 24) * Math.PI / 180; return `<text class="vnum" x="${(39.5 * Math.sin(a)).toFixed(1)}" y="${(-39.5 * Math.cos(a) + 1.9).toFixed(1)}">${i + 1}</text>`; }).join(''));
  hornDrag('hVol', a => { vol = (a + 120) / 240; au.volume = vol; store.set(K.vol, vol); }, () => vol * 240 - 120, -120, 120);
  hornDrag('hTune', a => { const L = all(), i = Math.round((a + 120) / 240 * (L.length - 1)); if (L[i] && (!current || norm(L[i].url) !== norm(current.url))) tune(L[i]); }, () => tuneAngle(), -120, 120, true);
  const p = $('hPower');
@@ -1356,6 +1406,7 @@ function riseRune(){
 }
 setInterval(riseRune, 1700);
 function power(v){
+ if (v && !on) { vol = VOL0; au.volume = vol; }
  on = v; document.body.classList.toggle('on', on); if (on) fog.onAt = performance.now();
  if (on && !reduced()) { const f = $('ballFlash'); if (f.animate) f.animate([{opacity: 0, transform: 'scale(.25)'}, {opacity: 1, transform: 'scale(.9)', offset: .35}, {opacity: 0, transform: 'scale(1.05)'}], {duration: 1100, easing: 'ease-out'}); }
  if (!unlocked) { try { au.src = silent(); au.play().catch(() => {}); } catch(e){} unlocked = true; }
